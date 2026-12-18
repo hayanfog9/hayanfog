@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>새로 놓은 것 · 하얀안개</title>
+<style>:root{--mist:#e9f0ee;--sub:#b9c9c5;--line:rgba(233,240,238,.2)}*{box-sizing:border-box}body{margin:0;background:radial-gradient(120% 90% at 50% 0,#1d3037 0,#0e1a1f 55%,#070d10 100%) fixed;color:var(--mist);font:16px/1.7 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}a{color:inherit}:focus-visible{outline:3px solid #f3e7c8;outline-offset:3px}main{max-width:1000px;margin:0 auto;padding:28px 18px 70px}.back{font-size:14px;color:var(--sub);text-decoration:none}h1{font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif;font-weight:400;font-size:clamp(28px,6vw,42px);letter-spacing:.1em;margin:10px 0 4px}.lead{color:var(--sub);margin:0 0 20px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:561px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:900px){#list{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.card{display:block;overflow:hidden;border-radius:14px;background:#f7efe0;color:#4a3f55;text-decoration:none;box-shadow:0 4px 12px #0002}
+.cover{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(140deg,#fff5,transparent),var(--paper);font:clamp(40px,10vw,72px)/1 "Noto Serif KR","Nanum Myeongjo","Batang",serif}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover::before{content:"";position:absolute;inset:8px;border:1px dashed #4a3f5566;border-radius:9px}
+.tag{position:absolute;top:6px;right:10px;padding:2px 9px;background:#4a3f55;color:#f7efe0;border-radius:12px;font:600 11px/1.6 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.copy{padding:10px clamp(10px,2vw,15px) 15px}
+.date{font-size:12px;font-variant-numeric:tabular-nums}
+h2{font-size:clamp(16px,2vw,18px);line-height:1.4;margin:2px 0 5px}
+.summary{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:14px;line-height:1.5;margin:0}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .card{transition:transform .18s}
+  .card:hover{transform:translateY(-3px)}
+}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html">← 하얀안개 현관으로</a>
+  <h1>새로 놓은 것</h1>
+  <p class="lead">하얀안개에 새로 놓은 것이 위로 쌓여요.</p>
+  <div id="list"></div>
+</main>
+<script>
+(function(){
+var F=[{"날짜": "12/18", "그림": "img/new-bankbook.jpg", "제목": "통장 일대기", "한줄": "첫 월급날부터 은퇴 뒤까지, 한 사람의 돈을 통장 한 권으로 살아 보는 시뮬레이터예요.", "링크": "https://hayanfog9.github.io/bankbook-life-3k7d/"}, {"날짜": "12/18", "그림": "", "제목": "세금 퇴근 시간", "한줄": "세전 월급과 가구원 수, 사는 곳을 넣으면 하루 8시간 중 몇 시까지 세금과 4대보험, 집세, 식비를…", "링크": "https://hayanfog9.github.io/tax-quit-5m8r/"}, {"날짜": "12/18", "그림": "", "제목": "부업 광고 점검기", "한줄": "부업·창업 강의 광고에서 조심할 신호 12가지를 눌러 보면 위험 점수와 이유가 나오고, 광고비 계산기로…", "링크": "https://hayanfog9.github.io/ad-check-6m2x/"}, {"날짜": "12/18", "그림": "img/new-that.jpg", "제목": "그날의 나", "한줄": "날짜를 넣으면 그날의 실제 날씨가, 몇 줄을 쓰면 그날의 한 장이 돌아와요.", "링크": "https://hayanfog9.github.io/that-day-7q2m/"}, {"날짜": "12/18", "그림": "", "제목": "태어난 날의 별자리", "한줄": "생년월일과 지역을 넣으면 내가 태어난 날 밤 하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요.", "링크": "https://hayanfog9.github.io/star-sky-5h2n/"}, {"날짜": "12/18", "그림": "", "제목": "태어난 날의 하늘", "한줄": "생년월일과 지역을 넣으면 내가 태어난 날의 날씨와 달 모양, 태어난 지 며칠, 그동안 뜬 보름달 횟수를…", "링크": "https://hayanfog9.github.io/birth-sky-9x3m/"}, {"날짜": "12/18", "그림": "", "제목": "부산 동선 350곳", "한줄": "부산 맛집과 명소 350여 곳을 담고 순서를 끌어서 바꾸면 지도와 이동 시간이 함께 바뀌는 무료 여행 동선 플래너.", "링크": "https://hayanfog9.github.io/busan-trip-7r4k/"}, {"날짜": "12/18", "그림": "", "제목": "로또", "한줄": "생일과 행운의 숫자를 넣으면 숫자마다 이유가 붙은 로또 6/45 번호 5게임을 만들어 줘요.", "링크": "https://hayanfog9.github.io/lotto-pick-5n8c/"}, {"날짜": "12/18", "그림": "", "제목": "양 시침이의 바느질 인사 스티커", "한줄": "OGQ마켓에서 구경해 보세요.", "링크": "https://creators.ogq.me/share/sticker/66173513836b1"}, {"날짜": "12/18", "그림": "", "제목": "무료 카톡 테마 도서관", "한줄": "무료예요. 마음에 드는 테마를 골라 받아요.", "링크": "https://hayanfog9.github.io/talk-theme-8v2q/"}, {"날짜": "12/18", "그림": "", "제목": "크리스마스 배경화면 어드벤트", "한줄": "시침이네 크리스마스 배경화면 모음이에요.", "링크": "https://hayanfog9.github.io/talk-theme-8v2q/advent-2026/"}, {"날짜": "12/18", "그림": "", "제목": "2027 시침 먼슬리 플래너 + 스티커 12종 묶음", "한줄": "굿노트용 플래너와 스티커 묶음 · 마플샵 2,500원", "링크": "https://marpple.shop/kr/sichim_theme/products/26169325"}, {"날짜": "12/18", "그림": "", "제목": "시침 굿노트 스티커 12종", "한줄": "투명 PNG 스티커와 스티커북 · 마플샵 1,000원", "링크": "https://marpple.shop/kr/sichim_theme/products/26169306"}, {"날짜": "12/18", "그림": "", "제목": "시침이 OGQ 스티커", "한줄": "OGQ마켓에서 판매 중인 시침이 스티커", "링크": "https://creators.ogq.me/share/sticker/662070bcb050a"}];
+const colors = ['#f4d5ce','#d2e7df','#e4daf1','#f5e3b9','#d4e4f2'];
+
+function allowed(link) {
+  if (typeof link !== 'string' || !link.trim() || /[\x00-\x1f\\]/.test(link)) return false;
+  const value = link.trim();
+  if (/^https?:\/\/[^/]/i.test(value)) {
+    try { return !!new URL(value).hostname; } catch { return false; }
+  }
+  return !/^(?:\/{2}|[^/?#]*:)/.test(value);
+}
+
+function element(tag, cls, text = '') {
+  const node = document.createElement(tag);
+  node.className = cls;
+  node.textContent = text;
+  return node;
+}
+
+function show(items) {
+  const cards = items.filter(item => allowed(item?.링크))
+    .sort((a,b) => a.날짜 === b.날짜 ? 0 : a.날짜 > b.날짜 ? -1 : 1);
+  const list = document.getElementById('list');
+  for (const item of cards) {
+    const card = element('a','card');
+    card.href = item.링크;
+    card.setAttribute('aria-label',item.제목);
+    const cover = element('div','cover');
+    cover.setAttribute('aria-hidden','true');
+    const letters = Array.from(item.제목);
+    const shade = letters.reduce((n,ch) => (n*31 + ch.codePointAt(0)) % colors.length,0);
+    cover.style.setProperty('--paper',colors[shade]);
+    cover.textContent = letters[0] || '';
+    if (/^img\/[^/\\?#]+$/i.test(item.그림)) {
+      const img = document.createElement('img');
+      img.alt = '';
+      img.loading = 'lazy';
+      img.src = item.그림;
+      cover.append(img);
+    }
+    if (item === cards[0]) cover.append(element('span','tag','새로'));
+    const copy = element('div','copy');
+    copy.append(element('div','date',item.날짜),element('h2','',item.제목),element('p','summary',item.한줄));
+    card.append(cover,copy);
+    list.append(card);
+  }
+}
+
+async function load() {
+  try {
+    const response = await fetch('소식.json',{cache:'no-cache',credentials:'omit',redirect:'error'});
+    if (response.ok) {
+      const data = await response.json();
+      if (Array.isArray(data.새로놓은것)) return data.새로놓은것;
+    }
+  } catch {}
+  return F;
+}
+load().then(show);
+})();
+</script>
+</body>
+</html>
