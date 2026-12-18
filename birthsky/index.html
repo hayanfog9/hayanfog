@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>태어난 날의 하늘 - 생일 날씨·달 모양 카드 만들기</title>
+<meta name="description" content="생년월일과 지역을 넣으면 내가 태어난 날의 날씨와 달 모양, 태어난 지 며칠, 그동안 뜬 보름달 횟수를 카드로 보여 주는 무료 웹페이지예요. 입력한 정보는 저장하지 않아요.">
+<link rel="canonical" href="https://hayanfog9.github.io/birth-sky-9x3m/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="태어난 날의 하늘 - 생일 날씨·달 모양 카드 만들기">
+<meta property="og:description" content="생년월일과 지역을 넣으면 내가 태어난 날의 날씨와 달 모양, 태어난 지 며칠, 그동안 뜬 보름달 횟수를 카드로 보여 주는 무료 웹페이지예요. 입력한 정보는 저장하지 않아요.">
+<meta property="og:url" content="https://hayanfog9.github.io/birth-sky-9x3m/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "태어난 날의 하늘", "description": "생년월일과 지역을 넣으면 내가 태어난 날의 날씨와 달 모양, 태어난 지 며칠, 그동안 뜬 보름달 횟수를 카드로 보여 주는 무료 웹페이지예요. 입력한 정보는 저장하지 않아요.", "url": "https://hayanfog9.github.io/birth-sky-9x3m/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "JW"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0a1020;--panel:#121b33;--panel2:#18233f;--line:#2a3860;--text:#eaf0fb;--sub:#a3b2d0;--acc:#ffd98a;--acc2:#b98f3a}
+  @media (prefers-color-scheme: light){:root{--bg:#f3efe6;--panel:#fffdf8;--panel2:#f1eadb;--line:#dccfb5;--text:#2a2233;--sub:#6c6175;--acc:#8a5a00;--acc2:#c79b4a}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.6}
+  .wrap{max-width:960px;margin:0 auto;padding:28px 16px 70px}
+  h1{font-family:"Gowun Batang",serif;font-size:30px;margin:0 0 6px;letter-spacing:-.01em}
+  h1 span{color:var(--acc)}
+  .lead{color:var(--sub);margin:0 0 22px}
+  .grid{display:grid;grid-template-columns:minmax(280px,340px) 1fr;gap:18px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+  label{display:block;font-size:13px;color:var(--sub);margin:14px 0 5px}
+  label:first-child{margin-top:0}
+  .row3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+  .row2{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+input,select{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit}
+  .chk{display:flex;gap:8px;align-items:flex-start;margin-top:16px;color:var(--text);font-size:14px;cursor:pointer}
+  .chk input{width:auto;margin-top:5px}
+  .chk small{color:var(--sub);display:block;font-size:12.5px}
+  button.act{width:100%;margin-top:18px;background:var(--acc);color:#241a05;border:0;border-radius:12px;padding:13px;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+  button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc2);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}
+  button:disabled{opacity:.55;cursor:wait}
+  .err{color:#ff9b9b;font-size:14px;margin-top:10px;min-height:20px}
+  .note{font-size:12.5px;color:var(--sub);margin-top:10px;line-height:1.55}
+  .stage{display:none}
+  .stage.on{display:block}
+  canvas{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#050914}
+  .cvwrap{position:relative}
+  #fx{position:absolute;left:0;top:0;pointer-events:none;background:transparent;border:0}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .facts{margin:16px 0 0;padding:0;list-style:none;font-size:15px}
+  .facts li{padding:9px 0;border-top:1px solid var(--line)}
+  .facts b{color:var(--acc);font-weight:700;margin-right:8px}
+  .empty{color:var(--sub);text-align:center;padding:60px 10px;border:1px dashed var(--line);border-radius:16px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--acc);color:#241a05;padding:9px 18px;border-radius:999px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.on{opacity:1}
+  :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
+<div class="wrap">
+  <h1>태어난 날의 <span>하늘</span></h1>
+  <p class="lead">그날 날씨는 어땠을까, 달은 어떤 모양이었을까. 생년월일을 넣으면 카드 한 장으로 보여 드려요.</p>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off">
+      <label for="dy">생년월일</label>
+      <div class="row3"><select id="dy" aria-label="태어난 해"></select><select id="dm" aria-label="태어난 달"></select><select id="dd" aria-label="태어난 일"></select></div><input type="hidden" id="date">
+      <div class="note" style="margin:4px 0 0">1940년 이전에 태어났다면 날씨 기록이 없어 달 모양만 보여요.</div>
+      <label for="time">태어난 시각 (모르면 비워 두세요)</label>
+      <input type="time" id="time">
+      <label for="prov">태어난 지역 (시·도 → 시·구)</label>
+      <div class="row2"><select id="prov"></select><select id="city" aria-label="시·군·구"></select></div>
+      <label class="chk"><input type="checkbox" id="mood"> 그날의 비·눈으로 보기 <small>(태어난 시각에 그쳤어도 가장 많이 내린 때의 하늘로)</small></label>
+      <button class="act" id="go" type="submit">카드 만들기</button>
+      <div class="err" id="err" role="alert"></div>
+      <div class="note">입력한 생년월일은 저장하지 않아요. 날씨를 불러오려고 <b>날짜와 지역 좌표</b>만 날씨 기록 서비스(Open-Meteo)에 보내요. 이름이나 다른 정보는 보내지 않아요. 이와 별도로 방문 횟수 통계(페이지 주소·제목, 이전 페이지, 같은 방문자 구분(최대 8시간), 브라우저·운영체제 종류, 화면 너비)만 수집해요(입력한 생년월일과 지역은 통계로 보내지 않아요). 통계는 쿠키를 쓰지 않는 GoatCounter로 집계해요.</div>
+    </form>
+
+    <div>
+      <div class="empty" id="empty">왼쪽에 생년월일을 넣고 <b>카드 만들기</b>를 눌러 보세요.</div>
+      <div class="stage" id="stage">
+        <div class="cvwrap"><canvas id="cv" aria-label="태어난 날의 하늘 카드"></canvas><canvas id="fx" aria-hidden="true"></canvas></div>
+        <div class="row">
+          <button class="ghost" id="dl" type="button">PNG 저장</button>
+          <button class="ghost" id="gif" type="button">GIF 저장</button>
+          <button class="ghost" id="copy" type="button">이미지 복사</button>
+          <button class="ghost" id="share" type="button">링크 복사</button>
+        </div>
+        <div class="note">GIF로 저장하면 밤하늘의 별이 반짝이고, 비·눈이 내린 날은 내리는 모습이 움직여요. (낮 하늘은 움직임이 없어 PNG로만 저장돼요)</div>
+        <ul class="facts" id="facts"></ul>
+        <div class="note" id="notes"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note" style="margin-top:26px">JW의 AI 작업실 · 이 페이지는 AI(Claude)의 도움으로 만들었어요. 링크를 복사하면 입력한 생년월일이 링크에 들어가니, 공유할 때 유의하세요.</p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const D2R = Math.PI / 180, DAY = 86400000, SYN = 29.530588861;
+const REGIONS = [   // [시·도, 접두어, [이름, 위도, 경도]...] — 좌표는 각 시·구의 대략적인 중심(날씨 자료는 약 25km 격자라 이 정도면 충분)
+  ['서울', '서울 ', [['종로구',37.573,126.979],['중구',37.564,126.998],['용산구',37.532,126.990],['성동구',37.563,127.037],['광진구',37.538,127.082],['동대문구',37.574,127.040],['중랑구',37.606,127.093],['성북구',37.589,127.017],['강북구',37.640,127.011],['도봉구',37.669,127.047],['노원구',37.654,127.056],['은평구',37.603,126.929],['서대문구',37.579,126.937],['마포구',37.566,126.902],['양천구',37.517,126.867],['강서구',37.551,126.850],['구로구',37.495,126.887],['금천구',37.457,126.896],['영등포구',37.526,126.896],['동작구',37.512,126.939],['관악구',37.478,126.952],['서초구',37.484,127.032],['강남구',37.517,127.047],['송파구',37.515,127.106],['강동구',37.530,127.124]]],
+  ['경기', '경기 ', [['수원시',37.263,127.029],['성남시',37.42,127.127],['의정부시',37.738,127.034],['안양시',37.394,126.957],['부천시',37.504,126.766],['광명시',37.478,126.865],['평택시',36.992,127.113],['동두천시',37.904,127.061],['안산시',37.322,126.831],['고양시',37.658,126.832],['과천시',37.429,126.988],['구리시',37.594,127.13],['남양주시',37.636,127.217],['오산시',37.15,127.077],['시흥시',37.38,126.803],['군포시',37.362,126.935],['의왕시',37.345,126.968],['하남시',37.539,127.215],['용인시',37.241,127.178],['파주시',37.76,126.78],['이천시',37.272,127.435],['안성시',37.008,127.28],['김포시',37.615,126.716],['화성시',37.199,126.831],['광주시',37.429,127.255],['양주시',37.785,127.046],['포천시',37.895,127.2],['여주시',37.298,127.637],['가평군',37.831,127.51],['양평군',37.491,127.488],['연천군',38.096,127.075]]],
+  ['경북', '경북 ', [['포항시',36.019,129.343],['경주시',35.856,129.225],['김천시',36.14,128.114],['안동시',36.568,128.73],['구미시',36.12,128.344],['영주시',36.806,128.624],['영천시',35.973,128.939],['상주시',36.411,128.159],['문경시',36.587,128.187],['경산시',35.825,128.741],['군위군',36.239,128.573],['의성군',36.353,128.697],['청송군',36.436,129.057],['영양군',36.667,129.112],['영덕군',36.415,129.366],['청도군',35.647,128.734],['고령군',35.726,128.263],['성주군',35.919,128.283],['칠곡군',35.995,128.402],['예천군',36.658,128.452],['봉화군',36.893,128.732],['울진군',36.993,129.401],['울릉군',37.484,130.906]]],
+  ['부산', '부산 ', [['시내',35.18,129.076],['기장군',35.244,129.222]]],
+  ['대구', '대구 ', [['시내',35.871,128.601],['달성군',35.775,128.431]]],
+  ['인천', '인천 ', [['시내',37.456,126.705],['강화군',37.747,126.488],['옹진군',37.446,126.637]]],
+  ['광주', '', [['광주',35.16,126.853]]],
+  ['대전', '', [['대전',36.35,127.385]]],
+  ['울산', '울산 ', [['시내',35.538,129.311],['울주군',35.522,129.243]]],
+  ['세종', '', [['세종',36.48,127.289]]],
+  ['강원', '강원 ', [['춘천시',37.881,127.73],['원주시',37.342,127.92],['강릉시',37.752,128.876],['동해시',37.525,129.114],['태백시',37.164,128.986],['속초시',38.207,128.591],['삼척시',37.45,129.165],['홍천군',37.697,127.888],['횡성군',37.491,127.985],['영월군',37.184,128.462],['평창군',37.371,128.39],['정선군',37.381,128.661],['철원군',38.147,127.313],['화천군',38.106,127.708],['양구군',38.11,127.99],['인제군',38.069,128.17],['고성군',38.38,128.468],['양양군',38.075,128.619]]],
+  ['충북', '충북 ', [['청주시',36.642,127.489],['충주시',36.991,127.926],['제천시',37.132,128.191],['보은군',36.489,127.729],['옥천군',36.306,127.572],['영동군',36.175,127.783],['증평군',36.785,127.581],['진천군',36.855,127.436],['괴산군',36.815,127.787],['음성군',36.94,127.69],['단양군',36.984,128.366]]],
+  ['충남', '충남 ', [['천안시',36.815,127.114],['공주시',36.446,127.119],['보령시',36.333,126.613],['아산시',36.79,127.002],['서산시',36.785,126.45],['논산시',36.187,127.099],['계룡시',36.274,127.249],['당진시',36.89,126.646],['금산군',36.109,127.488],['부여군',36.276,126.91],['서천군',36.08,126.691],['청양군',36.459,126.802],['홍성군',36.601,126.661],['예산군',36.683,126.85],['태안군',36.746,126.298]]],
+  ['전북', '전북 ', [['전주시',35.824,127.148],['군산시',35.968,126.737],['익산시',35.948,126.958],['정읍시',35.57,126.856],['남원시',35.416,127.39],['김제시',35.804,126.881],['완주군',35.905,127.162],['진안군',35.792,127.425],['무주군',36.007,127.661],['장수군',35.647,127.521],['임실군',35.617,127.289],['순창군',35.374,127.137],['고창군',35.436,126.702],['부안군',35.732,126.733]]],
+  ['전남', '전남 ', [['목포시',34.812,126.392],['여수시',34.76,127.662],['순천시',34.951,127.487],['나주시',35.016,126.711],['광양시',34.94,127.696],['담양군',35.321,126.988],['곡성군',35.282,127.292],['구례군',35.202,127.463],['고흥군',34.611,127.285],['보성군',34.771,127.08],['화순군',35.065,126.987],['장흥군',34.682,126.907],['강진군',34.642,126.767],['해남군',34.573,126.599],['영암군',34.8,126.697],['무안군',34.99,126.482],['함평군',35.066,126.517],['영광군',35.277,126.512],['장성군',35.302,126.785],['완도군',34.311,126.755],['진도군',34.487,126.263],['신안군',34.833,126.351]]],
+  ['경남', '경남 ', [['창원시',35.228,128.681],['진주시',35.18,128.108],['통영시',34.854,128.433],['사천시',35.003,128.064],['김해시',35.228,128.889],['밀양시',35.504,128.746],['거제시',34.88,128.621],['양산시',35.335,129.037],['의령군',35.322,128.262],['함안군',35.272,128.406],['창녕군',35.545,128.492],['고성군',34.973,128.323],['남해군',34.838,127.892],['하동군',35.067,127.751],['산청군',35.416,127.874],['함양군',35.52,127.725],['거창군',35.687,127.91],['합천군',35.567,128.166]]],
+  ['제주', '제주 ', [['제주시',33.5,126.531],['서귀포시',33.254,126.56]]]
+];
+const CITIES = []; REGIONS.forEach((r, pi) => r[2].forEach(c => CITIES.push([r[1] + c[0], c[1], c[2], pi])));   // [표시 이름, 위도, 경도, 시·도 번호]
+REGIONS.forEach((r, i) => { const o = document.createElement('option'); o.value = i; o.textContent = r[0]; $('prov').appendChild(o); });
+function fillCity(pi, sel){ const box = $('city'); box.innerHTML = ''; CITIES.forEach((c, i) => { if (c[3] !== pi) return; const o = document.createElement('option'); o.value = i; o.textContent = c[0].replace(REGIONS[pi][1], '') || c[0]; box.appendChild(o); }); if (sel != null) box.value = sel; }
+$('prov').onchange = () => fillCity(+$('prov').value);
+fillCity(0);
+const WD = ['일요일', '월요일', '화요일', '수요일', '목요일', '금요일', '토요일'];
+
+// ---------- 달 위상 (Meeus, Astronomical Algorithms ch.49 의 주요 항) ----------
+function phaseJD(n, half){          // n: 삭(신월) 번호, half=true 이면 그 뒤 보름
+  const k = n + (half ? .5 : 0), T = k / 1236.85, T2 = T * T, T3 = T2 * T, T4 = T3 * T, s = Math.sin;
+  const jde = 2451550.09766 + SYN * k + 0.00015437 * T2 - 0.00000015 * T3 + 0.00000000073 * T4;
+  const E = 1 - 0.002516 * T - 0.0000074 * T2;
+  const M = (2.5534 + 29.10535670 * k - 0.0000014 * T2 - 0.00000011 * T3) * D2R;
+  const Mp = (201.5643 + 385.81693528 * k + 0.0107582 * T2 + 0.00001238 * T3 - 0.000000058 * T4) * D2R;
+  const F = (160.7108 + 390.67050284 * k - 0.0016118 * T2 - 0.00000227 * T3 + 0.000000011 * T4) * D2R;
+  const Om = (124.7746 - 1.56375588 * k + 0.0020672 * T2 + 0.00000215 * T3) * D2R;
+  const c = half
+    ? -0.40614 * s(Mp) + 0.17302 * E * s(M) + 0.01614 * s(2 * Mp) + 0.01043 * s(2 * F) + 0.00734 * E * s(Mp - M) - 0.00515 * E * s(Mp + M) + 0.00209 * E * E * s(2 * M)
+      - 0.00111 * s(Mp - 2 * F) - 0.00057 * s(Mp + 2 * F) + 0.00056 * E * s(2 * Mp + M) - 0.00042 * s(3 * Mp) + 0.00042 * E * s(M + 2 * F) + 0.00038 * E * s(M - 2 * F)
+      - 0.00024 * E * s(2 * Mp - M) - 0.00017 * s(Om) - 0.00007 * s(Mp + 2 * M) + 0.00004 * s(2 * Mp - 2 * F) + 0.00004 * s(3 * M) + 0.00003 * s(Mp + M - 2 * F)
+      + 0.00003 * s(2 * Mp + 2 * F) - 0.00003 * s(Mp + M + 2 * F) + 0.00003 * s(Mp - M + 2 * F) - 0.00002 * s(Mp - M - 2 * F) - 0.00002 * s(3 * Mp + M) + 0.00002 * s(4 * Mp)
+    : -0.40720 * s(Mp) + 0.17241 * E * s(M) + 0.01608 * s(2 * Mp) + 0.01039 * s(2 * F) + 0.00739 * E * s(Mp - M) - 0.00514 * E * s(Mp + M) + 0.00208 * E * E * s(2 * M)
+      - 0.00111 * s(Mp - 2 * F) - 0.00057 * s(Mp + 2 * F) + 0.00056 * E * s(2 * Mp + M) - 0.00042 * s(3 * Mp) + 0.00042 * E * s(M + 2 * F) + 0.00038 * E * s(M - 2 * F)
+      - 0.00024 * E * s(2 * Mp - M) - 0.00017 * s(Om) - 0.00007 * s(Mp + 2 * M) + 0.00004 * s(2 * Mp - 2 * F) + 0.00004 * s(3 * M) + 0.00003 * s(Mp + M - 2 * F)
+      + 0.00003 * s(2 * Mp + 2 * F) - 0.00003 * s(Mp + M + 2 * F) + 0.00003 * s(Mp - M + 2 * F) - 0.00002 * s(Mp - M - 2 * F) - 0.00002 * s(3 * Mp + M) + 0.00002 * s(4 * Mp);
+  return jde + c;
+}
+const jdOf = ms => ms / DAY + 2440587.5;
+const msOf = jd => (jd - 2440587.5) * DAY;
+function moonAt(jd){
+  let n = Math.floor((jd - 2451550.1) / SYN);
+  while (phaseJD(n, false) > jd) n--;
+  while (phaseJD(n + 1, false) <= jd) n++;
+  const a = phaseJD(n, false), b = phaseJD(n + 1, false), age = jd - a, p = age / (b - a), phi = 2 * Math.PI * p;
+  return {age, period: b - a, p, phi, illum: (1 - Math.cos(phi)) / 2, waxing: p < .5};
+}
+function moonName(p){
+  if (p < .03 || p > .97) return '삭(달이 보이지 않는 날)';
+  if (p < .22) return '초승달'; if (p < .28) return '상현달'; if (p < .47) return '차오르는 달';
+  if (p < .53) return '보름달'; if (p < .72) return '기우는 달'; if (p < .78) return '하현달'; return '그믐달';
+}
+function countFullMoons(fromMs, toMs){
+  let n = Math.floor((jdOf(fromMs) - 2451550.1) / SYN) - 2, c = 0;
+  for (; n < Math.ceil((jdOf(toMs) - 2451550.1) / SYN) + 2; n++) { const t = msOf(phaseJD(n, true)); if (t >= fromMs && t <= toMs) c++; }
+  return c;
+}
+
+// ---------- 날씨 ----------
+const WMO = c => c === 0 ? '맑음' : c <= 2 ? '대체로 맑음' : c === 3 ? '흐림' : (c === 45 || c === 48) ? '안개' : (c >= 51 && c <= 57) ? '이슬비' : (c >= 61 && c <= 67) ? '비'
+  : (c >= 71 && c <= 77) ? '눈' : (c >= 80 && c <= 82) ? '소나기' : (c === 85 || c === 86) ? '눈(소나기)' : c >= 95 ? '천둥·번개' : '날씨 기록';
+const kind = c => (c >= 71 && c <= 77) || c === 85 || c === 86 ? 'snow' : ((c >= 51 && c <= 67) || (c >= 80 && c <= 82)) ? 'rain' : c >= 95 ? 'storm' : (c === 45 || c === 48) ? 'fog' : c === 3 ? 'cloud' : c <= 2 ? 'clear' : 'etc';
+async function fetchWeather(dateStr, lat, lon){
+  const url = 'https://archive-api.open-meteo.com/v1/archive?latitude=' + lat + '&longitude=' + lon + '&start_date=' + dateStr + '&end_date=' + dateStr +
+    '&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code,sunrise,sunset&hourly=precipitation,snowfall,cloud_cover,weather_code&timezone=Asia%2FSeoul';
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+  try { const r = await fetch(url, {signal: ctl.signal}); if (!r.ok) throw new Error('HTTP ' + r.status); const j = await r.json(), d = j.daily; if (!d || !d.time || !d.time.length) throw new Error('empty');
+    const hh = j.hourly && j.hourly.time && j.hourly.time.length >= 24 ? {precip: j.hourly.precipitation, snow: j.hourly.snowfall, cloud: j.hourly.cloud_cover, code: j.hourly.weather_code} : null;   // 시간별 값(없으면 하루 값만 사용)
+    return {tmax: d.temperature_2m_max[0], tmin: d.temperature_2m_min[0], rain: d.precipitation_sum[0], snow: d.snowfall_sum[0], code: d.weather_code[0], sunrise: d.sunrise[0], sunset: d.sunset[0], h: hh}; }
+  finally { clearTimeout(t); }
+}
+
+// ---------- 그날의 하늘 장면 (시간별 구름·강수·적설) ----------
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function pickScene(w, timeKnown, hh, forceDay){
+  const none = {cloud: w ? 55 : 0, precip: 0, snow: 0, code: w ? w.code : 0, hour: timeKnown ? hh : 21, raining: false, snowing: false, storm: false, rep: false, forced: false};
+  if (!w) return none;
+  const H = w.h; if (!H) { const k = kind(w.code); return {...none, raining: k === 'rain' || k === 'storm', snowing: k === 'snow', storm: k === 'storm', precip: k === 'rain' || k === 'storm' ? 1.5 : 0, snow: k === 'snow' ? .3 : 0, cloud: k === 'clear' ? 15 : 85}; }
+  const get = (a, i) => (a && a[i] != null ? a[i] : 0), dk = kind(w.code);
+  let hour = timeKnown ? hh : 21, rep = false;
+  if ((!timeKnown || forceDay) && (dk === 'rain' || dk === 'storm' || dk === 'snow')) {     // 시각을 모르면 그날 비·눈이 가장 많던 시각의 하늘을 그린다
+    const arr = dk === 'snow' ? H.snow : H.precip; let b = -1, bv = 0; for (let i = 0; i < 24; i++) { const v = get(arr, i); if (v > bv) { bv = v; b = i; } }
+    if (b >= 0) { hour = b; rep = true; }
+  }
+  const precip = get(H.precip, hour), snow = get(H.snow, hour), cloud = get(H.cloud, hour), code = H.code ? get(H.code, hour) : w.code, k = kind(code);
+  const snowing = snow > 0 || k === 'snow', raining = !snowing && (precip > .05 || k === 'rain' || k === 'storm');
+  return {cloud, precip, snow, code, hour, raining, snowing, storm: k === 'storm', rep, forced: !!(forceDay && timeKnown && rep)};
+}
+
+// ---------- 문구 ----------
+function poem(w, m, sc, timeKnown){
+  const moonL = m.p < .03 || m.p > .97 ? '달이 보이지 않아 별이 가장 또렷한 날이었어요' : '그날의 달은 ' + moonName(m.p) + '이었어요';
+  const lead = !w ? '그날의 하늘을 떠올려 봤어요.' : ({snow: '눈이 내리던 날이었어요.', rain: '비가 내리던 날이었어요.', storm: '비바람이 몰아치던 날이었어요.', fog: '안개가 낮게 깔린 날이었어요.', cloud: '구름이 하늘을 덮은 날이었어요.', clear: '하늘이 맑게 갠 날이었어요.', etc: '그날의 하늘을 떠올려 봤어요.'})[kind(w.code)];
+  const lines = [lead];
+  if (w && sc && sc.forced) lines.push('구름과 ' + (sc.snowing ? '눈' : '비') + '은 그날 가장 많이 내린 ' + sc.hour + '시 무렵 모습이에요.');
+  else if (w && sc && timeKnown) lines.push(sc.snowing ? '태어난 시각에는 눈이 내리고 있었어요.' : sc.raining ? '태어난 시각에는 비가 내리고 있었어요.' : sc.cloud >= 85 ? '태어난 시각에는 구름이 하늘을 가득 덮고 있었어요.' : sc.cloud <= 20 ? '태어난 시각에는 하늘이 맑았어요.' : '태어난 시각에는 구름이 드문드문 떠 있었어요.');
+  lines.push(w && sc && sc.cloud >= 85 ? '구름이 짙어 달은 구름 뒤에 숨었을지도 몰라요.' : moonL + '.');
+  return lines;
+}
+const pad2 = n => String(n).padStart(2, '0');
+const fmtT = s => s ? Number(s.slice(11, 13)) + ':' + s.slice(14, 16) : '';
+const fmtN = n => Number(n).toLocaleString('ko-KR');
+
+// ---------- 카드 그리기 ----------
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const MARIA = [[-.25, -.34, .26, .21], [.14, -.30, .16, .15], [.30, -.06, .18, .16], [.62, -.20, .09, .09], [.56, .16, .15, .13], [.38, .22, .09, .08], [-.55, -.02, .32, .27], [-.20, .46, .16, .13], [-.50, .42, .10, .09], [-.02, -.72, .20, .07], [-.08, .18, .11, .10]];   // 달 앞면의 어두운 '바다' 무늬(대략적인 위치)
+const _moonTex = {};
+function moonAlbedo(R){   // 달 표면의 밝기 지도: 잔무늬 + 바다 + 분화구(어두운 바닥, 밝은 테두리)
+  if (_moonTex[R]) return _moonTex[R]; const S = Math.ceil(R * 2), A = new Float32Array(S * S), r = rng(4242);
+  const grids = [[6, .34], [12, .24], [24, .17], [48, .12], [96, .08]].map(([n, w]) => { const g = new Float32Array((n + 2) * (n + 2)); for (let i = 0; i < g.length; i++) g[i] = r(); return {n, w, g}; });
+  const noise = (u, v) => { let s = 0; for (const o of grids) { const fx = (u * .5 + .5) * o.n, fy = (v * .5 + .5) * o.n, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty), W = o.n + 2, a = o.g[iy * W + ix], b = o.g[iy * W + ix + 1], c = o.g[(iy + 1) * W + ix], d = o.g[(iy + 1) * W + ix + 1]; s += o.w * (a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy); } return s; };
+  const cr = []; for (let i = 0; i < 70; i++) { const a = r() * 6.283, d = Math.sqrt(r()) * .94, big = i < 22; cr.push([Math.cos(a) * d, Math.sin(a) * d, big ? .045 + r() * .06 : .014 + r() * .03, .6 + r() * .4]); }
+  cr.push([-.12, .70, .075, 1.6], [-.26, -.18, .06, 1.2], [.46, -.42, .05, 1]);   // 티코·코페르니쿠스 같은 큰 분화구
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const u = (x + .5 - R) / R, v = (y + .5 - R) / R; if (u * u + v * v > 1) continue;
+    let m = 0; for (const [mx, my, rx, ry] of MARIA) { const du = (u - mx) / rx, dv = (v - my) / ry; m += Math.exp(-(du * du + dv * dv) * 1.7); } m = Math.min(1, m);
+    const n = noise(u, v); let a = .78 + (n - .5) * .34; a *= 1 - .40 * m * (.8 + .4 * n);
+    for (const [cx, cy, cr0, k] of cr) { const dx = u - cx, dy = v - cy; if (Math.abs(dx) > cr0 * 1.5 || Math.abs(dy) > cr0 * 1.5) continue; const d = Math.hypot(dx, dy) / cr0; if (d < 1) a -= .045 * k * (1 - d * d) * (1 - m * .5); if (d > .6 && d < 1.5) a += .05 * k * Math.exp(-Math.pow((d - .95) / .3, 2)); }
+    const tyc = Math.hypot(u + .12, v - .70); if (tyc < .5) a += .10 * Math.exp(-Math.pow(tyc / .22, 2));
+    A[y * S + x] = Math.max(.12, Math.min(1.05, a));
+  }
+  return (_moonTex[R] = A);
+}
+function drawMoon(x, cx, cy, R, m, seed, alpha, glow){
+  const S = Math.ceil(R * 2);
+  if (glow) {   // 달빛 번짐: 넓고 옅은 빛 + 가까운 진한 빛
+    const k = 0.22 + 0.5 * Math.pow(m.illum, .6), lx = (m.waxing ? 1 : -1) * R * .22 * (1 - m.illum);
+    [[3.4, .22], [2.1, .45], [1.45, .8]].forEach(([sz, w]) => { const g = x.createRadialGradient(cx + lx, cy, 0, cx + lx, cy, R * sz), base = .3 + .7 * m.illum; for (let i = 0; i <= 16; i++) { const u = i / 16, r = u * sz, f = r < 1 ? base + (1 - base) * r * r : 1; g.addColorStop(u, 'rgba(255,240,205,' + (k * w * alpha * f * Math.exp(-3.2 * u * u)).toFixed(4) + ')'); } x.fillStyle = g; x.beginPath(); x.arc(cx + lx, cy, R * sz, 0, 7); x.fill(); });
+  }
+  const A = moonAlbedo(R), mc = document.createElement('canvas'); mc.width = mc.height = S; const mx = mc.getContext('2d'), im = mx.createImageData(S, S), D = im.data;
+  const Lx = Math.sin(m.phi), Lz = -Math.cos(m.phi), day = alpha < .8, earth = day ? .02 : .07;   // 태양 방향(보는 쪽 기준)
+  for (let y = 0; y < S; y++) for (let xx = 0; xx < S; xx++) {
+    const u = (xx + .5 - R) / R, v = (y + .5 - R) / R, r2 = u * u + v * v; if (r2 >= 1.02) continue;
+    const nz = Math.sqrt(Math.max(0, 1 - r2)), nd = u * Lx + nz * Lz, f = clamp((nd + .02) / .30, 0, 1), sm = f * f * (3 - 2 * f), edge = clamp((1 - Math.sqrt(r2)) * R / 1.4, 0, 1);
+    const i = (y * S + xx) * 4, a = A[y * S + xx], inten = a * sm * (.80 + .20 * clamp(nd * 1.6, 0, 1)) * (.90 + .10 * nz);
+    let rr = 255 * inten * 1.0 + 70 * earth, gg = 247 * inten + 82 * earth, bb = 226 * inten + 110 * earth;
+    if (day) { rr = rr * .62 + 176 * .38 * Math.min(1, inten * 1.3); gg = gg * .62 + 200 * .38 * Math.min(1, inten * 1.3); bb = bb * .62 + 232 * .38 * Math.min(1, inten * 1.3); }
+    D[i] = rr; D[i + 1] = gg; D[i + 2] = bb; D[i + 3] = 255 * edge * clamp(sm * 1.0 + earth * (day ? .4 : 1), 0, 1);
+  }
+  mx.putImageData(im, 0, 0); x.save(); x.globalAlpha = alpha; x.drawImage(mc, cx - R, cy - R); x.restore();
+}
+const RAMPS = {night: [[54, 62, 92], [180, 188, 214], .38], dusk: [[92, 80, 112], [255, 216, 190], .40], day: [[108, 118, 134], [250, 251, 254], .46]};
+function cloudTexture(seed, cov, mode){
+  const w = 270, h = 338, acc = new Float32Array(w * h), r = rng(seed + 31), oc = document.createElement('canvas'); oc.width = w; oc.height = h; const ox = oc.getContext('2d', {willReadFrequently: true}), ramp = RAMPS[mode] || RAMPS.night;
+  [[4, 5, .46], [9, 11, .28], [18, 22, .16], [36, 44, .10]].forEach(([gw, gh, wt]) => {
+    const sm = document.createElement('canvas'); sm.width = gw; sm.height = gh; const sx = sm.getContext('2d'), im = sx.createImageData(gw, gh);
+    for (let i = 0; i < gw * gh; i++) { const v = r() * 255; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; }
+    sx.putImageData(im, 0, 0); ox.imageSmoothingEnabled = true; ox.imageSmoothingQuality = 'high'; ox.clearRect(0, 0, w, h); ox.drawImage(sm, 0, 0, w, h);
+    const d = ox.getImageData(0, 0, w, h).data; for (let i = 0; i < w * h; i++) acc[i] += d[i * 4] / 255 * wt;
+  });
+  const out = ox.createImageData(w, h), thr = .66 - cov * .30, mx = w * .5, my = h * .415, dk = ramp[0], lt = ramp[1];
+  for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) {
+    const i = yy * w + xx, n = acc[i], u = clamp((n - thr) / .20, 0, 1), dens = u * u * (3 - 2 * u);
+    const dist = Math.hypot(xx - mx, yy - my), glow = (mode === 'day' ? .15 : Math.exp(-Math.pow(dist / 62, 2)) * .65), lit = clamp(.18 + (n - thr) * 1.1 + glow, 0, 1);
+    for (let k = 0; k < 3; k++) out.data[i * 4 + k] = dk[k] + lit * (lt[k] - dk[k]);
+    out.data[i * 4 + 3] = clamp(dens * (ramp[2] + .5 * cov), 0, .92) * 255;
+  }
+  ox.putImageData(out, 0, 0); return oc;
+}
+function cloudLayer(x, W, cov, seed, mode){
+  if (cov < .06) return; const tex = cloudTexture(seed, cov, mode);
+  x.save(); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high'; x.drawImage(tex, 0, 0, W, W * 338 / 270); x.restore();
+}
+// ---- 시각에 따른 하늘색 ----
+const hex2rgb = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mixC = (a, b, k) => { const A = hex2rgb(a), B = hex2rgb(b); return 'rgb(' + A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',') + ')'; };
+function skyInfo(w, sc, timeKnown, hh, mm){
+  const toH = s => s ? Number(s.slice(11, 13)) + Number(s.slice(14, 16)) / 60 : null, sr = w ? toH(w.sunrise) : null, ss = w ? toH(w.sunset) : null, rise = sr == null ? 6.5 : sr, set = ss == null ? 19 : ss;
+  const t = timeKnown ? hh + mm / 60 : sc.hour + .5; let mode = 'night';   // 하늘 밝기는 항상 태어난 시각 기준
+  if (t >= rise + .6 && t <= set - .6) mode = 'day'; else if ((t >= set - .6 && t <= set + .8) || (t >= rise - .8 && t < rise + .6)) mode = 'dusk';
+  return {mode, rise, set, t};
+}
+function skyPalette(mode, cov, sc){
+  if (mode === 'night') return ['#070c1c', '#101a3a', '#1d2450'];
+  if (mode === 'dusk') { const D = ['#2a3566', '#a85b7e', '#f2b36f'], G = ['#454c63', '#7b7f95', '#a39aa5']; return D.map((c, i) => mixC(c, G[i], cov * .8)); }
+  const DAYC = ['#3f7fd1', '#78b2ee', '#cfe6fb'], OV = ['#7d8796', '#a3acba', '#cdd3dd'];
+  if (sc.storm) return ['#3f4756', '#5e6777', '#8a93a2']; if (sc.snowing) return ['#8d97a6', '#b9c1cd', '#dfe4ea']; if (sc.raining) return ['#5d6776', '#8590a0', '#aab3c0'];
+  return DAYC.map((c, i) => mixC(c, OV[i], clamp(cov * 1.1, 0, 1)));
+}
+function moonUpHint(m, sky){   // 달이 뜨고 지는 시각을 간단히 어림해서, 태어난 시각에 달이 지평선 아래였을 가능성을 알려 준다
+  const noon = (sky.rise + sky.set) / 2, transit = (noon + m.age * 24 / 29.53) % 24; let d = Math.abs(sky.t - transit); d = Math.min(d, 24 - d); return d > 7.2 ? 'down' : d < 5 ? 'up' : 'unsure';
+}
+function rainLayer(x, W, H, precip, seed, storm){
+  const n = Math.round(clamp(70 + precip * 150, 70, 650)), r = rng(seed + 5); x.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const px = r() * (W + 320) - 120, py = r() * H, len = 34 + r() * 64, a = (.14 + r() * .3) * (py > 880 ? .4 : 1); x.strokeStyle = 'rgba(190,210,242,' + a + ')'; x.lineWidth = 1.2 + r() * 1.7; x.beginPath(); x.moveTo(px, py); x.lineTo(px - len * .2, py + len); x.stroke(); }
+}
+function snowLayer(x, W, H, snow, seed){
+  const n = Math.round(clamp(60 + snow * 800, 60, 520)), r = rng(seed + 6);
+  for (let i = 0; i < n; i++) { const big = r() < .12, rad = big ? 6 + r() * 7 : 1.6 + r() * 3.6, px = r() * W, py = r() * H, a = (big ? .28 : .55 + r() * .4) * (py > 880 ? .4 : 1); x.fillStyle = 'rgba(255,255,255,' + a + ')'; x.beginPath(); x.arc(px, py, rad, 0, 7); x.fill(); }
+}
+function stormLayer(x, W, seed){
+  const q = rng(seed + 9), fx = 180 + q() * 700, f = x.createRadialGradient(fx, 200, 10, fx, 200, 520); f.addColorStop(0, 'rgba(210,220,255,.35)'); f.addColorStop(1, 'rgba(210,220,255,0)'); x.fillStyle = f; x.fillRect(0, 0, W, 900);
+  x.strokeStyle = 'rgba(235,240,255,.85)'; x.lineWidth = 3; x.beginPath(); let bx = fx, by = 120; x.moveTo(bx, by); for (let k = 0; k < 8; k++) { bx += (q() - .5) * 70; by += 60 + q() * 40; x.lineTo(bx, by); } x.stroke();
+}
+function fogLayer(x, W){
+  for (let i = 0; i < 4; i++) { const y = 380 + i * 170, g = x.createLinearGradient(0, y - 130, 0, y + 130); g.addColorStop(0, 'rgba(190,200,220,0)'); g.addColorStop(.5, 'rgba(190,200,220,.2)'); g.addColorStop(1, 'rgba(190,200,220,0)'); x.fillStyle = g; x.fillRect(0, y - 130, W, 260); }
+}
+function drawCard(info, canvas, particles){
+  const c = canvas || $('cv'), x = c.getContext('2d'), W = 1080, H = 1350; c.width = W; c.height = H;
+  const sc = info.scene || {cloud: 0}, sky = info.sky || {mode: 'night'}, mode = sky.mode, cov = clamp((sc.cloud || 0) / 100, 0, 1);
+  const pal = skyPalette(mode, cov, sc), g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, pal[0]); g.addColorStop(.6, pal[1]); g.addColorStop(1, pal[2]); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  if (mode === 'night' && cov > 0) { x.fillStyle = 'rgba(6,9,20,' + cov * .28 + ')'; x.fillRect(0, 0, W, H); }
+  const starK = mode === 'night' ? 1 : mode === 'dusk' ? .25 : 0, r = rng(info.seed); for (let i = 0; i < 260; i++) { const big = r() < .07, a = (.4 + r() * .6) * (1 - cov * .9) * starK, sz = big ? 2.8 : .9 + r() * 1.5, sx = r() * W, sy = r() * H * .78; if (a <= .01 || (Math.hypot(sx - W / 2, sy - 560) < 250 && !big)) continue; if (big) { const gg = x.createRadialGradient(sx, sy, 0, sx, sy, 16); gg.addColorStop(0, 'rgba(255,250,235,' + a * .5 + ')'); gg.addColorStop(1, 'rgba(255,250,235,0)'); x.fillStyle = gg; x.beginPath(); x.arc(sx, sy, 16, 0, 7); x.fill(); } x.fillStyle = 'rgba(255,255,255,' + a + ')'; x.beginPath(); x.arc(sx, sy, sz, 0, 7); x.fill(); }
+  drawMoon(x, W / 2, 560, mode === 'day' ? 165 : 215, info.moon, info.seed, mode === 'night' ? 1 : mode === 'dusk' ? .88 : .66, mode !== 'day');
+  cloudLayer(x, W, cov, info.seed, mode);
+  if (mode === 'night' && cov > .15) { x.save(); x.globalCompositeOperation = 'screen'; const bg = x.createRadialGradient(W / 2, 560, 60, W / 2, 560, 420); bg.addColorStop(0, 'rgba(255,238,200,' + (.16 + .3 * info.moon.illum) * Math.min(1, cov * 1.3) + ')'); bg.addColorStop(1, 'rgba(255,238,200,0)'); x.fillStyle = bg; x.fillRect(0, 140, W, 840); x.restore(); }   // 구름 사이로 번지는 달빛
+  if (info.weather && kind(sc.code) === 'fog') fogLayer(x, W); if (sc.storm) stormLayer(x, W, info.seed);
+  if (particles) { if (sc.snowing) snowLayer(x, W, H, sc.snow, info.seed); else if (sc.raining) rainLayer(x, W, H, sc.precip, info.seed, sc.storm); }
+  const k = mode === 'day' ? .82 : mode === 'dusk' ? .7 : .55, y0s = mode === 'day' ? 700 : mode === 'dusk' ? 760 : 800;
+  const sg = x.createLinearGradient(0, y0s, 0, H); sg.addColorStop(0, 'rgba(10,16,38,0)'); sg.addColorStop(1, 'rgba(10,16,38,' + k + ')'); x.fillStyle = sg; x.fillRect(0, y0s, W, H - y0s);   // 아래 글자가 잘 읽히게
+  const tk = mode === 'day' ? .6 : mode === 'dusk' ? .5 : .42, tg = x.createLinearGradient(0, 0, 0, 320); tg.addColorStop(0, 'rgba(10,16,38,' + tk + ')'); tg.addColorStop(1, 'rgba(10,16,38,0)'); x.fillStyle = tg; x.fillRect(0, 0, W, 320);
+  const SERIF = '"Gowun Batang","Noto Serif KR",serif', SANS = '"Noto Sans KR","Malgun Gothic",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillStyle = 'rgba(255,217,138,.95)'; x.font = '700 26px ' + SANS; x.letterSpacing = '10px'; x.fillText('태어난 날의 하늘', W / 2 + 5, 100); x.letterSpacing = '0px';
+  x.fillStyle = '#ffffff'; x.font = '700 62px ' + SERIF; x.fillText(info.dateLabel, W / 2, 190);
+  x.fillStyle = 'rgba(240,244,252,.9)'; x.font = '400 30px ' + SANS; x.fillText(info.cityName + (info.timeKnown ? ' · ' + info.timeLabel : ''), W / 2, 240);
+  x.fillStyle = '#ffe7b0'; x.font = '700 44px ' + SERIF; x.fillText(info.moonLabel, W / 2, 870);
+  x.fillStyle = 'rgba(240,244,252,.9)'; x.font = '400 28px ' + SANS; x.fillText('월령 ' + info.moon.age.toFixed(1) + '일 · 밝기 약 ' + Math.round(info.moon.illum * 100) + '%', W / 2, 918);
+  const wl = info.weather ? info.cityName + ' · ' + WMO(info.weather.code) + ' · 최고 ' + info.weather.tmax.toFixed(1) + '° / 최저 ' + info.weather.tmin.toFixed(1) + '°' : info.weatherMsg;
+  x.fillStyle = '#ffffff'; x.font = '400 32px ' + SANS; x.fillText(wl, W / 2, 1000);
+  if (info.weather && info.weather.sunrise) { x.fillStyle = 'rgba(240,244,252,.8)'; x.font = '400 26px ' + SANS; x.fillText('해 뜸 ' + fmtT(info.weather.sunrise) + '   ·   해 짐 ' + fmtT(info.weather.sunset), W / 2, 1046); }
+  const n = info.poem.length, y0 = n >= 3 ? 1098 : 1122; x.fillStyle = 'rgba(255,255,255,.96)'; x.font = '400 34px ' + SERIF; info.poem.forEach((ln, i) => x.fillText(ln, W / 2, y0 + i * 46));
+  const dy = y0 + (n - 1) * 46 + 30; x.strokeStyle = 'rgba(255,217,138,.45)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 60, dy); x.lineTo(W / 2 + 60, dy); x.stroke();
+  x.fillStyle = '#ffd98a'; x.font = '700 34px ' + SANS; x.fillText('태어난 지 ' + fmtN(info.days) + '일', W / 2, dy + 52);
+  x.fillStyle = 'rgba(240,244,252,.9)'; x.font = '400 28px ' + SANS; x.fillText('그동안 보름달이 ' + fmtN(info.fulls) + '번 떴어요', W / 2, dy + 96);
+}
+// 화면에서만 비·눈이 내리는 움직임 (움직임 줄이기 설정이면 끄고 정지 그림에 넣는다)
+let fxRaf = 0;
+const reducedMotion = () => !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+function startFx(info){
+  cancelAnimationFrame(fxRaf); const f = $('fx'), c = f.getContext('2d'); f.width = 540; f.height = 675; c.clearRect(0, 0, 540, 675);
+  const sc = info.scene; if (!sc || !(sc.raining || sc.snowing) || reducedMotion()) return;
+  const rn = rng(info.seed + 999), n = sc.snowing ? Math.round(clamp(40 + sc.snow * 500, 40, 220)) : Math.round(clamp(50 + sc.precip * 90, 50, 300));
+  const ps = Array.from({length: n}, () => ({x: rn() * 600 - 30, y: rn() * 675, v: sc.snowing ? 25 + rn() * 35 : 520 + rn() * 380, l: 10 + rn() * 26, r: 1 + rn() * 2.2, ph: rn() * 6.28}));
+  let last = performance.now();
+  const step = t => { const dt = Math.min(.05, (t - last) / 1000); last = t; c.clearRect(0, 0, 540, 675);
+    ps.forEach(p => { p.y += p.v * dt; if (sc.snowing) p.x += Math.sin(t / 900 + p.ph) * 12 * dt; else p.x -= p.v * dt * .18;
+      if (p.y > 690) { p.y = -20; p.x = rn() * 600 - 30; } if (p.x < -40) p.x += 620;
+      if (sc.snowing) { c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(p.x, p.y, p.r, 0, 7); c.fill(); }
+      else { c.strokeStyle = 'rgba(200,220,245,.5)'; c.lineWidth = 1; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x + p.l * .18, p.y - p.l); c.stroke(); } });
+    fxRaf = requestAnimationFrame(step); };
+  fxRaf = requestAnimationFrame(step);
+}
+function sceneText(info){
+  const sc = info.scene; if (!info.weather) return '날씨 기록이 없어 구름과 비·눈은 그리지 않았어요';
+  const when = info.timeKnown && !sc.forced ? '태어난 시각(' + pad2(sc.hour) + '시)' : sc.rep ? '그날 ' + (sc.snowing ? '눈이' : '비가') + ' 가장 많이 온 ' + sc.hour + '시 무렵' : '그날 밤 9시 무렵';
+  const bits = ['구름 ' + Math.round(sc.cloud) + '%']; if (sc.snowing) bits.push('시간당 눈 ' + sc.snow.toFixed(1) + 'cm'); else if (sc.raining) bits.push('시간당 비 ' + sc.precip.toFixed(1) + 'mm');
+  const lbl = {day: '낮', dusk: '해 뜨기·지기 무렵', night: '밤'}[info.sky.mode];
+  return when + ' · ' + lbl + ' · ' + bits.join(' · ') + ' (그림은 이 값에 맞춘 일러스트예요)';
+}
+
+// ---------- 흐름 ----------
+const S = {};
+async function make(dateStr, timeStr, cityIdx, silent){
+  const err = $('err'); err.textContent = '';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr || ''); if (!m) { err.textContent = '생년월일을 입력해 주세요.'; return; }
+  const y = +m[1], mo = +m[2], d = +m[3], today = new Date(), todayUtcMid = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+  const bUtcMid = Date.UTC(y, mo - 1, d); if (isNaN(bUtcMid) || new Date(bUtcMid).getUTCDate() !== d) { err.textContent = '올바른 날짜가 아니에요.'; return; }
+  if (bUtcMid > todayUtcMid) { err.textContent = '오늘보다 앞선 날짜를 넣어 주세요.'; return; }
+  if (y < 1900) { err.textContent = '1900년 이후 날짜만 계산할 수 있어요.'; return; }
+  const timeKnown = /^\d{2}:\d{2}$/.test(timeStr || ''), hh = timeKnown ? +timeStr.slice(0, 2) : 12, mm = timeKnown ? +timeStr.slice(3) : 0;
+  const city = CITIES[+cityIdx] || CITIES[0], birthMs = Date.UTC(y, mo - 1, d, hh - 9, mm);      // 한국 표준시(UTC+9) 기준
+  const moon = moonAt(jdOf(birthMs)), days = Math.round((todayUtcMid - bUtcMid) / DAY), fulls = countFullMoons(birthMs, Date.now());
+  const wd = WD[new Date(bUtcMid).getUTCDay()];
+  let weather = null, weatherMsg = '';
+  const wOk = y >= 1940 && bUtcMid <= todayUtcMid - 5 * DAY;
+  if (!wOk) weatherMsg = y < 1940 ? '1940년 이전은 날씨 기록이 없어 달 모양만 보여요' : '아직 날씨 기록이 준비되지 않았어요';
+  $('go').disabled = true; $('go').textContent = '그날의 하늘을 찾는 중…';
+  if (wOk) { try { weather = await fetchWeather(dateStr, city[1], city[2]); } catch (e) { weatherMsg = '날씨 기록을 불러오지 못했어요'; } }
+  $('go').disabled = false; $('go').textContent = '카드 만들기';
+  const dayMood = $('mood').checked, scene = pickScene(weather, timeKnown, hh, dayMood), sky = skyInfo(weather, scene, timeKnown, hh, mm);
+  const info = {seed: y * 400 + mo * 31 + d, dateLabel: y + '년 ' + mo + '월 ' + d + '일 ' + wd, cityName: city[0], timeKnown, timeLabel: pad2(hh) + ':' + pad2(mm), moon, moonLabel: moonName(moon.p), weather, weatherMsg, days, fulls, scene, sky, poem: poem(weather, moon, scene, timeKnown)};
+  Object.assign(S, info, {dateStr, timeStr, cityIdx, bUtcMid, birthMs});
+  const render = () => drawCard(info, $('cv'), reducedMotion()); render(); startFx(info); if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+  if (document.fonts && document.fonts.load) Promise.all([document.fonts.load('700 62px "Gowun Batang"', info.dateLabel + info.moonLabel + info.poem.join('')), document.fonts.load('400 30px "Noto Sans KR"', info.cityName + '월령 밝기태어난보름달')]).then(render).catch(() => {});
+  document.fonts && document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', render);
+  $('empty').style.display = 'none'; $('stage').classList.add('on'); fillFacts(info, today, todayUtcMid);
+  try { history.replaceState(null, '', '#d=' + dateStr + (timeKnown ? '&t=' + timeStr : '') + '&c=' + cityIdx + (dayMood ? '&m=1' : '')); } catch (e) {}
+  if (!silent) $('stage').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function fillFacts(info, today, todayUtcMid){
+  const li = [], add = (k, v) => li.push('<li><b>' + k + '</b>' + v + '</li>');
+  add('그날의 달', info.moonLabel + ' · 월령 ' + info.moon.age.toFixed(1) + '일 · 밝기 약 ' + Math.round(info.moon.illum * 100) + '%' + (info.timeKnown ? '' : ' (태어난 시각을 몰라 정오 기준)'));
+  add('그날의 날씨', info.weather ? info.cityName + ' · ' + WMO(info.weather.code) + ' · 최고 ' + info.weather.tmax.toFixed(1) + '° / 최저 ' + info.weather.tmin.toFixed(1) + '°' + (info.weather.snow > 0 ? ' · 눈 ' + info.weather.snow.toFixed(1) + 'cm' : (info.weather.rain > 0 ? ' · 강수 ' + info.weather.rain.toFixed(1) + 'mm' : '')) : info.weatherMsg);
+  add('하늘 모습', sceneText(info));
+  if (info.weather && info.timeKnown && !info.scene.forced && !info.scene.raining && !info.scene.snowing && ['rain', 'storm', 'snow'].includes(kind(info.weather.code))) add('참고', '그날은 ' + (kind(info.weather.code) === 'snow' ? '눈이' : '비가') + ' 왔지만 태어난 시각에는 그쳤어요. 왼쪽의 "그날의 비·눈으로 보기"를 켜면 가장 많이 내린 때의 하늘로 바꿔 볼 수 있어요.');
+  if (info.timeKnown && !info.scene.forced && moonUpHint(info.moon, info.sky) === 'down') add('달의 위치', '태어난 시각에는 달이 지평선 아래에 있었을 가능성이 커요. 그림은 그날의 달 모양을 보여 주는 거예요. (뜨고 지는 시각을 어림한 값)');
+  add('살아온 시간', '태어난 지 ' + fmtN(info.days) + '일 (약 ' + fmtN(Math.round(info.days / 7)) + '주)');
+  add('보름달', '지금까지 ' + fmtN(info.fulls) + '번 떴어요');
+  const next = Math.ceil((info.days + 1) / 1000) * 1000, nd = new Date(S.bUtcMid + next * DAY);
+  add('다음 기념일', fmtN(next) + '일째 · ' + nd.getUTCFullYear() + '년 ' + (nd.getUTCMonth() + 1) + '월 ' + nd.getUTCDate() + '일 (' + fmtN(next - info.days) + '일 남음)');
+  let by = today.getFullYear(); const bm = +S.dateStr.slice(5, 7), bd = +S.dateStr.slice(8, 10); if (Date.UTC(by, bm - 1, bd) < todayUtcMid) by++;
+  const bmoon = moonAt(jdOf(Date.UTC(by, bm - 1, bd, 3))); add('다음 생일의 달', by + '년 ' + bm + '월 ' + bd + '일에는 ' + moonName(bmoon.p) + '이 떠요 (밝기 약 ' + Math.round(bmoon.illum * 100) + '%)');
+  $('facts').innerHTML = li.join('');
+  $('notes').textContent = '달 모양은 천문 계산으로 구했고, 밝기는 근사값이에요. 날씨는 관측값이 아니라 기후 재분석 자료(Open-Meteo)에서 가져온 추정치라 실제와 다를 수 있고, 카드의 구름·비·눈은 그 시간별 값에 맞춘 일러스트예요. 시각을 모르면 낮 12시(한국 표준시) 기준이에요.';
+}
+// ---- 생년월일: 연·월·일을 따로 고르는 방식 (휴대폰 기본 날짜 창이 불편해서) ----
+const dY = $('dy'), dM = $('dm'), dD = $('dd');
+(function(){ const opt = (sel, v, t) => { const o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); };
+  opt(dY, '', '년'); for (let y = new Date().getFullYear(); y >= 1900; y--) opt(dY, y, y + '년');
+  opt(dM, '', '월'); for (let m = 1; m <= 12; m++) opt(dM, m, m + '월');
+  opt(dD, '', '일'); for (let d = 1; d <= 31; d++) opt(dD, d, d + '일'); })();
+function fixDays(){ const y = +dY.value || 2000, m = +dM.value || 1, n = new Date(y, m, 0).getDate(), cur = dD.value; dD.innerHTML = ''; const o0 = document.createElement('option'); o0.value = ''; o0.textContent = '일'; dD.appendChild(o0);
+  for (let d = 1; d <= n; d++) { const o = document.createElement('option'); o.value = d; o.textContent = d + '일'; dD.appendChild(o); } if (cur && +cur <= n) dD.value = cur; }
+function syncDate(){ $('date').value = (dY.value && dM.value && dD.value) ? dY.value + '-' + String(dM.value).padStart(2, '0') + '-' + String(dD.value).padStart(2, '0') : ''; }
+dY.onchange = dM.onchange = () => { fixDays(); syncDate(); }; dD.onchange = syncDate;
+function setDateSel(v){ const p = v.split('-'); dY.value = +p[0]; dM.value = +p[1]; fixDays(); dD.value = +p[2]; $('date').value = v; }
+$('form').addEventListener('submit', e => { e.preventDefault(); make($('date').value, $('time').value, $('city').value, false); });
+function toast(t){ const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 1700); }
+const blobOf = () => { const c = document.createElement('canvas'); drawCard(S, c, true); return new Promise(res => c.toBlob(res, 'image/png')); };
+$('dl').onclick = async () => { const a = document.createElement('a'); a.download = '태어난날의하늘_' + S.dateStr + '.png'; a.href = URL.createObjectURL(await blobOf()); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); toast('PNG를 저장했어요'); };
+// ---- GIF 저장: 비·눈이 내리거나 별이 반짝이는 반복 영상 (외부 라이브러리 없이 직접 인코딩) ----
+function gifQuantize(frames){
+  const hist = new Uint32Array(32768);
+  for (const d of frames) for (let i = 0; i < d.length; i += 28) hist[((d[i] >> 3) << 10) | ((d[i + 1] >> 3) << 5) | (d[i + 2] >> 3)]++;
+  const all = []; for (let i = 0; i < 32768; i++) if (hist[i]) all.push(i);
+  const comp = (b, a) => a === 0 ? b >> 10 : a === 1 ? (b >> 5) & 31 : b & 31;
+  let boxes = [all];
+  while (boxes.length < 256) {
+    let bi = -1, bc = 0; boxes.forEach((b, i) => { if (b.length < 2) return; let c = 0; for (const k of b) c += hist[k]; if (c > bc) { bc = c; bi = i; } });
+    if (bi < 0) break; const b = boxes[bi]; let ax = 0, best = -1;
+    for (let a = 0; a < 3; a++) { let lo = 31, hi = 0; for (const k of b) { const v = comp(k, a); if (v < lo) lo = v; if (v > hi) hi = v; } if (hi - lo > best) { best = hi - lo; ax = a; } }
+    b.sort((x, y) => comp(x, ax) - comp(y, ax)); let tot = 0; for (const k of b) tot += hist[k]; let cut = 1, acc = 0;
+    for (let i = 0; i < b.length - 1; i++) { acc += hist[b[i]]; cut = i + 1; if (acc * 2 >= tot) break; }
+    boxes.splice(bi, 1, b.slice(0, cut), b.slice(cut));
+  }
+  const pal = new Uint8Array(768);
+  boxes.forEach((b, i) => { let r = 0, g = 0, bl = 0, c = 0; for (const k of b) { const w = hist[k]; r += (k >> 10) * w; g += ((k >> 5) & 31) * w; bl += (k & 31) * w; c += w; } if (c) { pal[i * 3] = Math.min(255, r / c * 8 + 4); pal[i * 3 + 1] = Math.min(255, g / c * 8 + 4); pal[i * 3 + 2] = Math.min(255, bl / c * 8 + 4); } });
+  return pal;
+}
+function gifIndexer(pal){
+  const lut = new Int16Array(32768).fill(-1), BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+  const near = key => { const r = (key >> 10) * 8 + 4, g = ((key >> 5) & 31) * 8 + 4, b = (key & 31) * 8 + 4; let bi = 0, bd = 1e9; for (let i = 0; i < 256; i++) { const dr = pal[i * 3] - r, dg = pal[i * 3 + 1] - g, db = pal[i * 3 + 2] - b, d = dr * dr * 3 + dg * dg * 4 + db * db * 2; if (d < bd) { bd = d; bi = i; } } return lut[key] = bi; };
+  return (d, w, h) => { const out = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = (y * w + x) * 4, o = BAY[(y & 3) * 4 + (x & 3)] - 7.5, r = clamp(d[i] + o, 0, 255), g = clamp(d[i + 1] + o, 0, 255), b = clamp(d[i + 2] + o, 0, 255), key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3), v = lut[key]; out[y * w + x] = v >= 0 ? v : near(key); } return out; };
+}
+function gifLZW(px, minCode){
+  const clear = 1 << minCode, eoi = clear + 1, out = []; let size = minCode + 1, next = eoi + 1, cur = 0, bits = 0; const tbl = new Int32Array(4096 * 256).fill(-1);
+  const emit = c => { cur |= c << bits; bits += size; while (bits >= 8) { out.push(cur & 255); cur >>= 8; bits -= 8; } };
+  emit(clear); let pre = px[0];
+  for (let i = 1; i < px.length; i++) { const k = px[i], key = (pre << 8) | k, hit = tbl[key];
+    if (hit < 0) { emit(pre); if (next === 4096) { emit(clear); next = eoi + 1; size = minCode + 1; tbl.fill(-1); } else { if (next >= (1 << size)) size++; tbl[key] = next++; } pre = k; } else pre = hit; }
+  emit(pre); emit(eoi); if (bits > 0) out.push(cur & 255); return out;
+}
+function gifEncode(frames, w, h, delay){
+  const pal = gifQuantize(frames), idx = gifIndexer(pal), parts = [], u16 = n => [n & 255, n >> 8];
+  parts.push(new Uint8Array([71, 73, 70, 56, 57, 97, ...u16(w), ...u16(h), 0xF7, 0, 0]), pal, new Uint8Array([0x21, 0xFF, 0x0B, ...'NETSCAPE2.0'.split('').map(c => c.charCodeAt(0)), 3, 1, 0, 0, 0]));
+  for (const d of frames) {
+    parts.push(new Uint8Array([0x21, 0xF9, 4, 0x04, ...u16(delay), 0, 0, 0x2C, 0, 0, 0, 0, ...u16(w), ...u16(h), 0, 8]));
+    const data = gifLZW(idx(d, w, h), 8), blk = []; for (let i = 0; i < data.length; i += 255) { const s = data.slice(i, i + 255); blk.push(s.length); for (const v of s) blk.push(v); } blk.push(0); parts.push(new Uint8Array(blk));
+  }
+  parts.push(new Uint8Array([0x3B])); return new Blob(parts, {type: 'image/gif'});
+}
+function gifPlan(info){   // 반복되는 움직임: 비 / 눈 / 별 반짝임. 움직일 게 없으면 null
+  const sc = info.scene || {}, cov = clamp((sc.cloud || 0) / 100, 0, 1), W = 432, H = 540, r = rng(info.seed + 4040), M = 30;
+  if (sc.snowing) { const n = Math.round(clamp(50 + sc.snow * 500, 50, 220)), ps = Array.from({length: n}, () => ({x: r() * W, y: r() * (H + M * 2), rad: .8 + r() * 2.2, m: 1 + Math.floor(r() * 2), ph: r() * 6.283}));
+    return {F: 40, delay: 10, draw: (c, f) => { c.fillStyle = 'rgba(255,255,255,.88)'; ps.forEach(p => { const y = ((p.y + (H + M * 2) * f / 40) % (H + M * 2)) - M, x = p.x + 11 * Math.sin(6.283 * f / 40 * p.m + p.ph); c.beginPath(); c.arc(x, y, p.rad, 0, 7); c.fill(); }); }}; }
+  if (sc.raining) { const n = Math.round(clamp(50 + sc.precip * 90, 50, 260)), ps = Array.from({length: n}, () => ({x: r() * (W + 60) - 30, y: r() * (H + M * 2), l: 9 + r() * 20, k: r() < .4 ? 1 : 2}));
+    return {F: 28, delay: 7, draw: (c, f) => { c.strokeStyle = 'rgba(200,220,245,.5)'; c.lineWidth = 1; ps.forEach(p => { const y = ((p.y + (H + M * 2) * p.k * f / 28) % (H + M * 2)) - M; c.beginPath(); c.moveTo(p.x, y); c.lineTo(p.x - p.l * .15, y + p.l); c.stroke(); }); }}; }
+  if (info.sky && info.sky.mode !== 'day' && cov < .85) { const n = 60, ps = []; while (ps.length < n) { const x = r() * W, y = 90 + r() * 330; if (Math.hypot(x - W / 2, y - 224) < 100) continue; ps.push({x, y, s: .8 + r() * 1.5, ph: r() * 6.283}); }
+    return {F: 24, delay: 8, draw: (c, f) => ps.forEach(p => { const a = .15 + .85 * Math.pow(.5 + .5 * Math.sin(6.283 * f / 24 + p.ph), 2); c.fillStyle = 'rgba(255,255,255,' + a * (1 - cov) + ')'; c.beginPath(); c.arc(p.x, p.y, p.s, 0, 7); c.fill(); })}; }
+  return null;
+}
+$('gif').onclick = async () => {
+  const plan = gifPlan(S); if (!plan) { toast('움직일 게 없는 하늘이라 GIF 대신 PNG로 저장해 주세요'); return; }
+  const btn = $('gif'); btn.disabled = true; const W = 432, H = 540, big = document.createElement('canvas'); drawCard(S, big, false);
+  const base = document.createElement('canvas'); base.width = W; base.height = H; const bx = base.getContext('2d', {willReadFrequently: true}); bx.imageSmoothingQuality = 'high'; bx.drawImage(big, 0, 0, W, H);
+  const frames = [], fc = document.createElement('canvas'); fc.width = W; fc.height = H; const c = fc.getContext('2d', {willReadFrequently: true});
+  try {
+    for (let f = 0; f < plan.F; f++) { c.globalCompositeOperation = 'source-over'; c.drawImage(base, 0, 0); plan.draw(c, f); frames.push(new Uint8ClampedArray(c.getImageData(0, 0, W, H).data)); }
+    toast('GIF를 만드는 중이에요… (몇 초 걸려요)'); await new Promise(res => setTimeout(res, 50));
+    const blob = gifEncode(frames, W, H, plan.delay), a = document.createElement('a'); a.download = '태어난날의하늘_' + S.dateStr + '.gif'; a.href = URL.createObjectURL(blob); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('GIF를 저장했어요 (' + (blob.size / 1048576).toFixed(1) + 'MB)');
+  } catch (e) { toast('GIF를 만들지 못했어요'); } finally { btn.disabled = false; }
+};
+$('copy').onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({'image/png': blobOf()})]); toast('이미지를 복사했어요'); } catch (e) { toast('복사가 안 돼요. PNG 저장을 이용해 주세요'); } };
+$('share').onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast('링크를 복사했어요'); } catch (e) { toast('복사하지 못했어요'); } };
+
+(function(){   // 링크의 #d=날짜&t=시각&c=지역 복원 (값은 모두 검증)
+  const h = new URLSearchParams(location.hash.slice(1)), d = h.get('d'), t = h.get('t'), c = h.get('c'); $('mood').checked = h.get('m') === '1';
+  if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) { setDateSel(d); if (t && /^\d{2}:\d{2}$/.test(t)) $('time').value = t; if (c !== null && /^\d{1,3}$/.test(c) && +c < CITIES.length) { $('prov').value = CITIES[+c][3]; fillCity(CITIES[+c][3], +c); } make(d, $('time').value, $('city').value, true); }
+})();
+</script>
+</body>
+</html>
