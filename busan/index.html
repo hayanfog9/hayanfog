@@ -6,13 +6,16 @@
 <title>부산 여행 동선 플래너 · 맛집 지도</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="부산 맛집과 명소 350여 곳을 담고 순서를 끌어서 바꾸면 지도와 이동 시간이 함께 바뀌는 무료 여행 동선 플래너. 추천 코스, 먹거리 필터, 일정 복사를 지원해요.">
-<link rel="canonical" href="https://hayanfog9.github.io/busan-trip-7r4k/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website"><meta property="og:title" content="부산 여행 동선 플래너 · 맛집 지도">
 <meta property="og:description" content="부산 맛집과 명소를 담고 순서를 바꾸면 지도와 이동 시간이 바뀌어요.">
-<meta property="og:url" content="https://hayanfog9.github.io/busan-trip-7r4k/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"부산 여행 동선 플래너","url":"https://hayanfog9.github.io/busan-trip-7r4k/","applicationCategory":"TravelApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Do+Hyeon&family=IBM+Plex+Sans+KR:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>/* 글꼴: Gowun Batang·Do Hyeon·Noto Sans KR·Hayanfog Sans KR·Hayanfog Mono — SIL Open Font License 1.1 (fonts/OFL_*.txt), github.com/google/fonts, 쓰는 글자만 남긴 woff */
+@font-face{font-family:"Do Hyeon";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/DoHyeon-Regular.woff") format("woff")}
+@font-face{font-family:"Hayanfog Sans KR";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/HayanfogSansKR-Regular.woff") format("woff")}
+@font-face{font-family:"Hayanfog Sans KR";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/HayanfogSansKR-Medium.woff") format("woff")}
+@font-face{font-family:"Hayanfog Sans KR";font-weight:600;font-style:normal;font-display:swap;src:url("../fonts/HayanfogSansKR-SemiBold.woff") format("woff")}
+@font-face{font-family:"Hayanfog Mono";font-weight:500;font-style:normal;font-display:swap;src:url("../fonts/HayanfogMono-Medium.woff") format("woff")}</style>
 <style>
 /* Layout: 3 columns on desktop (places | day itinerary | chart map), stacked on phones with map first */
 :root {
@@ -33,8 +36,8 @@
   --teal: #0f5c6e;
   --chip: #e3e9e6;
   --font-display: "Do Hyeon", "Malgun Gothic", sans-serif;
-  --font-body: "IBM Plex Sans KR", "Malgun Gothic", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  --font-body: "Hayanfog Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-mono: "Hayanfog Mono", ui-monospace, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -155,6 +158,14 @@ header p { margin: 2px 0 0; color: var(--muted); font-size: 13px; }
 .notice { margin: 14px 0 0; color: var(--muted); font-size: 12px; max-width: 80ch; }
 #course { font: inherit; font-size: 13px; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; max-width: 100%; }
 </style>
+<meta property="og:url" content="https://hayanfog.com/busan/">
+<meta property="og:image" content="https://hayanfog.com/img/og/busan.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="부산 동선 플래너">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hayanfog.com/img/og/busan.jpg">
+<link rel="canonical" href="https://hayanfog.com/busan/">
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
@@ -924,5 +935,8 @@ window.addEventListener("hashchange",()=>{ const id=location.hash.slice(1); if(i
   await selectCity(id,false);
 })();
 </script>
+<script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
+window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
+<script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

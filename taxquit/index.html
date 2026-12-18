@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>세금 퇴근 시간 계산기 | 내 월급은 몇 시부터 내 몫일까</title>
 <meta name="description" content="세전 월급과 가구원 수, 사는 곳을 넣으면 하루 8시간 중 몇 시까지 세금과 4대보험, 집세, 식비를 내는지, 몇 시부터가 내 몫인지 시간표로 보여 줘요. 월급 실수령액 계산기와 같은 2026 기준, 입력한 내용은 저장하지 않아요.">
-<link rel="canonical" href="https://hayanfog9.github.io/tax-quit-5m8r/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="세금 퇴근 시간 계산기">
 <meta property="og:description" content="월급을 하루 8시간으로 쪼개면, 몇 시부터가 진짜 내 몫일까요? 공식 통계로 계산해 보세요.">
-<meta property="og:url" content="https://hayanfog9.github.io/tax-quit-5m8r/">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"세금 퇴근 시간 계산기","url":"https://hayanfog9.github.io/tax-quit-5m8r/","applicationCategory":"FinanceApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%2314305a'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23e6cf8a' stroke-width='2.4'/%3E%3Cpath d='M16 10v6l4 2' stroke='%23e6cf8a' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -59,6 +57,14 @@ table{border-collapse:collapse;width:100%;font-size:13px;margin-top:8px}th,td{bo
 footer{font-size:13px;color:var(--sub);margin-top:20px}
 .hide{display:none!important}
 </style>
+<meta property="og:url" content="https://hayanfog.com/taxquit/">
+<meta property="og:image" content="https://hayanfog.com/img/og/taxquit.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="세금 퇴근 시간">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hayanfog.com/img/og/taxquit.jpg">
+<link rel="canonical" href="https://hayanfog.com/taxquit/">
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
@@ -179,8 +185,9 @@ function compute(){
   const short=costs>g?costs-g:0;
   return {g,h,r,o,m,rows,costs,mineMin,short};
 }
-const SRC=(function(){try{return new URLSearchParams(location.search).get('s')||''}catch(e){return ''}})();
-function qs(R,t){return '?w='+R.g+'&h='+R.h+'&r='+R.r+'&o='+(R.o?1:0)+(t?'&s='+encodeURIComponent(t):'')}
+function QP(){try{const q=new URLSearchParams(location.search);new URLSearchParams(location.hash.slice(1)).forEach((v,k)=>q.set(k,v));return q}catch(e){return new URLSearchParams('')}}
+const SRC=QP().get('s')||'';
+function qs(R,t){return '#w='+R.g+'&h='+R.h+'&r='+R.r+'&o='+(R.o?1:0)+(t?'&s='+encodeURIComponent(t):'')}
 function render(){
   const R=compute();last=R;if(!R){return}
   $("out").classList.remove("hide");
@@ -243,7 +250,7 @@ function drawCard(R){
   const L2=R.short>0?"오늘은 내 몫이 없어요(월 "+Math.round(R.short/10000).toLocaleString("ko-KR")+"만 원 부족)":"진짜 내 몫은 "+clock(R.mineMin)+"부터";
   x.fillText(L2,60,946);
   x.fillStyle="#9aa8c2";x.font="500 24px "+getComputedStyle(document.body).fontFamily;
-  x.fillText("평균 생활비 가정 · 세금·금융 상담 아님 · hayanfog9.github.io/tax-quit-5m8r",60,1010);
+  x.fillText("평균 생활비 가정 · 세금·금융 상담 아님 · hayanfog.com/taxquit/",60,1010);
   $("cardimg").src=cv.toDataURL("image/png");
 }
 function msg(t){$("msg").textContent=t}
@@ -260,7 +267,7 @@ $("gross").addEventListener("input",()=>{fmt();render()});
 $("hh").addEventListener("change",render);
 document.querySelectorAll("input[type=radio]").forEach(e=>e.addEventListener("change",render));
 (function init(){
-  try{const q=new URLSearchParams(location.search);const s=+q.get("w"),h=+q.get("h"),r=q.get("r"),o=q.get("o");
+  try{const q=QP();const s=+q.get("w"),h=+q.get("h"),r=q.get("r"),o=q.get("o");
     if(s>=770000&&s<=100000000)$("gross").value=s.toLocaleString("ko-KR");
     if(h>=1&&h<=5)$("hh").value=String(h);
     if(RIR[r])document.querySelector('input[name=r][value='+r+']').checked=true;
@@ -272,5 +279,8 @@ document.querySelectorAll("input[type=radio]").forEach(e=>e.addEventListener("ch
   render();
 })();
 </script>
+<script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
+window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
+<script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

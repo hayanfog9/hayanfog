@@ -4,18 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>태어난 날의 별자리 - 생일 밤하늘 별자리 지도 만들기</title>
-<meta name="description" content="생년월일과 지역을 넣으면 내가 태어난 날 밤 하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요. 별자리 그림과 이름을 켜고 끌 수 있고 GIF로 저장할 수 있어요.">
-<link rel="canonical" href="https://hayanfog9.github.io/star-sky-5h2n/">
+<meta name="description" content="생년월일과 지역을 넣으면 내가 태어난 날 밤하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요. 별자리 그림과 이름을 켜고 끌 수 있고 GIF로 저장할 수 있어요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="태어난 날의 별자리 - 생일 밤하늘 별자리 지도 만들기">
-<meta property="og:description" content="생년월일과 지역을 넣으면 내가 태어난 날 밤 하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요. 별자리 그림과 이름을 켜고 끌 수 있고 GIF로 저장할 수 있어요.">
-<meta property="og:url" content="https://hayanfog9.github.io/star-sky-5h2n/">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "태어난 날의 별자리", "description": "생년월일과 지역을 넣으면 내가 태어난 날 밤 하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요. 별자리 그림과 이름을 켜고 끌 수 있고 GIF로 저장할 수 있어요.", "url": "https://hayanfog9.github.io/star-sky-5h2n/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "JW"}}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<meta property="og:description" content="생년월일과 지역을 넣으면 내가 태어난 날 밤하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요. 별자리 그림과 이름을 켜고 끌 수 있고 GIF로 저장할 수 있어요.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "태어난 날의 별자리", "description": "생년월일과 지역을 넣으면 내가 태어난 날 밤하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요. 별자리 그림과 이름을 켜고 끌 수 있고 GIF로 저장할 수 있어요.", "url": "https://hayanfog9.github.io/star-sky-5h2n/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "author": {"@type": "Person", "name": "JW"}}</script>
+<style>/* 글꼴: Gowun Batang·Do Hyeon·Noto Sans KR·IBM Plex Sans KR·IBM Plex Mono — SIL Open Font License 1.1 (fonts/OFL_*.txt), github.com/google/fonts, 쓰는 글자만 남긴 woff */
+@font-face{font-family:"Gowun Batang";font-weight:400;font-style:normal;font-display:swap;src:url("../fonts/GowunBatang-Regular.woff") format("woff")}
+@font-face{font-family:"Gowun Batang";font-weight:700;font-style:normal;font-display:swap;src:url("../fonts/GowunBatang-Bold.woff") format("woff")}
+@font-face{font-family:"Noto Sans KR";font-weight:400 700;font-style:normal;font-display:swap;src:url("../fonts/NotoSansKR-VF.woff") format("woff")}</style>
 <style>
   :root{--bg:#f3eee6;--panel:#fffdf8;--line:#e3d9c8;--text:#2b2118;--sub:#6b5b48;--acc:#8a5a00}
   *{box-sizing:border-box}
@@ -47,6 +45,14 @@
   .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2b2118;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
   .toast.on{opacity:1}
 </style>
+<meta property="og:url" content="https://hayanfog.com/starsky/">
+<meta property="og:image" content="https://hayanfog.com/img/og/starsky.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="태어난 날의 별자리">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hayanfog.com/img/og/starsky.jpg">
+<link rel="canonical" href="https://hayanfog.com/starsky/">
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
@@ -485,5 +491,8 @@ $('share').onclick = async () => { try { await navigator.clipboard.writeText(loc
 })();
 window.__sky = {compute, makeFrame, planetRaDec, moonRaDec, sunRaDec, precess, jdOf, kstOffset};
 </script>
+<script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
+window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
+<script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>나만의 로또 번호 생성기 | 시침이네 테마가게</title>
 <meta name="description" content="생일과 행운의 숫자를 넣으면 숫자마다 이유가 붙은 로또 6/45 번호 5게임을 만들어 줘요. 재미용이며 당첨 확률은 모든 번호가 같아요. 입력한 내용은 저장하거나 전송하지 않아요.">
-<link rel="canonical" href="https://hayanfog9.github.io/lotto-pick-5n8c/">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="나만의 로또 번호 생성기">
 <meta property="og:description" content="생일과 행운의 숫자로 숫자마다 이유가 붙은 5게임을 만들어요. 재미용이며 당첨 확률은 모든 번호가 같아요.">
-<meta property="og:url" content="https://hayanfog9.github.io/lotto-pick-5n8c/">
 <meta name="robots" content="index,follow">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"나만의 로또 번호 생성기","url":"https://hayanfog9.github.io/lotto-pick-5n8c/","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"author":{"@type":"Person","name":"JW"}}</script>
 <style>
@@ -77,6 +75,14 @@ a{color:var(--acc)}footer{font-size:13px;color:var(--ink2);margin-top:26px}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);font-weight:700;border-radius:4px;padding:8px 16px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;text-align:center}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
+<meta property="og:url" content="https://hayanfog.com/lotto/">
+<meta property="og:image" content="https://hayanfog.com/img/og/lotto.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="나만의 로또 번호 생성기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://hayanfog.com/img/og/lotto.jpg">
+<link rel="canonical" href="https://hayanfog.com/lotto/">
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
@@ -213,7 +219,7 @@ function saveImg(){if(!last)return;var W=1080,pad=56,cv=document.createElement('
   var y=190;last.games.forEach(function(g,i){c.fillStyle='#1B2447';c.font='800 26px '+FONT;c.fillText((i+1)+'게임',pad,y+30);
     g.forEach(function(p,k){var x=pad+130+k*140;c.beginPath();c.arc(x+34,y+22,34,0,7);c.fillStyle=cols[bcls(p.n)];c.fill();c.fillStyle='#fff';c.font='800 32px '+FONT;c.textAlign='center';c.fillText(p.n,x+34,y+33);c.textAlign='left'});
     c.fillStyle='#58627F';c.font='22px '+FONT;blocks[i].forEach(function(l,j){c.fillText(l,pad,y+88+j*30)});y+=84+blocks[i].length*30+22});
-  c.fillStyle='#B3261E';c.font='800 26px '+FONT;c.fillText('재미용이며 당첨 확률은 모든 번호가 같습니다',pad,y+40);c.fillStyle='#58627F';c.font='22px '+FONT;c.fillText('로또 구매는 만 19세 이상 · 시침이네 테마가게 hayanfog9.github.io/lotto-pick-5n8c/',pad,y+80);
+  c.fillStyle='#B3261E';c.font='800 26px '+FONT;c.fillText('재미용이며 당첨 확률은 모든 번호가 같습니다',pad,y+40);c.fillStyle='#58627F';c.font='22px '+FONT;c.fillText('로또 구매는 만 19세 이상 · 시침이네 테마가게 hayanfog.com/lotto/',pad,y+80);
   cv.toBlob(function(bl){if(!bl){toast('이미지를 만들지 못했어요');return}var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='lotto-5games-'+last.ds+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('이미지를 저장했어요')},'image/png')}
 /* ---- 지난 기록 ---- */
 var LAST=D[D.length-1],P={m:5,q:13,y:52},per='m';
@@ -243,5 +249,8 @@ $('clr').onclick=function(){['birth','lucky','must','excl'].forEach(function(i){
 window.LG={gen:gen,counts:counts,D:D,parseNums:parseNums,signIdx:signIdx};
 init();
 </script>
+<script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
+window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
+<script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
