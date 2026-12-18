@@ -194,6 +194,11 @@ a{color:inherit}
   #sdash{fill:none;stroke:#f4d77c;stroke-width:2.6;stroke-linecap:round;opacity:0;filter:drop-shadow(0 0 4px rgba(246,214,120,.9))}
   #needle{opacity:0}
   .fl.cur .tile{animation:arrive .62s cubic-bezier(.2,.8,.2,1) both}
+  /* 12/19 떨림 고침: 손가락으로 밀어서(또는 이미 보이던 카드로) 도착한 경우엔 흐림·튐 없이 또렷하게 시작 */
+  .fl.cur.swiped .tile{animation-name:arriveS}
+  .fl.cur.swiped .drift{animation-name:bobS}
+  @keyframes arriveS{from{filter:blur(0);opacity:1}to{filter:blur(0);opacity:1}}
+  @keyframes bobS{from{transform:translate3d(0,0,0) rotate(0)}to{transform:translate3d(6px,-8px,0) rotate(.6deg)}}
   @keyframes arrive{0%{filter:blur(8px);opacity:.35}50%{filter:blur(3px);opacity:.75}100%{filter:blur(0);opacity:1}}
   .sheep.tug{animation:tug .75s cubic-bezier(.3,1.4,.5,1)}
   @keyframes tug{0%{transform:rotate(0) translateY(0)}30%{transform:rotate(calc(var(--td,1)*-11deg)) translateY(3px)}65%{transform:rotate(calc(var(--td,1)*6deg)) translateY(-2px)}100%{transform:rotate(0) translateY(0)}}
@@ -923,7 +928,10 @@ html.still #gate h1,html.still .door{animation:none!important}
     }
   }
   /* ── 폰: 가운데 장 따라 떠오르는 느낌·번호 ── */
-  var ticking=false;
+  var ticking=false;window.hfSwipeUntil=0;
+  rail.addEventListener('touchstart',function(){window.hfSwipeUntil=1e12;},{passive:true});
+  rail.addEventListener('touchend',function(){window.hfSwipeUntil=performance.now()+1600;},{passive:true});
+  rail.addEventListener('touchcancel',function(){window.hfSwipeUntil=performance.now()+1600;},{passive:true});
   function track(){
     if(!phone())return;
     var mid=rail.scrollLeft+rail.clientWidth/2,best=0,bd=1e9;
@@ -932,13 +940,19 @@ html.still #gate h1,html.still .door{animation:none!important}
       el.style.setProperty('--t',t.toFixed(3));
       if(d<bd){bd=d;best=i;}
     });
-    items.forEach(function(el,i){el.classList.toggle('cur',i===best&&bd<el.offsetWidth*.35);});
+    items.forEach(function(el,i){
+      var on=i===best&&bd<el.offsetWidth*.35;
+      if(on&&!el.classList.contains('cur')){el.classList.toggle('swiped',performance.now()<window.hfSwipeUntil);}
+      if(!on)el.classList.remove('swiped');
+      el.classList.toggle('cur',on);
+    });
     if(best!==idx||!count.textContent){idx=best;}
     count.textContent=(best+1)+' / '+items.length;
   }
   rail.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;track();});}},{passive:true});
   function goTo(i){
     var el=items[i];if(!el)return;
+    window.hfSwipeUntil=performance.now()+1800; /* 점·전부 보기로 도착해도 이미 보이던 카드가 다시 흐려지지 않게 */
     rail.scrollTo({left:el.offsetLeft+el.offsetWidth/2-rail.clientWidth/2,behavior:reduce?'auto':'smooth'});
   }
   /* 전부 보기: 작은 그림 목록 → 누르면 그 장으로 넘어가요 */
@@ -1142,7 +1156,7 @@ html.still #gate h1,html.still .door{animation:none!important}
     items.forEach(function(el,i){
       var g=document.createElementNS(NS,'path');g.setAttribute('d',STAR);g.setAttribute('class','cs');csvg.appendChild(g);stars.push(g);
       var b=document.createElement('button');b.type='button';b.className='cb';b.setAttribute('aria-label',(i+1)+'번째 그림, '+el.getAttribute('data-name'));
-      b.addEventListener('click',function(){rail.scrollTo({left:el.offsetLeft+el.offsetWidth/2-rail.clientWidth/2,behavior:reduce?'auto':'smooth'});});
+      b.addEventListener('click',function(){window.hfSwipeUntil=performance.now()+1800;rail.scrollTo({left:el.offsetLeft+el.offsetWidth/2-rail.clientWidth/2,behavior:reduce?'auto':'smooth'});});
       cons.appendChild(b);btns.push(b);
     });
     function placeCons(){
