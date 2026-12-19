@@ -113,6 +113,16 @@ const LINES = [
 '저녁에는 털을 빗고 일찍 누울 거예요. 벌써 조금 졸린 것 같아요…',
 '내일 쓸 찻잔을 미리 꺼내 놨어요. 아침에 보면 반가울 것 같아요.',
 '오늘 여기까지 와 줘서 반가워요. 문 열어 두길 잘했다 싶어요.',
+'늦잠 잔 아침도 토스트는 바삭해요.',
+'걱정은 신발 옆에 벗어 둬요.',
+'양말 한 짝은 아직 모험 중이에요.',
+'빵 봉지 안쪽에 아침 냄새가 남았어요.',
+'한숨을 푹 쉬니 앞머리가 들썩여요.',
+'달이 덜 찬 날엔 제 볼을 빌려드려요.',
+'긴 실 한 가닥에 양 둘이면 줄넘기예요.',
+'친구 몫으로 남긴 딸기가 제일 커요.',
+'책에 볼을 대니 한 줄이 뺨에 찍혔어요.',
+'오늘은 여기까지 꿰매고 매듭지어요.',
 ];
 const actions=[
 '두 손바닥을 살살 비비기','어깨를 올렸다 툭 내리기','노래 한 소절 흥얼거리기',
@@ -133,7 +143,7 @@ function today(now=Date.now()){
  const label=`${date.getUTCFullYear()}년 ${date.getUTCMonth()+1}월 ${date.getUTCDate()}일 ${'일월화수목금토'[date.getUTCDay()]}요일`;
  const id=dayNumber%8+1;
  const [color,hex]=colors[(dayNumber*5+1)%8];
- return {iso,label,id,name:names[id-1],color,hex,desc:LINES[(dayNumber*7+3)%30],action:actions[(dayNumber*3+2)%30]};
+ return {iso,label,id,name:names[id-1],color,hex,desc:LINES[(dayNumber*7+3)%LINES.length],action:actions[(dayNumber*3+2)%30]};
 }
 document.querySelector('.home').href=BASE+'index.html';
 let main=document.querySelector('main');
