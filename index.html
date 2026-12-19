@@ -779,6 +779,26 @@ html.open::after{animation:fogup .86s linear both}
 @keyframes fogup{0%{opacity:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}38%{opacity:.5;animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){html.open::after{animation:none}}
 
+/* 12/20 JW 폰 녹화 1713(올린 뒤) ①: 폰 첫 화면에서 식구 그림 위 흰 안개가 칸마다 있다/없다 깜빡였어요.
+   원인: 안개 한 장(.fogcv)이 마스크 구멍 크기를 계속 바꾸고(@property 숨쉬기), 그 안에서 구름 넷이 움직이고, 온 화면에 overlay 섞기(.grain)와
+   움직이는 그림 위 filter가 겹쳐 폰 GPU가 칸마다 다르게 합쳤어요 → 폰에서는 식구 위의 안개를 '멈춘 한 장'으로 두고(마스크·섞기·필터 층은 안 움직임),
+   안개 흐름은 식구 밖 위쪽 하늘 한 줄(.mists)에서만 흘러요. PC는 그대로. */
+@media (max-width:859px),(hover:none) and (pointer:coarse){
+  .fogcv{animation:none!important;--b0:1;--b1:1;--b2:1}
+  .fogcv .mist{display:none!important}
+  .grain{display:none}
+  .scene{filter:none}
+  .scene::after{background:linear-gradient(rgba(0,0,0,.16),rgba(0,0,0,.16)),linear-gradient(180deg,rgba(44,66,102,.36),rgba(74,90,128,.08) 50%,rgba(30,46,72,.3))}
+  .mists::before{content:'';position:absolute;left:0;top:-6%;width:110vmax;height:26vh;opacity:0;transform:translate3d(-135vw,0,0);will-change:transform,opacity;pointer-events:none;
+    background:radial-gradient(ellipse 30% 42% at 34% 52%,rgba(190,203,228,.5),rgba(190,203,228,.2) 48%,rgba(190,203,228,0)),radial-gradient(ellipse 28% 40% at 66% 46%,rgba(190,203,228,.46),rgba(190,203,228,.18) 48%,rgba(190,203,228,0));
+    animation:mpass 90s linear -35s infinite}
+  .open #gate .mists::before{animation-play-state:paused!important}
+}
+/* 제목 '숨쉬기'가 1에서 끝난 등장(rise1) 뒤 .86에서 새로 시작해 1.65초쯤 밝기가 뚝 떨어졌어요 → 1에서 시작해 .86까지 내려갔다 올라오는 한 주기로(떨어짐 없이 매끈) */
+@keyframes breatheS{0%,100%{opacity:1}50%{opacity:.86}}
+#gate h1{animation:rise1 1s ease-out both,breatheS 18s ease-in-out 1s infinite}
+html.seen #gate h1{animation:rise1 .5s ease-out both,breatheS 18s ease-in-out .5s infinite}
+
 /* ④ 폰 세로: 식구 사진을 조금 키워 쪽지와 안 겹치게(JW OK, 안 1). 꼬리 위가 쪽지에 7px 가려서 18px 내림(QA 12/19) */
 .scene.tall{background-size:auto 114%;background-position:30% calc(100% + 18px)}
 </style>
@@ -953,44 +973,70 @@ html.open::after{animation:fogup .86s linear both}
   }
   /* ── 폰: 가운데 장 따라 떠오르는 느낌·번호 ── */
   var ticking=false;window.hfSwipeUntil=0;
-  rail.addEventListener('touchstart',function(){window.hfSwipeUntil=1e12;},{passive:true});
-  rail.addEventListener('touchend',function(){window.hfSwipeUntil=performance.now()+1600;},{passive:true});
-  rail.addEventListener('touchcancel',function(){window.hfSwipeUntil=performance.now()+1600;},{passive:true});
+  rail.addEventListener('touchstart',function(){window.hfSwipeUntil=1e12;readyGhosts();},{passive:true});
+  rail.addEventListener('touchend',function(){window.hfSwipeUntil=performance.now()+1600;clearTimeout(preT);preT=setTimeout(dropPre,2200);},{passive:true});
+  rail.addEventListener('touchcancel',function(){window.hfSwipeUntil=performance.now()+1600;clearTimeout(preT);preT=setTimeout(dropPre,2200);},{passive:true});
   /* 12/20 손가락으로 넘길 때도 PC 마우스처럼 샤샤샥 잔상: 떠나는 카드 자리에만 흐린 복사본 둘이 뒤에 남았다 사라져요(도착 카드는 그대로 또렷) */
   var lastSL=0;
-  function trail(el,dir){
-    var pp=el.querySelector('.pop');if(!pp||el.querySelectorAll('.ghost').length>5)return;
-    var W=innerWidth;
-    [[0,.5,1.5,.08],[.03,.35,2.5,.16],[.06,.22,4,.24]].forEach(function(c){
+  /* 12/20 JW 폰 녹화 1713 ②: 넘기는 동안 50~59ms마다 한 번 끊겼어요(초당 17~20장). 잔상 복사본 셋에 blur 필터 전환이 큰 그림 셋을 칸마다 다시 그렸기 때문 →
+     복사본 둘, blur 없이 transform·opacity만, 손가락이 닿는 순간(넘기기 시작 전)에 숨은 복사본을 미리 만들어 그림도 미리 풀어 두고, will-change는 넘기는 동안만 켜요.
+     잔상 모양(도착 쪽으로 옅어짐)은 그대로. */
+  var preG=null,preT=0;
+  function decodeImg(i){var el=items[i],im=el&&el.querySelector('.pop:not(.ghost) .tile img');if(im&&im.decode&&!im._dc){im._dc=1;im.decode().catch(function(){});}}
+  function dropPre(){clearTimeout(preT);if(preG){preG.gs.forEach(function(g){if(g.parentNode)g.parentNode.removeChild(g);});preG=null;}}
+  function mkGhosts(el){
+    var pp=el.querySelector('.pop:not(.ghost)');if(!pp)return null;
+    var gs=[0,1].map(function(){
       var g=pp.cloneNode(true);g.classList.add('ghost');g.setAttribute('aria-hidden','true');
       [].forEach.call(g.querySelectorAll('a,button'),function(a){a.tabIndex=-1;});
-      var mk='linear-gradient(to '+(dir>0?'right':'left')+',#000 45%,transparent 92%)';
-      g.style.cssText='-webkit-mask-image:'+mk+';mask-image:'+mk+';opacity:'+c[1]+';filter:blur('+c[2]*.5+'px);transform:translate3d('+Math.round(dir*c[3]*W)+'px,0,0);transition:none;pointer-events:none';
+      g.style.cssText='opacity:.01;pointer-events:none;transition:none;will-change:transform,opacity';
       el.insertBefore(g,pp);
+      var im=g.querySelector('img');if(im&&im.decode)im.decode().catch(function(){});
+      return g;
+    });
+    return {el:el,gs:gs};
+  }
+  function readyGhosts(){
+    if(reduce||!phone())return;
+    var c=rail.querySelector('.fl.cur');if(!c||(preG&&preG.el===c))return;
+    dropPre();preG=mkGhosts(c);
+  }
+  function trail(el,dir){
+    if(el.querySelectorAll('.ghost').length>3)return;
+    var set=(preG&&preG.el===el)?preG:mkGhosts(el);preG=null;clearTimeout(preT);
+    if(!set)return;
+    var W=innerWidth;
+    set.gs.forEach(function(g,n){
+      var c=n?[.04,.3,.22]:[0,.5,.1];
+      var mk='linear-gradient(to '+(dir>0?'right':'left')+',#000 45%,transparent 92%)';
+      var base='-webkit-mask-image:'+mk+';mask-image:'+mk+';pointer-events:none;will-change:transform,opacity;';
+      g.style.cssText=base+'opacity:'+c[1]+';transform:translate3d('+Math.round(dir*c[2]*W)+'px,0,0);transition:none';
       requestAnimationFrame(function(){requestAnimationFrame(function(){
-        g.style.cssText='-webkit-mask-image:'+mk+';mask-image:'+mk+';pointer-events:none;opacity:0;filter:blur('+c[2]+'px);transform:translate3d('+Math.round(dir*c[3]*W*1.25)+'px,0,0);transition:transform .32s cubic-bezier(.3,.6,.3,1) '+c[0]+'s,opacity .32s ease-out '+c[0]+'s,filter .32s ease-out '+c[0]+'s';
+        g.style.cssText=base+'opacity:0;transform:translate3d('+Math.round(dir*c[2]*W*1.25)+'px,0,0);transition:transform .32s cubic-bezier(.3,.6,.3,1) '+c[0]+'s,opacity .32s ease-out '+c[0]+'s';
       });});
       setTimeout(function(){if(g.parentNode)g.parentNode.removeChild(g);},900);
     });
   }
   function track(){
     if(!phone())return;
-    var mid=rail.scrollLeft+rail.clientWidth/2,best=0,bd=1e9;
+    /* 12/20 넘기는 동안 칸마다 읽기·쓰기를 번갈아 하면 레이아웃을 열다섯 번 다시 셌어요 → 먼저 한꺼번에 읽고, 바뀐 것만 써요 */
+    var mid=rail.scrollLeft+rail.clientWidth/2,best=0,bd=1e9,ws=[],ts=[];
     items.forEach(function(el,i){
-      var c=el.offsetLeft+el.offsetWidth/2,d=Math.abs(c-mid),t=Math.max(0,1-d/(el.offsetWidth*1.05));
-      el.style.setProperty('--t',t.toFixed(3));
+      var w=el.offsetWidth,c=el.offsetLeft+w/2,d=Math.abs(c-mid);
+      ws[i]=w;ts[i]=Math.max(0,1-d/(w*1.05)).toFixed(3);
       if(d<bd){bd=d;best=i;}
     });
+    items.forEach(function(el,i){if(el._tv!==ts[i]){el._tv=ts[i];el.style.setProperty('--t',ts[i]);}});
     var dirS=rail.scrollLeft>=lastSL?1:-1;lastSL=rail.scrollLeft;
     items.forEach(function(el,i){
-      var on=i===best&&bd<el.offsetWidth*.35;
+      var on=i===best&&bd<ws[i]*.35;
       if(!on&&el.classList.contains('cur')&&performance.now()<window.hfSwipeUntil&&!reduce)trail(el,dirS);
       if(on&&!el.classList.contains('cur')){el.classList.toggle('swiped',performance.now()<window.hfSwipeUntil);}
       if(!on)el.classList.remove('swiped');
       el.classList.toggle('cur',on);
     });
-    if(best!==idx||!count.textContent){idx=best;}
-    count.textContent=(best+1)+' / '+items.length;
+    if(best!==idx||!count.textContent){idx=best;decodeImg(best-1);decodeImg(best+1);decodeImg(best+2);}
+    var ct=(best+1)+' / '+items.length;if(count.textContent!==ct)count.textContent=ct;
   }
   rail.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;track();});}},{passive:true});
   function goTo(i){
