@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>선물 포장지 재단표 | 포장지 사이즈 계산 | 시침이네</title>
+<meta name="description" content="선물 상자의 가로·세로·높이와 겹침 여유를 넣으면 한 바퀴 감는 포장지 재단 낱장 치수와 총면적이 나와요. 입력한 값은 이 기기 안에서만 계산하고 저장하거나 보내지 않아요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="하얀안개">
+<meta property="og:title" content="선물 포장지 재단표 | 포장지 사이즈 계산 | 시침이네">
+<meta property="og:description" content="상자 가로·세로·높이를 넣으면 포장지 낱장 치수와 총면적이 나와요.">
+<meta property="og:url" content="https://hayanfog.com/giftwrap/">
+<meta property="og:image" content="https://hayanfog.com/img/og/giftwrap.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="선물 포장지 재단표 | 포장지 사이즈 계산 | 시침이네">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="선물 포장지 재단표 | 포장지 사이즈 계산 | 시침이네">
+<meta name="twitter:description" content="상자 가로·세로·높이를 넣으면 포장지 낱장 치수와 총면적이 나와요.">
+<meta name="twitter:image" content="https://hayanfog.com/img/og/giftwrap.jpg">
+<link rel="canonical" href="https://hayanfog.com/giftwrap/">
+<meta name="robots" content="index,follow">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"선물 포장지 재단표","url":"https://hayanfog.com/giftwrap/","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ko","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%23c5352b'/%3E%3Cpath d='M16 3v26M3 16h26' stroke='%23fff7e4' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{--cream:#fff7e4;--cream2:#faebc6;--card:#fffdf7;--ink:#422a1a;--sub:#7a6450;--acc:#c5352b;--teal:#1c96a0;--line:#ecd7ae;--ok:#2f7a4b;
+--sans:system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+*{box-sizing:border-box}html{color-scheme:light}
+body{margin:0;background:linear-gradient(180deg,var(--cream),var(--cream2));color:var(--ink);font:16px/1.6 var(--sans);-webkit-text-size-adjust:100%;font-variant-numeric:tabular-nums;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 60px}
+a{color:var(--teal)}button,input{font:inherit;color:inherit}
+h1{margin:6px 0 4px;font-size:30px;line-height:1.2;letter-spacing:-.01em}
+.lead{margin:0 0 4px;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--acc)}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;margin-top:14px;box-shadow:0 6px 14px rgba(120,80,30,.08)}
+.box h2{margin:0 0 8px;font-size:19px}
+.fine{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.f{display:block}.f span{display:block;font-size:14px;font-weight:700;margin-bottom:3px}
+.f input{width:100%;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:18px}
+.f input:focus{outline:3px solid #f2b8b2;border-color:var(--acc)}
+.f input[aria-invalid=true]{border-color:var(--acc);background:#fdf0ee}
+.f .u{position:relative}.f .u input{padding-right:42px}.f .u i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--sub);font-size:15px;pointer-events:none}
+.opt{display:block;position:relative;border:2px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px 10px 44px;margin-top:8px;cursor:pointer;min-height:56px}
+.opt input{position:absolute;left:12px;top:50%;width:22px;height:22px;margin:-11px 0 0;accent-color:var(--acc)}
+.opt b{display:block;font-size:15.5px}.opt small{display:block;color:var(--sub);font-size:13px}
+.opt.on{border-color:var(--acc);background:#fdf4f2}
+.opt .best{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;background:#e3f1f2;color:#136a72;vertical-align:1px}
+.res{margin-top:14px;border-radius:14px;padding:16px;border:3px solid var(--acc);background:#fff}
+.res .big{font-size:28px;font-weight:900;line-height:1.25;color:var(--acc)}
+.res .row{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding:8px 0;font-size:15.5px}
+.res .row:first-of-type{border-top:0}.res .row b{white-space:nowrap}
+.res .row span{word-break:keep-all}
+.res .wraprow span{white-space:nowrap;flex:0 0 auto}
+.res .wraprow b{white-space:normal;text-align:right;word-break:keep-all;flex:1 1 auto;min-width:0}
+.btns{display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+.btn{min-height:56px;border-radius:14px;border:2px solid var(--acc);background:var(--acc);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
+.btn.l{background:#fff;color:var(--ink)}
+.btn:focus-visible{outline:3px solid #f2b8b2;outline-offset:2px}
+#cardimg{display:block;width:100%;height:auto;border-radius:12px;border:2px solid var(--line);margin-top:12px}
+#msg{min-height:1.4em;font-size:14px;color:var(--ok);margin:8px 0 0}
+.err{color:var(--acc);font-size:14px;margin:8px 0 0;min-height:1.4em}
+.note{margin:6px 0 0;padding-left:20px;font-size:14px;color:var(--sub)}.note li{margin:3px 0}
+footer{font-size:13px;color:var(--sub);margin-top:20px}
+@media(max-width:360px){h1{font-size:26px}.res .big{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><span class="tag">무료 도구</span><h1>선물 포장지 재단표</h1><p class="lead">상자의 가로·세로·높이와 겹침 여유를 넣으면 직육면체 낱장 치수와 총면적이 나와요. 사용자가 넣은 값으로만 계산해요.</p></header>
+
+<section class="box" aria-labelledby="h-in">
+<h2 id="h-in">상자 크기</h2>
+<div class="grid">
+<label class="f"><span>가로</span><div class="u"><input id="w" inputmode="decimal" autocomplete="off" aria-describedby="err"><i>cm</i></div></label>
+<label class="f"><span>세로</span><div class="u"><input id="d" inputmode="decimal" autocomplete="off" aria-describedby="err"><i>cm</i></div></label>
+<label class="f"><span>높이</span><div class="u"><input id="h" inputmode="decimal" autocomplete="off" aria-describedby="err"><i>cm</i></div></label>
+<label class="f"><span>겹침 여유</span><div class="u"><input id="o" inputmode="decimal" autocomplete="off" aria-describedby="err"><i>cm</i></div></label>
+<label class="f" style="grid-column:1/-1"><span>상자 수</span><div class="u"><input id="n" inputmode="numeric" autocomplete="off" value="1" aria-describedby="err"><i>개</i></div></label>
+</div>
+<p class="err" id="err" role="status" aria-live="polite"></p>
+</section>
+
+<section class="box" aria-labelledby="h-way">
+<h2 id="h-way">어느 둘레로 한 바퀴 감을까요</h2>
+<div id="ways" role="radiogroup" aria-labelledby="h-way"></div>
+<p class="fine">직육면체를 한 바퀴 감는 방식이에요. 선택한 둘레에 겹침분을 더해요.</p>
+</section>
+
+<section id="out" hidden aria-live="polite">
+<div class="res">
+<div class="big" id="big"></div>
+<div id="rows"></div>
+</div>
+<div class="box">
+<h2>한 장으로 저장</h2>
+<img id="cardimg" alt="포장지 재단 결과 그림">
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+<div class="btns"><button class="btn" id="bSave" type="button">그림으로 저장</button></div>
+<p id="msg" role="status"></p>
+<p class="fine">저장이 안 되면 위 그림을 길게 눌러 저장하세요.</p>
+</div>
+</section>
+
+<section class="box">
+<h2>계산 방법</h2>
+<ul class="note">
+<li>둘레 방향 = 고른 둘레 + 겹침 여유 (둘레 = 그 두 변의 합 × 2)</li>
+<li>끝 방향 = 감는 방향 쪽 상자 길이 + 상자 끝면의 긴 변 (양 끝을 접어 덮는 몫)</li>
+<li>총면적 = 낱장 가로 × 세로 × 상자 수</li>
+<li>치수는 0.1cm 단위로 올려요. 포장지 무늬 맞춤·리본·테이프 자리는 넣지 않았어요.</li>
+</ul>
+</section>
+
+<footer>만든 곳: 시침이네 · 입력한 값은 이 기기 안에서만 계산하고 저장하거나 보내지 않아요. 계산은 참고용이니 포장 전에 한 번 대 보세요. <a href="/">← 하얀안개</a></footer>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var WAYS=[
+ {k:0,name:"세로 + 높이로 한 바퀴",axis:"가로",a:"d",b:"h",L:"w"},
+ {k:1,name:"가로 + 높이로 한 바퀴",axis:"세로",a:"w",b:"h",L:"d"},
+ {k:2,name:"가로 + 세로로 한 바퀴",axis:"높이",a:"w",b:"d",L:"h"}
+];
+var sel=0,last=null;
+function num(s){s=String(s||"").replace(",",".").trim();if(!/^\d*\.?\d+$|^\d+\.$/.test(s))return NaN;return parseFloat(s)}
+function up(x){return Math.ceil(Math.round(x*10000)/1000)/10}            /* 0.1cm 단위로 올림(부동소수 오차 제거) */
+function fm(x){var t=(Math.round(x*10)/10).toFixed(1);return t.replace(/\.0$/,"").replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function fi(x){return String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function calc(v){
+  var out=[];
+  WAYS.forEach(function(w){
+    var a=v[w.a],b=v[w.b],L=v[w.L];
+    var gir=2*(a+b);
+    var along=up(gir+v.o);                 /* 둘레 방향 */
+    var across=up(L+Math.max(a,b));        /* 끝 방향(양 끝 접는 몫 = 끝면 긴 변) */
+    var area1=Math.round(along*across*100)/100;
+    out.push({way:w,girth:gir,along:along,across:across,area1:area1,total:Math.round(area1*v.n*100)/100});
+  });
+  return out;
+}
+function read(){
+  var v={w:num($("w").value),d:num($("d").value),h:num($("h").value),o:num($("o").value),n:num($("n").value)};
+  var ids={w:"w",d:"d",h:"h",o:"o",n:"n"},bad=[],empty=false;
+  Object.keys(ids).forEach(function(k){var e=$(ids[k]);e.removeAttribute("aria-invalid")});
+  ["w","d","h","o","n"].forEach(function(k){
+    var el=$(k),raw=el.value.trim();
+    if(raw===""){empty=true;return}
+    var x=v[k],lim=(k==="n")?(x>=1&&x<=999&&Math.floor(x)===x):(k==="o"?(x>=0&&x<=100):(x>0&&x<=300));
+    if(isNaN(x)||!lim){bad.push(k);el.setAttribute("aria-invalid","true")}
+  });
+  return {v:v,bad:bad,empty:empty};
+}
+var NAMES={w:"가로",d:"세로",h:"높이",o:"겹침 여유",n:"상자 수"};
+function render(){
+  var r=read(),err=$("err");
+  if(r.bad.length){err.textContent=r.bad.map(function(k){return NAMES[k]}).join("·")+(r.bad.length>1?" 값을":" 값을")+" 확인해 주세요. "+(r.bad.indexOf("n")>=0?"상자 수는 1~999 사이 정수예요. ":"")+"길이는 0보다 크고 300cm 이하예요(겹침 여유는 0도 돼요).";$("out").hidden=true;last=null;drawWays(null);return}
+  err.textContent="";
+  if(r.empty){$("out").hidden=true;last=null;drawWays(null);return}
+  var res=calc(r.v);
+  last={v:r.v,res:res};
+  drawWays(res);
+  show();
+}
+function drawWays(res){
+  var box=$("ways"),min=-1;
+  if(res){var m=Infinity;res.forEach(function(x,i){if(x.area1<m-1e-9){m=x.area1;min=i}})}
+  box.innerHTML="";
+  WAYS.forEach(function(w,i){
+    var l=document.createElement("label");l.className="opt"+(sel===i?" on":"");
+    var s=res?(fm(res[i].along)+" × "+fm(res[i].across)+" cm · 한 장 "+fi(res[i].area1)+" cm²"):"상자 크기를 넣으면 낱장 치수가 보여요";
+    l.innerHTML='<input type="radio" name="way" value="'+i+'"'+(sel===i?" checked":"")+'><b>'+w.name+(res&&min===i?'<span class="best">종이가 가장 적게 들어요</span>':"")+'</b><small>'+s+'</small>';
+    box.appendChild(l);
+    l.querySelector("input").addEventListener("change",function(){sel=i;gc("event-way"+i);render()});
+  });
+}
+function show(){
+  if(!last)return;
+  var x=last.res[sel],v=last.v;
+  $("big").textContent=fm(x.along)+" × "+fm(x.across)+" cm";
+  var rows=[
+    ["상자",fm(v.w)+" × "+fm(v.d)+" × "+fm(v.h)+" cm"],
+    ["고른 둘레",x.way.name.replace("한 바퀴","한\u00a0바퀴")+" ("+fm(x.girth)+"\u00a0cm)","wrap"],
+    ["겹침 여유",fm(v.o)+" cm"],
+    ["낱장 치수(둘레 방향 × 끝 방향)",fm(x.along)+" × "+fm(x.across)+" cm"],
+    ["한 장 면적",fi(x.area1)+" cm²"],
+    ["상자 수",fi(v.n)+" 개"],
+    ["총면적",fi(x.total)+" cm² (약 "+(Math.round(x.total/100)/100).toFixed(2)+" m²)"]
+  ];
+  $("rows").innerHTML=rows.map(function(r){return '<div class="row'+(r[2]?' wraprow':'')+'"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}).join("");
+  $("out").hidden=false;
+  drawCard();
+}
+function drawCard(){
+  var cv=$("cv"),c=cv.getContext("2d"),W=1080,H=1350,ff=getComputedStyle(document.body).fontFamily;
+  var x=last.res[sel],v=last.v;
+  var g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,"#fff7e4");g.addColorStop(1,"#faebc6");c.fillStyle=g;c.fillRect(0,0,W,H);
+  c.fillStyle="#c5352b";c.font="800 30px "+ff;c.textAlign="left";c.fillText("무료 도구",60,100);
+  c.fillStyle="#422a1a";c.font="900 74px "+ff;c.fillText("선물 포장지 재단표",60,190);
+  c.fillStyle="#7a6450";c.font="500 32px "+ff;c.fillText("상자 "+fm(v.w)+" × "+fm(v.d)+" × "+fm(v.h)+" cm · "+fi(v.n)+"개",60,250);
+  c.fillText(x.way.name+" · 겹침 여유 "+fm(v.o)+" cm",60,296);
+  // 낱장 그림(비율대로)
+  var bx=60,by=350,bw=960,bh=560,sc=Math.min((bw-120)/x.along,(bh-120)/x.across),pw=x.along*sc,ph=x.across*sc,px=bx+(bw-pw)/2,py=by+(bh-ph)/2+10;
+  c.fillStyle="#fffdf7";c.strokeStyle="#ecd7ae";c.lineWidth=4;rr(c,bx,by,bw,bh,28);c.fill();c.stroke();
+  c.fillStyle="#fbe3df";c.fillRect(px,py,pw,ph);
+  var ow=Math.min(pw,v.o*sc);c.fillStyle="#f2b8b2";c.fillRect(px+pw-ow,py,ow,ph);
+  c.strokeStyle="#c5352b";c.lineWidth=5;c.strokeRect(px,py,pw,ph);
+  c.fillStyle="#422a1a";c.textAlign="center";c.font="800 34px "+ff;c.fillText(fm(x.along)+" cm",px+pw/2,py-18);
+  c.save();c.translate(px-24,py+ph/2);c.rotate(-Math.PI/2);c.fillText(fm(x.across)+" cm",0,0);c.restore();
+  if(ow>40){c.font="600 22px "+ff;c.fillStyle="#8a2a22";c.fillText("겹침",px+pw-ow/2,py+ph/2+8)}
+  c.textAlign="left";
+  // 숫자
+  c.fillStyle="#422a1a";c.font="800 52px "+ff;c.fillText("낱장 "+fm(x.along)+" × "+fm(x.across)+" cm",60,1010);
+  c.font="700 44px "+ff;c.fillStyle="#c5352b";c.fillText("총면적 "+fi(x.total)+" cm²",60,1080);
+  c.fillStyle="#7a6450";c.font="500 30px "+ff;c.fillText("한 장 "+fi(x.area1)+" cm² × "+fi(v.n)+"개 (약 "+(Math.round(x.total/100)/100).toFixed(2)+" m²)",60,1130);
+  c.fillText("한 바퀴 감는 방식 · 치수는 0.1cm 단위로 올림",60,1190);
+  c.fillText("포장 전에 한 번 대 보세요",60,1232);
+  c.fillStyle="#422a1a";c.font="800 34px "+ff;c.fillText("시침이네 · hayanfog.com/giftwrap/",60,1290);
+  $("cardimg").src=cv.toDataURL("image/png");
+}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function gc(p){try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:p,event:true})}catch(e){}}
+$("bSave").onclick=function(){
+  gc("event-save");if(!last)return;
+  try{var a=document.createElement("a");a.href=$("cv").toDataURL("image/png");a.download="giftwrap-"+fm(last.res[sel].along)+"x"+fm(last.res[sel].across)+".png";document.body.appendChild(a);a.click();document.body.removeChild(a);$("msg").textContent="그림을 저장했어요."}
+  catch(e){$("msg").textContent="저장이 막혀 있어요. 위 그림을 길게 눌러 저장해 주세요."}
+};
+["w","d","h","o","n"].forEach(function(k){$(k).addEventListener("input",render)});
+drawWays(null);
+window.__gift={calc:calc,up:up,fm:fm};
+})();
+</script>
+<script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
+window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
+<script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../frame.js" data-variant="felt" defer></script>
+</body>
+</html>

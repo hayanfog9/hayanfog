@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>여투의 택배 상자 | 시침이네</title>
+<meta name="description" content="여투가 보낸 택배 상자를 열어 보세요. 물건 하나와 여투의 한마디가 들어 있어요. 열어 본 상자는 그림 한 장으로 저장할 수 있어요.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="하얀안개">
+<meta property="og:title" content="여투의 택배 상자 | 시침이네">
+<meta property="og:description" content="여투가 보낸 택배 상자를 열어 보세요. 물건 하나와 여투의 한마디가 들어 있어요.">
+<meta property="og:url" content="https://hayanfog.com/yeotu-box/">
+<meta property="og:image" content="https://hayanfog.com/img/og/yeotu-box.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="여투의 택배 상자 | 시침이네">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="여투의 택배 상자 | 시침이네">
+<meta name="twitter:description" content="여투가 보낸 택배 상자를 열어 보세요. 물건 하나와 여투의 한마디가 들어 있어요.">
+<meta name="twitter:image" content="https://hayanfog.com/img/og/yeotu-box.jpg">
+<link rel="canonical" href="https://hayanfog.com/yeotu-box/">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='9' width='24' height='19' rx='3' fill='%23c99a62'/%3E%3Cpath d='M4 13h24' stroke='%23a87a45' stroke-width='2'/%3E%3Crect x='13' y='9' width='6' height='19' fill='%23f0dfb8'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/yeotu-joy.webp">
+<style>
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;background-color:#1d2347;background-image:radial-gradient(#fff1 1px,transparent 1.4px),repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 4px);background-size:24px 24px,auto;color:#3a2a1c;font:16px/1.6 "Pretendard","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{width:min(520px,calc(100% - 32px));margin:auto;padding:20px 0 40px}
+main{background:#fff6df;border-radius:24px;box-shadow:0 8px #10163266;outline:1px dashed #cda979;outline-offset:-9px;text-align:center}
+section{padding:30px 22px 32px}
+.label{color:#894331;font-size:14px;letter-spacing:.09em;font-weight:700;margin:0}
+h1{font-size:clamp(25px,7vw,34px);line-height:1.35;letter-spacing:-.04em;margin:6px 0 4px}
+h1:focus,h2:focus{outline:none}
+.hero{display:block;width:min(64%,230px);height:auto;aspect-ratio:3/4;object-fit:cover;margin:12px auto 6px;border-radius:20px}
+.lead{margin:0 auto 18px;font-size:15px;color:#6b5440;word-break:keep-all}
+button{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:10px;border:1px solid #d3b893;border-radius:15px;background:#fffdf5;color:inherit;font:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px #dfc9a8;margin-top:10px}
+button:hover{filter:brightness(.97)}
+.primary{background:#924633;border-color:#924633;color:#fff;box-shadow:0 3px #682f22}
+:focus-visible{outline:3px solid #237686;outline-offset:3px}
+/* 상자 */
+.parcel,.parcel span{display:block}
+.parcel{position:relative;width:220px;height:170px;margin:18px auto 6px;perspective:600px}
+.parcel .body{position:absolute;left:0;right:0;bottom:0;height:130px;border-radius:10px;background:#c99a62;box-shadow:inset 0 -10px 0 #b5864f,0 8px 0 #0000000f}
+.parcel .body:before{content:"";position:absolute;left:94px;width:32px;top:0;bottom:0;background:#f0dfb8;opacity:.9}
+.parcel .slip{position:absolute;left:16px;bottom:22px;width:70px;height:42px;border-radius:4px;background:#fffdf5;transform:rotate(-4deg);box-shadow:0 1px 2px #0002}
+.parcel .slip:before,.parcel .slip:after{content:"";position:absolute;left:8px;right:12px;height:3px;border-radius:2px;background:#d8c3a0}
+.parcel .slip:before{top:12px}.parcel .slip:after{top:24px;right:24px}
+.parcel .flap{position:absolute;top:24px;width:50%;height:30px;background:#d6aa72;border-radius:8px 8px 2px 2px;transform-origin:bottom center;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.parcel .flap.l{left:0;transform-origin:left bottom}.parcel .flap.r{right:0;transform-origin:right bottom}
+.parcel .flap.l:after,.parcel .flap.r:after{content:"";position:absolute;top:0;bottom:0;width:16px;background:#f0dfb8;opacity:.9}
+.parcel .flap.l:after{right:0}.parcel .flap.r:after{left:0}
+.parcel.shake{animation:shake .5s ease-in-out}
+.parcel.open .flap.l{transform:rotate(-125deg)}.parcel.open .flap.r{transform:rotate(125deg)}
+.parcel .pop{position:absolute;left:50%;top:40px;width:150px;margin-left:-75px;opacity:0;transform:translateY(40px) scale(.7);transition:transform .5s .25s cubic-bezier(.3,1.5,.5,1),opacity .3s .25s;pointer-events:none}
+.parcel.open .pop{opacity:1;transform:translateY(-70px) scale(1)}
+.pop b{display:inline-block;padding:6px 14px;border-radius:999px;background:#fffdf5;border:2px solid #cda979;font-size:15px;white-space:nowrap}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-5deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+#boxBtn{background:none;border:0;box-shadow:none;width:auto;min-height:0;padding:0;margin:0 auto;display:block;cursor:pointer;border-radius:16px}
+/* 결과 */
+.scene{position:relative;width:210px;height:200px;margin:6px auto 0}
+.scene img{position:absolute;left:50%;bottom:58px;width:150px;height:150px;margin-left:-75px;object-fit:contain;animation:rise .6s cubic-bezier(.3,1.4,.5,1)}
+.scene .obox{position:absolute;left:25px;right:25px;bottom:0;height:78px;border-radius:10px;background:#c99a62;box-shadow:inset 0 -8px 0 #b5864f}
+.scene .obox:before{content:"";position:absolute;left:66px;width:28px;top:0;bottom:0;background:#f0dfb8;opacity:.9}
+.scene .obox:after{content:"";position:absolute;left:-14px;right:-14px;top:-12px;height:16px;border-radius:8px;background:#d6aa72}
+@keyframes rise{from{transform:translateY(60px) scale(.6);opacity:0}}
+.no{display:inline-block;margin:0 0 4px;padding:2px 12px;border-radius:999px;background:#f3e4c4;color:#894331;font-size:13px;font-weight:800;letter-spacing:.06em}
+h2{font-size:clamp(24px,6.8vw,32px);line-height:1.3;letter-spacing:-.03em;margin:4px 0 12px;word-break:keep-all}
+.say{display:block;text-align:left;margin:8px 0 6px}
+.say img{display:block;width:76px;height:76px;margin:0 0 4px 6px}
+.bubble{position:relative;margin:0;background:#fffdf5;border:2px solid #d3b893;border-radius:18px;padding:12px 14px;font-size:18px;font-weight:700;line-height:1.55;word-break:keep-all}
+.bubble:before{content:"";position:absolute;left:34px;top:-10px;width:16px;height:16px;background:#fffdf5;border-left:2px solid #d3b893;border-top:2px solid #d3b893;transform:rotate(45deg)}
+.bubble .sn{display:inline-block;margin-right:.28em}
+@media(max-width:360px){.bubble{font-size:16.5px;padding:11px 12px}}
+.who{display:block;font-size:12.5px;font-weight:700;color:#894331;margin-bottom:2px}
+#cardimg{display:block;width:100%;height:auto;aspect-ratio:4/5;border-radius:14px;margin:16px 0 4px;box-shadow:0 2px 0 #dfc9a8}
+.fine{font-size:13px;color:#7a6450;margin:8px 0 0;word-break:keep-all}
+[role=status]{min-height:1.4em;font-size:14px;color:#2f6b44;margin:8px 0 0}
+#shareUrl{width:100%;margin:8px 0;padding:10px;font:inherit;border:1px solid #d3b893;border-radius:10px}
+.count{font-size:13px;color:#7a6450;margin:14px 0 0}
+@media(prefers-reduced-motion:reduce){.parcel .flap,.parcel .pop{transition:none}.parcel.shake{animation:none}.scene img{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<main>
+<section id="s1" aria-labelledby="t1">
+<p class="label">시침이네 친구 놀거리</p>
+<h1 id="t1">여투의 택배 상자</h1>
+<img class="hero" src="img/yeotu-hero.webp" width="570" height="760" alt="바늘을 든 펠트 다람쥐 여투">
+<p class="lead">여투가 상자 하나를 보냈어요. 무엇이 들었을까요?</p>
+<button id="boxBtn" type="button" aria-label="택배 상자 열기">
+<span class="parcel" id="parcel" aria-hidden="true"><span class="flap l"></span><span class="flap r"></span><span class="body"><span class="slip"></span></span><span class="pop"><b id="popName"></b></span></span>
+</button>
+<button class="primary" id="openBtn" type="button">상자 열기</button>
+</section>
+
+<section id="s2" hidden aria-labelledby="t2">
+<p class="label">여투의 택배 상자</p>
+<span class="no" id="no"></span>
+<div class="scene" id="scene" hidden><img id="itemImg" alt="" width="512" height="512"><span class="obox"></span></div>
+<h2 id="t2" tabindex="-1"></h2>
+<div class="say"><img id="face" src="img/yeotu-joy.webp" width="512" height="512" alt="여투"><p class="bubble"><span class="who">여투의 한마디</span><span id="line"></span></p></div>
+<img id="cardimg" alt="">
+<canvas id="cv" width="1080" height="1350" hidden></canvas>
+<div class="sizes">
+<button class="primary" id="saveBtn" type="button">그림으로 저장</button>
+<button id="againBtn" type="button">상자 하나 더 열기</button>
+<button id="shareBtn" type="button">친구도 해 보기</button>
+</div>
+<p role="status" id="msg"></p>
+<p class="fine">저장이 안 되면 위 그림을 길게 눌러 저장하세요.</p>
+<p class="count" id="count"></p>
+</section>
+</main>
+</div>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+/* 원본 [1] 가. 여투의 택배 상자 — 30줄 그대로 */
+var BOX=[
+["붕어빵 꼬리 세 개","꼬리만 좋아한다며. 따로 뺐어."],
+["주머니 손난로","내 손 뜨거워. 네가 좀 쥐고 있어."],
+["도토리 한 알","모자 붙은 건 이거 하나더라."],
+["복숭아 한 쪽","멍든 쪽은 내가 먹었어. 이쪽 먹어."],
+["작은 뽁뽁이","딱 한 줄 남겼다. 네가 터뜨려."],
+["귤 두 알","한 알은 맛봤어. 나머진 네 거야."],
+["미니 줄자","감으로 사지 마. 또 안 들어가."],
+["우유 사탕","회의 길다며. 껍질 조용한 거야."],
+["조그만 가위","상자 뜯는 데 앞니 좀 쓰지 마."],
+["바닥이 두꺼운 양말","맨발로 베란다 나가길래."],
+["식빵 귀 한 봉지","바삭한 것만 골랐어. 세진 마."],
+["연필 한 자루","깎아 놨어. 넌 쓰기만 해."],
+["접힌 종이컵","정수기 옆에 또 컵 없더라."],
+["모서리 책갈피","그만 접어. 책도 아프겠다."],
+["새 테이프 한 롤","끝 접어 놨어. 손톱 쓰지 마."],
+["참기름 한 병","뚜껑 두 번 잠갔다. 그래도 세워 가."],
+["구운 밤 세 알","칼집 냈어. 엄지로 살짝만 눌러."],
+["손바닥만 한 거울","앞니에 뭐 꼈어. 왼쪽. 내 왼쪽."],
+["구름 무늬 반창고","상자 모서리에 또 긁혔네. 이리 와."],
+["접이식 장바구니","봉지 손잡이 늘어났어. 여기 옮겨."],
+["찬물 든 보온병","얼음은 뺐다. 너 달그락 소리 싫잖아."],
+["딸기잼 한 통","뚜껑 살짝 풀어 놨어. 지금 열어."],
+["모퉁이 빵집 번호표","네 차례야. 난 어차피 서 있었어."],
+["납작한 방석","그 의자 앉아 봤어. 말 안 해도 돼."],
+["고양이 발 젓가락 받침","한 짝 남았어. …됐어. 가져가."],
+["초코칩 가득한 과자","뒤집어 보고 골랐어. 앞면은 다 같아."],
+["단풍잎 한 장","안 구겨지게 송장 사이에 끼웠어."],
+["옷핀 두 개","하나는 예비야. 예비가 원래 중요해."],
+["작은 별 스티커","검수 끝. 별은 그냥 붙이고 싶었어."],
+["손글씨 배송표","받는 사람 너. 보낸 사람은 알잖아."]
+];
+var DOWN={24:true};                        /* 25번(…됐어)만 시무룩한 얼굴 */
+var deck=[],cur=-1,seen={},busy=false,imgs={};
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function shuffle(){deck=BOX.map(function(_,i){return i});for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}}
+function pick(){if(!deck.length)shuffle();var i=deck.pop();if(i===cur&&deck.length){deck.unshift(i);i=deck.pop()}return i}
+function sentences(el,t){                         /* 문장 하나는 한 덩이로: 줄은 문장 사이에서만 바뀌어요 */
+  el.textContent="";(t.match(/[.…]*[^.…]+[.…]*\s*/g)||[t]).forEach(function(x){var sp=document.createElement("span");sp.className="sn";sp.textContent=x.trim();el.appendChild(sp);el.appendChild(document.createTextNode(" "))});
+}
+function no2(i){return (i<9?"0":"")+(i+1)}
+/* TD 물건 펠트 그림(512 투명)이 있는 번호만 — 그림이 오면 여기에 번호만 더해요. 목록 밖 번호는 요청 없이 빈 상자 */
+var HAVE_ITEMS=[1,2,3];
+function itemSrc(i){return HAVE_ITEMS.indexOf(+no2(i))>-1?"img/items/"+no2(i)+".png":null}
+function load(src){if(!src)return Promise.resolve(null);if(imgs[src])return imgs[src];imgs[src]=new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=src});return imgs[src]}
+load("img/yeotu-joy.webp");
+
+/* 방문 세기 (다른 놀거리와 같은 꼴) */
+var PLAY_CODE="yeotu_box",PLAY_TITLE="여투의 택배 상자",started=false,finished=false;
+function gc(ev,title){var name=ev+":"+PLAY_CODE;function go(){try{window.goatcounter.count({path:name,title:title||PLAY_TITLE,event:true})}catch(e){}}
+  if(window.goatcounter&&window.goatcounter.count){go();return}var n=0,t=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(t);go()}else if(++n>50)clearInterval(t)},100)}
+
+function open(){
+  if(busy)return;busy=true;
+  if(!started){started=true;gc("play_start")}
+  var i=pick(),p=$("parcel");
+  $("popName").textContent=BOX[i][0];
+  p.classList.remove("open");
+  if(reduce){p.classList.add("open");setTimeout(function(){show(i)},250);return}
+  p.classList.add("shake");
+  setTimeout(function(){p.classList.remove("shake");p.classList.add("open")},520);
+  setTimeout(function(){show(i)},1500);
+}
+function show(i){
+  cur=i;seen[i]=true;
+  $("no").textContent="No. "+no2(i)+" / 30";
+  $("t2").textContent=BOX[i][0];
+  sentences($("line"),BOX[i][1]);
+  $("face").src=DOWN[i]?"img/yeotu-down.webp":"img/yeotu-joy.webp";
+  $("face").alt=DOWN[i]?"시무룩한 여투":"웃는 여투";
+  $("scene").hidden=true;
+  load(itemSrc(i)).then(function(im){if(cur!==i)return;if(im){var e=$("itemImg");e.src=im.src;e.alt=BOX[i][0];$("scene").hidden=false;var sc=$("scene");sc.replaceChild(e.cloneNode(true),e)}});
+  var n=Object.keys(seen).length;
+  $("count").textContent="열어 본 상자 "+n+" / 30";
+  $("msg").textContent="";
+  $("s1").hidden=true;$("s2").hidden=false;
+  $("t2").focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+  if(!finished){finished=true;gc("play_finish")}
+  drawCard(i).then(function(){busy=false},function(e){busy=false;if(window.console)console.error(e)});
+}
+
+/* 결과 그림 1080×1350 */
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+function words(c,t,max){var w=t.split(" "),L=[],s="";w.forEach(function(x){var tr=s?s+" "+x:x;if(c.measureText(tr).width>max&&s){L.push(s);s=x}else s=tr});if(s)L.push(s);return L}
+function wrap(c,t,max){                        /* 문장 끝(. …)에서 먼저 끊고, 그래도 길면 띄어쓰기에서 끊어요 */
+  if(c.measureText(t).width<=max)return [t];
+  var S=t.match(/[.…]*[^.…]+[.…]*\s*/g)||[t],L=[],cur="";
+  S.forEach(function(x){x=x.trim();var tr=cur?cur+" "+x:x;if(c.measureText(tr).width<=max)cur=tr;else{if(cur)L.push(cur);if(c.measureText(x).width<=max)cur=x;else{var q=words(c,x,max);cur=q.pop();L=L.concat(q)}}});
+  if(cur)L.push(cur);return L;
+}
+function fit(c,t,max,size,weight,ff){var s=size;c.font=weight+" "+s+"px "+ff;while(s>28&&c.measureText(t).width>max){s-=2;c.font=weight+" "+s+"px "+ff}return s}
+function star(c,x,y,r){c.beginPath();for(var k=0;k<8;k++){var a=k*Math.PI/4,rr2=k%2?r*.38:r;c.lineTo(x+Math.cos(a-Math.PI/2)*rr2,y+Math.sin(a-Math.PI/2)*rr2)}c.closePath();c.fill()}
+function drawCard(i){
+  var face=DOWN[i]?"img/yeotu-down.webp":"img/yeotu-joy.webp";
+  return Promise.all([load(face),load(itemSrc(i))]).then(function(r){
+    var im=r[0],it=r[1];
+    var cv=$("cv"),c=cv.getContext("2d"),W=1080,H=1350,ff=getComputedStyle(document.body).fontFamily;
+    c.fillStyle="#1d2347";c.fillRect(0,0,W,H);
+    c.fillStyle="#fff6df";rr(c,36,36,W-72,H-72,48);c.fill();
+    c.save();c.setLineDash([14,10]);c.strokeStyle="#cda979";c.lineWidth=3;rr(c,58,58,W-116,H-116,36);c.stroke();c.restore();
+    c.textAlign="center";c.textBaseline="alphabetic";
+    c.fillStyle="#894331";c.font="700 36px "+ff;c.fillText("여투의 택배 상자",W/2,156);
+    c.fillStyle="#f3e4c4";rr(c,W/2-116,184,232,56,28);c.fill();
+    c.fillStyle="#894331";c.font="800 31px "+ff;c.fillText("No. "+no2(i)+" / 30",W/2,223);
+    c.fillStyle="#3a2a1c";fit(c,BOX[i][0],900,96,"900",ff);c.fillText(BOX[i][0],W/2,356);
+    /* 열린 상자 (물건 그림이 있으면 상자를 조금 낮추고 작게, 물건이 위로 올라온 모양) */
+    var bw=it?440:520,bh=it?200:290,bx=W/2-bw/2,by=it?660:520;
+    if(!it){c.fillStyle="#f2c14e";star(c,W/2-150,455,22);star(c,W/2+170,440,28);star(c,W/2+20,418,16)}
+    c.fillStyle="#a97a45";c.beginPath();c.moveTo(bx+30,by);c.lineTo(bx+bw-30,by);c.lineTo(bx+bw-70,by-70);c.lineTo(bx+70,by-70);c.closePath();c.fill();   /* 뒤 날개 */
+    c.fillStyle="#7d5630";rr(c,bx+8,by-14,bw-16,40,12);c.fill();                                                                                   /* 안쪽 그늘 */
+    if(it){var sz=290;c.drawImage(it,W/2-sz/2,by-sz+36,sz,sz);c.fillStyle="#f2c14e";star(c,W/2-200,by-170,20);star(c,W/2+210,by-200,26)}
+    c.fillStyle="#d6aa72";
+    c.beginPath();c.moveTo(bx,by);c.lineTo(bx-120,by-92);c.lineTo(bx-96,by-128);c.lineTo(bx+34,by-26);c.closePath();c.fill();                     /* 왼 날개 */
+    c.beginPath();c.moveTo(bx+bw,by);c.lineTo(bx+bw+120,by-92);c.lineTo(bx+bw+96,by-128);c.lineTo(bx+bw-34,by-26);c.closePath();c.fill();       /* 오른 날개 */
+    c.fillStyle="#b5864f";rr(c,bx,by,bw,bh,22);c.fill();
+    c.fillStyle="#c99a62";rr(c,bx,by,bw,bh-20,22);c.fill();
+    c.fillStyle="rgba(240,223,184,.92)";c.fillRect(W/2-38,by,76,bh-20);
+    c.save();c.translate(bx+(it?92:104),by+bh-(it?80:96));c.rotate(-0.07);c.fillStyle="#fffdf5";rr(c,-70,-44,140,88,8);c.fill();c.fillStyle="#d8c3a0";c.fillRect(-52,-20,104,7);c.fillRect(-52,2,72,7);c.restore();
+    /* 말풍선 */
+    var lx=380,lw=W-lx-100;
+    c.font="800 52px "+ff;var L=wrap(c,BOX[i][1],lw-84);
+    var lh=72,bh2=92+L.length*lh,ly=Math.max(Math.round(1000-bh2/2),by+bh+28);
+    c.fillStyle="#fffdf5";c.strokeStyle="#d3b893";c.lineWidth=4;rr(c,lx,ly,lw,bh2,34);c.fill();c.stroke();
+    var ty=ly+bh2-56;
+    c.beginPath();c.moveTo(lx+2,ty-26);c.lineTo(lx-38,ty+12);c.lineTo(lx+2,ty+16);c.closePath();c.fill();
+    c.beginPath();c.moveTo(lx,ty-26);c.lineTo(lx-38,ty+12);c.lineTo(lx,ty+16);c.stroke();
+    c.fillRect(lx-1,ty-24,7,38);
+    c.textAlign="left";c.fillStyle="#894331";c.font="700 29px "+ff;c.fillText("여투의 한마디",lx+42,ly+60);
+    c.fillStyle="#3a2a1c";c.font="800 52px "+ff;L.forEach(function(s,k){c.fillText(s,lx+42,ly+60+(k+1)*lh)});
+    if(im)c.drawImage(im,64,Math.min(Math.max(850,ly+bh2-300),H-120-330),330,330);
+    c.textAlign="right";c.fillStyle="#3a2a1c";c.font="800 32px "+ff;c.fillText("시침이네 · hayanfog.com/yeotu-box/",W-100,H-100);
+    try{$("cardimg").src=cv.toDataURL("image/png");$("cardimg").alt="여투의 택배 상자 No. "+no2(i)+" "+BOX[i][0]+" — "+BOX[i][1]}catch(e){}
+  });
+}
+
+$("openBtn").onclick=open;
+$("boxBtn").onclick=open;
+$("againBtn").onclick=function(){
+  gc("open_again");
+  $("s2").hidden=true;$("s1").hidden=false;$("parcel").classList.remove("open");busy=false;
+  $("openBtn").focus({preventScroll:true});
+  setTimeout(open,reduce?0:120);
+};
+$("saveBtn").onclick=function(){
+  gc("save_image");if(cur<0)return;
+  try{var a=document.createElement("a");a.href=$("cv").toDataURL("image/png");a.download="여투의택배상자_No"+no2(cur)+".png";document.body.appendChild(a);a.click();document.body.removeChild(a);$("msg").textContent="그림을 저장했어요."}
+  catch(e){$("msg").textContent="저장이 막혀 있어요. 위 그림을 길게 눌러 저장해 주세요."}
+};
+$("shareBtn").onclick=function(){
+  gc("share_friend");
+  var c=document.querySelector('link[rel="canonical"]'),u=(c&&c.href?c.href.split("?")[0]:location.href.split(/[?#]/)[0])+"?from=friend";
+  function ok(){$("msg").textContent="주소를 복사했어요. 친구에게 붙여 넣어 보내 보세요."}
+  function fb(){var i=$("shareUrl");if(!i){i=document.createElement("input");i.id="shareUrl";i.readOnly=true;i.setAttribute("aria-label","친구에게 보낼 주소");$("shareBtn").after(i)}i.value=u;i.focus();i.select();$("msg").textContent="주소를 선택했어요. 복사해서 친구에게 보내 보세요."}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb();
+};
+window.__yeotu={BOX:BOX,show:show};
+})();
+</script>
+<script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
+window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
+<script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../frame.js" data-variant="felt" defer></script>
+</body>
+</html>
