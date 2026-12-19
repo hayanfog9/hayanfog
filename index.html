@@ -758,6 +758,30 @@ html.still #gate h1,html.still .door{animation:none!important}
 <meta name="twitter:image" content="https://hayanfog.com/img/og/index.jpg">
 <link rel="canonical" href="https://hayanfog.com/">
 <style id="fix1219d">.gcnote{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:12px;bottom:max(5px,env(safe-area-inset-bottom,0px));z-index:3;margin:0;font:10px/1.35 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;color:rgba(255,246,229,.78);text-shadow:0 1px 3px rgba(43,36,53,.55);pointer-events:none}@media(max-width:380px){.gcnote{font-size:9px;letter-spacing:-.02em}}</style>
+<style id="fix1220">
+/* 12/20 현관 흠 고침(움직임은 그대로, 흠만): JW 폰 녹화 0144 */
+/* ① 열림: 가운데서 검은 타원이 번지지 않게, 안개가 아래에서 위로 아주 부드럽게 걷혀요(길이·이징·빛깔 그대로) */
+.veil{background:linear-gradient(to top,rgba(206,224,238,0) var(--vr),rgba(206,224,238,.93) calc(var(--vr) + 70%))}
+@keyframes veil{0%{--vr:-70%;opacity:1}80%{opacity:1}100%{--vr:100%;opacity:0}}
+/* ② 글자별 깜빡임 깊이만 줄여 '하'만 꺼진 듯 보이지 않게 */
+@keyframes chd{0%{opacity:1}9%{opacity:.82}20%{opacity:1}100%{opacity:1}}
+/* ③ 누를 때 청록 번쩍(터치 하이라이트) 없애고, 방 위에 현관 글씨가 겹쳐 남는 시간을 짧게 */
+html,#gate,#gate *{-webkit-tap-highlight-color:transparent}
+/* ⑤ JW 폰 녹화 12/19 15:55: 누른 뒤 제목이 한 칸 걸러 깜빡이고, 방 위에 다시 나타났어요 → 누르면 글자·실·안개의 반복 움직임은 그 자리에서 멈추고(튀지 않게 paused), 현관 글자 묶음은 한 번만 옅어져 .4초 뒤 꺼져요(다시 안 나타남) */
+.open #gate h1,.open #gate h1>span,.open #gate .door,.open #gate .thr,.open #gate .fog,.open #gate .mists,.open #gate .fogcv{animation-play-state:paused!important}
+.open #gate .center{opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+/* 쪽지는 누르면 .3초에 옅어지며 그림자부터 걷어 꺼요(쪽지 아래 흰 줄 잔여 방지) */
+html.open #tags{transition:opacity .3s ease,visibility 0s linear .3s}
+html.open #tags .fog-note{box-shadow:none!important;transition:box-shadow .12s ease}
+/* 12/20 누르자마자(지연 0) 옅은 안개가 .42초에 매끈하게 차올라(가장 짙어도 .72) 글씨·쪽지가 같이 옅어지고, 그 뒤 방이 드러나며 걷혀요 */
+html::after{content:'';position:fixed;inset:0;z-index:190;pointer-events:none;opacity:0;background:rgb(22,36,62)}
+html.open::after{animation:fogup .86s linear both}
+@keyframes fogup{0%{opacity:0;animation-timing-function:cubic-bezier(.45,0,.55,1)}38%{opacity:.5;animation-timing-function:cubic-bezier(.45,0,.55,1)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){html.open::after{animation:none}}
+
+/* ④ 폰 세로: 식구 사진을 조금 키워 쪽지와 안 겹치게(JW OK, 안 1). 꼬리 위가 쪽지에 7px 가려서 18px 내림(QA 12/19) */
+.scene.tall{background-size:auto 114%;background-position:30% calc(100% + 18px)}
+</style>
 </head>
 <body>
 
@@ -932,6 +956,23 @@ html.still #gate h1,html.still .door{animation:none!important}
   rail.addEventListener('touchstart',function(){window.hfSwipeUntil=1e12;},{passive:true});
   rail.addEventListener('touchend',function(){window.hfSwipeUntil=performance.now()+1600;},{passive:true});
   rail.addEventListener('touchcancel',function(){window.hfSwipeUntil=performance.now()+1600;},{passive:true});
+  /* 12/20 손가락으로 넘길 때도 PC 마우스처럼 샤샤샥 잔상: 떠나는 카드 자리에만 흐린 복사본 둘이 뒤에 남았다 사라져요(도착 카드는 그대로 또렷) */
+  var lastSL=0;
+  function trail(el,dir){
+    var pp=el.querySelector('.pop');if(!pp||el.querySelectorAll('.ghost').length>5)return;
+    var W=innerWidth;
+    [[0,.5,1.5,.08],[.03,.35,2.5,.16],[.06,.22,4,.24]].forEach(function(c){
+      var g=pp.cloneNode(true);g.classList.add('ghost');g.setAttribute('aria-hidden','true');
+      [].forEach.call(g.querySelectorAll('a,button'),function(a){a.tabIndex=-1;});
+      var mk='linear-gradient(to '+(dir>0?'right':'left')+',#000 45%,transparent 92%)';
+      g.style.cssText='-webkit-mask-image:'+mk+';mask-image:'+mk+';opacity:'+c[1]+';filter:blur('+c[2]*.5+'px);transform:translate3d('+Math.round(dir*c[3]*W)+'px,0,0);transition:none;pointer-events:none';
+      el.insertBefore(g,pp);
+      requestAnimationFrame(function(){requestAnimationFrame(function(){
+        g.style.cssText='-webkit-mask-image:'+mk+';mask-image:'+mk+';pointer-events:none;opacity:0;filter:blur('+c[2]+'px);transform:translate3d('+Math.round(dir*c[3]*W*1.25)+'px,0,0);transition:transform .32s cubic-bezier(.3,.6,.3,1) '+c[0]+'s,opacity .32s ease-out '+c[0]+'s,filter .32s ease-out '+c[0]+'s';
+      });});
+      setTimeout(function(){if(g.parentNode)g.parentNode.removeChild(g);},900);
+    });
+  }
   function track(){
     if(!phone())return;
     var mid=rail.scrollLeft+rail.clientWidth/2,best=0,bd=1e9;
@@ -940,8 +981,10 @@ html.still #gate h1,html.still .door{animation:none!important}
       el.style.setProperty('--t',t.toFixed(3));
       if(d<bd){bd=d;best=i;}
     });
+    var dirS=rail.scrollLeft>=lastSL?1:-1;lastSL=rail.scrollLeft;
     items.forEach(function(el,i){
       var on=i===best&&bd<el.offsetWidth*.35;
+      if(!on&&el.classList.contains('cur')&&performance.now()<window.hfSwipeUntil&&!reduce)trail(el,dirS);
       if(on&&!el.classList.contains('cur')){el.classList.toggle('swiped',performance.now()<window.hfSwipeUntil);}
       if(!on)el.classList.remove('swiped');
       el.classList.toggle('cur',on);
