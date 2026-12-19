@@ -152,6 +152,7 @@
     return c[(s.seed >>> 3) % c.length];
   }
 
+  const SX = new Image(); SX.src = "sx/corner.png";   // 시안: 결과 카드 구석 시침이
   function draw(cv, s, opt) {
     const W = 1080, H = 1350, c = cv.getContext("2d");
     cv.width = W; cv.height = H;
@@ -273,11 +274,12 @@
     c.fillStyle = INK; c.fillRect(0, H - 110, W, 110);
     text("너는 어떤 통장으로 살아갈까?", 56, H - 60, f(40, 800), "#fff");
     text(SITE, 58, H - 22, f(24, 600), "#cfe6d6");
+    if (SX.complete && SX.naturalWidth) if (!(opt && opt.noCorner)) c.drawImage(SX, W - 170, H - 160, 156, 156);   // 시안: 아래 오른쪽 구석(띠 위로 조금 걸침)
   }
 
   // 스토리용 세로 카드(1080x1920): 통장 표지 위에 기록 카드를 올린다
   function drawStory(cv, s, opt) {
-    const tmp = document.createElement("canvas"); draw(tmp, s, opt);
+    const tmp = document.createElement("canvas"); draw(tmp, s, Object.assign({}, opt, { noCorner: 1 }));
     const W = 1080, H = 1920, c = cv.getContext("2d");
     cv.width = W; cv.height = H;
     const f = (px, w) => (w || 400) + " " + px + "px " + FONT;

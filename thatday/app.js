@@ -262,6 +262,7 @@
     c.save(); c.font = "700 " + px + "px " + MONO; c.textAlign = "right"; c.shadowColor = "rgba(255,130,30,.9)"; c.shadowBlur = px * 0.35; c.fillStyle = "#ffa646";
     c.fillText(stampText(p), right, bottom); c.restore();
   }
+  const SX = new Image(); SX.src = "sx/corner.png";   // 시안: 결과 카드 구석 시침이
   function draw(cv, rec, photoCanvas) {
     cv.width = W; cv.height = H;
     const c = cv.getContext("2d"), p = parseDate(rec.date), lines = decorate(rec.text, rec.deco);
@@ -300,8 +301,9 @@
     const left = metaLeft(rec, p) || "그날의 나";
     const my = rec.frame === "diary" ? 1250 : 1272, uy = rec.frame === "diary" ? 1290 : 1314, mx = rec.frame === "diary" ? 84 : 70;
     c.textAlign = "left"; c.fillText(left, mx, my);
-    if (p) { const n = daysSince(p); c.textAlign = "right"; c.fillText(n > 0 ? "그날로부터 " + comma(n) + "일" : n === 0 ? "바로 오늘" : comma(-n) + "일 뒤의 그날", W - mx, my); }
+    if (p) { const n = daysSince(p); c.textAlign = "right"; c.fillText(n > 0 ? "그날로부터 " + comma(n) + "일" : n === 0 ? "바로 오늘" : comma(-n) + "일 뒤의 그날", W - mx - 196, my); }
     c.textAlign = "left"; c.fillStyle = "#9aa3b5"; c.font = "500 22px " + FONT; c.fillText(SITE_TEXT, mx, uy);
+    if (SX.complete && SX.naturalWidth) c.drawImage(SX, W - 240, H - 190, 180, 180);   // 시안: 아래 오른쪽 구석(오른쪽 글은 196px 왼쪽으로)
   }
 
   // 답장 카드: 문자 화면 느낌. 보낸 사람은 그날의 나

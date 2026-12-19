@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>그날의 나 — 그날의 날씨와 내 몇 줄로 만드는 엽서</title>
+<title>그날의 나 — 그날의 날씨와 내 몇 줄로 만드는 엽서</title><script>document.documentElement.classList.add("hf-pre");setTimeout(function(){document.documentElement.classList.remove("hf-pre")},4000)</script><style>html.hf-pre{background:#1d2347!important}html.hf-pre body{visibility:hidden}</style>
 <meta name="description" content="날짜를 넣으면 그날의 실제 날씨가, 몇 줄을 쓰면 그날의 한 장이 돌아와요. 사진으로도 만들 수 있고, 사진은 휴대폰 밖으로 나가지 않아요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="그날의 나">
@@ -19,7 +19,7 @@
 }
 *{box-sizing:border-box}
 html{color-scheme:light}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper) url(sx/bg.png) repeat;background-size:256px;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .wrap{max-width:520px;margin:0 auto;padding:0 16px 56px}
@@ -107,6 +107,7 @@ footer p{margin:6px 0}
 <div class="wrap">
 
 <main id="vHome">
+  <img src="sx/hero.jpg" alt="창가 스툴에서 머그를 든 시침이 수채화" width="1536" height="1024" style="display:block;width:100%;height:auto;border-radius:16px;margin:0 0 4px">
   <div class="brand">그날의 나</div>
   <h1>그날,<br>뭐 했어요?</h1>
   <p class="sub">날짜를 넣으면 그날의 날씨가, 몇 줄을 쓰면 그날의 한 장이 돌아와요.</p>
@@ -194,5 +195,6 @@ footer p{margin:6px 0}
 <script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
 window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
 <script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../frame.js" data-variant="felt" defer></script>
 </body>
 </html>

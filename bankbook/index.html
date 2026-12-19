@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>통장 일대기 — 한국 통계로 살아 보는 돈 시뮬레이터</title>
+<title>통장 일대기 — 한국 통계로 살아 보는 돈 시뮬레이터</title><script>document.documentElement.classList.add("hf-pre");setTimeout(function(){document.documentElement.classList.remove("hf-pre")},4000)</script><style>html.hf-pre{background:#1d2347!important}html.hf-pre body{visibility:hidden}</style>
 <meta name="description" content="첫 월급날부터 은퇴 뒤까지, 한 사람의 돈을 통장 한 권으로 살아 보는 시뮬레이터예요. 국가데이터처·국민연금공단 등 공식 통계로 계산해요.">
 <meta property="og:title" content="통장 일대기">
 <meta property="og:description" content="한국에서 이 월급으로 산다면 통장에 무엇이 남을까요? 공식 통계로 한 번 살아 보세요.">
@@ -23,7 +23,7 @@
 }
 *{box-sizing:border-box}
 html{color-scheme:light}
-body{margin:0;background:var(--desk);color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--desk) url(sx/bg.png) repeat;background-size:256px;color:var(--text);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 a{color:var(--cover)}
 .wrap{max-width:430px;margin:0 auto;padding:14px 14px 60px}
@@ -56,6 +56,8 @@ h1,h2,h3{line-height:1.3;margin:0}
 /* 표지: 큰 그림 위에 제목을 얹는다 */
 .hero{position:relative;border-radius:10px 18px 18px 10px;overflow:hidden;background:var(--cover2);min-height:min(82vh,640px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 0 #0a1830,0 16px 30px rgba(20,48,90,.32);perspective:1400px}
 .hero .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.hero .art{position:relative;z-index:1;inset:auto;order:2;width:100%;height:auto;margin:-6px 0 -10px;object-fit:contain;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}  /* 시안: 가로 그림을 제목·부제 바로 밑에 놓고 위아래를 남색에 녹임 */
+.hero .ttl{order:1}.hero .cta{order:3}
 .hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,34,67,.94) 0,rgba(13,34,67,.72) 26%,rgba(13,34,67,0) 46%,rgba(13,34,67,0) 68%,rgba(13,34,67,.86) 100%)}
 .hero .ttl{position:relative;padding:24px 22px 0 26px}
 .hero .kind{font-size:13px;letter-spacing:.3em;color:var(--foil)}
@@ -278,7 +280,7 @@ dialog::backdrop{background:rgba(13,34,67,.6)}
 <!-- 표지 -->
 <main id="vCover">
   <section class="hero" aria-label="통장 표지">
-    <img class="art" src="cover.jpg" alt="펼쳐진 통장 위 길을 따라 아기, 학생, 직장인, 노인 곰이 걸어가는 그림" width="900" height="1350">
+    <img class="art" src="sx/hero.jpg" alt="나무 블록으로 쌓은 통장 위 블록 길을 걷는 시침이 그림" width="1536" height="1024">
     <div class="veil" aria-hidden="true"></div>
     <div class="ttl">
       <div class="kind">보통예금 · 한 사람 한 권</div>
@@ -404,5 +406,6 @@ dialog::backdrop{background:rgba(13,34,67,.6)}
 <script>(function(){try{var l=location,s=l.search;if(s&&s.length>1){var p=new URLSearchParams(s),f=p.get("from");p.delete("from");var r=p.toString(),h=l.hash.replace(/^#/,""),nh=r?"#"+(h?h+"&":"")+r:l.hash;history.replaceState(null,"",l.pathname+(f==="friend"?"?from=friend":"")+nh)}}catch(e){}
 window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}}})();</script>
 <script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="../frame.js" data-variant="felt" defer></script>
 </body>
 </html>

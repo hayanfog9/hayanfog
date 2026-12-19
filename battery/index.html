@@ -2,7 +2,7 @@
 <html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>오늘의 배터리 재기 | 지금 내 기분은 몇 칸? | 시침이네</title>
+<title>오늘의 배터리 재기 | 지금 내 기분은 몇 칸? | 시침이네</title><script>document.documentElement.classList.add("hf-pre");setTimeout(function(){document.documentElement.classList.remove("hf-pre")},4000)</script><style>html.hf-pre{background:#1d2347!important}html.hf-pre body{visibility:hidden}</style>
 <meta name="description" content="지금 내 기분을 양의 배터리로 표현해 보세요. 말로 설명하기 귀찮은 날엔 그림 한 장을 보내요.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -124,7 +124,7 @@ const formats=[['세로(4:5)',1350],['정사각',1080],['스토리(9:16)',1920]]
 let answers=[];
 function start(focus=true){
  answers=[];
- show(`<section><h1 tabindex="-1">사회생활 배터리</h1>
+ show(`<section><h1 tabindex="-1">오늘의 배터리</h1>
  <p>질문 5개로 오늘 내 마음 배터리가 몇 칸인지 재 봐요.</p>
  <img class="hero" src="${PICS[7].sq}" alt="별을 안은 펠트 양">
  <canvas class="meter" width="420" height="104" aria-hidden="true"></canvas>
@@ -214,7 +214,7 @@ async function save(index,j){
  write(desc,story?1630:bottom+247,story?46:36,500,story?2:1);
  write(SITE_TEXT,h-(story?96:32),story?34:26,500,1);
  const link=document.createElement('a');
- link.download='사회생활배터리_'+(index+1)+'칸_1080x'+h+'.png';
+ link.download='오늘의배터리_'+(index+1)+'칸_1080x'+h+'.png';
  link.href=canvas.toDataURL('image/png');
  document.body.append(link);link.click();link.remove();
 }
@@ -242,3 +242,4 @@ new MutationObserver(finishOnce).observe(document.body,{childList:true,subtree:t
 if(AUTO){startOnce()}finishOnce();})();</script>
 </html><script>document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-go-next]');if(!a)return;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'go_next:battery>'+a.getAttribute('data-go-next'),title:'다른 놀거리',event:true})}catch(x){}},true)</script>
 <script>(function(){var st=false;function upd(){document.body.classList.toggle('playing',st&&!document.querySelector('main .sizes,#downloads'))}document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('button.primary')){st=true;setTimeout(upd,0)}},true);new MutationObserver(upd).observe(document.body,{childList:true,subtree:true})})()</script>
+<script src="../frame.js" data-variant="felt" defer></script>
