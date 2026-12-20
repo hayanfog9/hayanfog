@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>나만의 로또 번호 생성기 | 시침이네 테마가게</title><script>document.documentElement.classList.add("hf-pre");setTimeout(function(){document.documentElement.classList.remove("hf-pre")},4000)</script><style>html.hf-pre{background:#1d2347!important}html.hf-pre body{visibility:hidden}</style>
+<title>나만의 로또 번호 생성기 | 시침이네 테마가게</title><script>document.documentElement.classList.add("hf-pre");setTimeout(function(){document.documentElement.classList.remove("hf-pre")},4000)</script><style>html.hf-pre{background:#1d2347!important}html.hf-pre body{visibility:hidden}.fun,.disc{word-break:keep-all;overflow-wrap:break-word}</style>
 <meta name="description" content="생일과 행운의 숫자를 넣으면 숫자마다 이유가 붙은 로또 6/45 번호 5게임을 만들어 줘요. 재미용이며 당첨 확률은 모든 번호가 같아요. 입력한 내용은 저장하거나 전송하지 않아요.">
 <meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="나만의 로또 번호 생성기">
@@ -83,11 +83,13 @@ a{color:var(--acc)}footer{font-size:13px;color:var(--ink2);margin-top:26px}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hayanfog.com/img/og/lotto.jpg">
 <link rel="canonical" href="https://hayanfog.com/lotto/">
+<style id="sx-style">.sxhero{float:right;width:112px;height:112px;object-fit:cover;object-position:50% 50%;border-radius:14px;margin:2px 0 8px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.sxhero ~ .grid,main.sheet{clear:both}@media(max-width:600px){.sxhero{width:88px;height:88px}}@media(max-width:600px){.sxhero{width:64px;height:64px;margin-left:10px}}</style>
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
 <div class="desk">
 <header>
+<img class="sxhero" src="sx/hero.jpg" alt="알록달록한 캡슐 속에서 튀어나온 시침이" width="1200" height="800">
 <h1>나만의 로또 번호 생성기</h1>
 <p class="base">생일과 행운의 숫자로 6/45 번호 5게임, 숫자마다 이유를 붙여 드려요</p>
 <span class="fun">재미용이며 당첨 확률은 모든 번호가 같습니다</span>
@@ -209,6 +211,7 @@ function run(){var ds=today(),r=gen(input(),ds);$('err').textContent=r.errors.jo
   $('games').innerHTML=r.games.map(function(g,i){return '<div class="game"><h3>'+(i+1)+'게임</h3>'+g.map(function(p){return '<div class="pick"><span class="ball '+bcls(p.n)+'">'+p.n+'</span><span class="why">'+esc(p.why)+'</span></div>'}).join('')+'</div>'}).join('');
   $('save').disabled=false}
 function wrapText(c,t,w){var out=[],cur='';t.split('').forEach(function(ch){if(c.measureText(cur+ch).width>w){out.push(cur);cur=ch}else cur+=ch});if(cur)out.push(cur);return out}
+var SXI=new Image();SXI.src="sx/corner.png";
 function saveImg(){if(!last)return;var W=1080,pad=56,cv=document.createElement('canvas'),c=cv.getContext('2d');cv.width=W;
   var FONT='"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif',cols={b1:'#C98A00',b2:'#2F5DA8',b3:'#B3261E',b4:'#5F6877',b5:'#2E7D4F'};
   c.font='22px '+FONT;var blocks=last.games.map(function(g){var txt=g.map(function(p){return p.n+' '+p.why.replace(/ \(.*\)/,'')}).join(' · ');return wrapText(c,txt,W-pad*2)});
@@ -220,6 +223,7 @@ function saveImg(){if(!last)return;var W=1080,pad=56,cv=document.createElement('
     g.forEach(function(p,k){var x=pad+130+k*140;c.beginPath();c.arc(x+34,y+22,34,0,7);c.fillStyle=cols[bcls(p.n)];c.fill();c.fillStyle='#fff';c.font='800 32px '+FONT;c.textAlign='center';c.fillText(p.n,x+34,y+33);c.textAlign='left'});
     c.fillStyle='#58627F';c.font='22px '+FONT;blocks[i].forEach(function(l,j){c.fillText(l,pad,y+88+j*30)});y+=84+blocks[i].length*30+22});
   c.fillStyle='#B3261E';c.font='800 26px '+FONT;c.fillText('재미용이며 당첨 확률은 모든 번호가 같습니다',pad,y+40);c.fillStyle='#58627F';c.font='22px '+FONT;c.fillText('로또 구매는 만 19세 이상 · 시침이네 테마가게 hayanfog.com/lotto/',pad,y+80);
+  if(SXI.complete&&SXI.naturalWidth)c.drawImage(SXI,W-210,y+14,150,150);   // 시안: 아래 오른쪽 구석
   cv.toBlob(function(bl){if(!bl){toast('이미지를 만들지 못했어요');return}var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='lotto-5games-'+last.ds+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href)},1000);toast('이미지를 저장했어요')},'image/png')}
 /* ---- 지난 기록 ---- */
 var LAST=D[D.length-1],P={m:5,q:13,y:52},per='m';

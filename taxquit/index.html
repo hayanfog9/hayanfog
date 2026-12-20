@@ -65,11 +65,13 @@ footer{font-size:13px;color:var(--sub);margin-top:20px}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hayanfog.com/img/og/taxquit.jpg">
 <link rel="canonical" href="https://hayanfog.com/taxquit/">
+<style id="sx-style">body{background-image:url(sx/bg.png);background-repeat:repeat;background-size:256px}.sxhero{display:block;width:100%;height:auto;border-radius:14px;margin:0 0 14px}</style>
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
 <div class="wrap">
 <header class="cover"><div class="kind">월급 시간표</div><h1>세금 퇴근 시간</h1><p>월급을 하루 8시간으로 쪼개 보면, 몇 시부터가 내 몫일까요?</p></header>
+<img class="sxhero" src="sx/hero.jpg" alt="사무실 책상에서 퇴근 시간을 기다리는 낙서 그림 시침이" width="1200" height="800">
 
 <section class="box" aria-label="입력">
 <label for="gross">세전 월급 (원)</label>
@@ -218,7 +220,9 @@ function render(){
   drawCard(R);
   try{history.replaceState(null,"",location.pathname+qs(R,SRC))}catch(e){}
 }
+var SXR=null,SXC=new Image();SXC.onload=function(){if(SXR)drawCard(SXR)};SXC.src="sx/corner.png";
 function drawCard(R){
+  SXR=R;
   const cv=$("cv"),x=cv.getContext("2d"),S=1080;
   x.fillStyle="#14305a";x.fillRect(0,0,S,S);
   x.fillStyle="#0d2243";x.fillRect(0,0,S,8);
@@ -251,6 +255,7 @@ function drawCard(R){
   x.fillText(L2,60,946);
   x.fillStyle="#9aa8c2";x.font="500 24px "+getComputedStyle(document.body).fontFamily;
   x.fillText("평균 생활비 가정 · 세금·금융 상담 아님 · hayanfog.com/taxquit/",60,1010);
+  if(SXC.complete&&SXC.naturalWidth)x.drawImage(SXC,850,650,190,190);   // 시안: 오른쪽 빈 자리 구석
   $("cardimg").src=cv.toDataURL("image/png");
 }
 function msg(t){$("msg").textContent=t}

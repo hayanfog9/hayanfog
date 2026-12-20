@@ -15,7 +15,7 @@
   })();
 
   /* 쪽마다 다른 식구 그림 (없으면 default) */
-  var FAMILY = { adcheck: 'f1', bankbook: 'sx_bank', thatday: 'sx_that', default: 'f2' };   /* 시안: 이 두 쪽만 왼쪽 식구 그림을 새 화풍 시침이로 */
+  var FAMILY = { adcheck: 'sx_adcheck', taxquit: 'sx_taxquit', starsky: 'sx_starsky', birthsky: 'sx_birthsky', busan: 'sx_busan', lotto: 'sx_lotto', bankbook: 'sx_bank', thatday: 'sx_that', default: 'f2' };   /* 시안: 이 두 쪽만 왼쪽 식구 그림을 새 화풍 시침이로 */
   var FAMILY_ALT = '시침이네 식구';
   /* GPT 문구(12/19 PL이 고름): 쪽마다 4줄(재미·따뜻·행동·궁금)이 돌아가며 한 줄씩 나와요 */
   var SAY = {
@@ -106,7 +106,7 @@
     /* 넓은 카드 안쪽 여백은 폰에서도 있어야 해요(부산 폰 375: 제목 모서리 잘림 방지) */
     '.hf-stage.hf-wide.hf-wpad .hf-card{padding:14px 16px 18px}',
     '@media(min-width:700px){.hf-stage.hf-wide .hf-card{width:min(100%,var(--hfwide));padding:14px 16px 18px}.hf-stage.hf-wide{display:block;padding:18px 10px 0;box-sizing:border-box;max-width:calc(var(--hfwide) + 20px);margin:0 auto}.hf-next.hf-wide{width:min(calc(100% - 20px),var(--hfwide))}}',
-    '@media(min-width:1000px){.hf-stage.hf-wide .hf-side{display:none}}',
+    '@media(min-width:1000px){.hf-stage.hf-wide .hf-side:not(.hf-fam){display:none}.hf-stage.hf-wide{display:flex;flex-direction:column;align-items:center}.hf-stage.hf-wide .hf-card{order:1;width:min(100%,var(--hfwide))}.hf-stage.hf-wide .hf-fam{display:block;order:2;position:static;width:190px;margin:18px auto 0}.hf-stage.hf-wide.hf-famleft{display:grid;grid-template-columns:190px minmax(0,var(--hfwide));gap:24px;justify-content:center;align-items:start;max-width:none}.hf-stage.hf-wide.hf-famleft .hf-fam{grid-column:1;grid-row:1;order:0;position:sticky;top:60px;margin:0}.hf-stage.hf-wide.hf-famleft .hf-card{grid-column:2;grid-row:1;order:0}}',
     '@media(prefers-reduced-motion:reduce){.hf-mini{transition:none}.hf-mini:hover{transform:none}}'
   ].join('\n');
 
@@ -197,6 +197,9 @@
       stage.classList.add('hf-wide'); next.classList.add('hf-wide');
       if (me.getAttribute('data-wide-pad')) stage.classList.add('hf-wpad');   /* 쪽 안에 좌우 여백이 없는 쪽(부산)만 폰에서도 카드 안쪽 16px */
       stage.style.setProperty('--hfwide', wpx + 'px'); next.style.setProperty('--hfwide', wpx + 'px');
+      /* PC: 창이 카드+식구 칸(190+24)을 담으면 식구를 카드 왼쪽에, 모자라면 카드 아래에 */
+      var famPos = function () { stage.classList.toggle('hf-famleft', window.innerWidth >= wpx + 250); };
+      famPos(); window.addEventListener('resize', famPos);
     }
 
     kids.forEach(function (n) { card.appendChild(n); });

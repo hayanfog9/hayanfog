@@ -61,10 +61,12 @@ input,select{width:100%;background:var(--panel2);border:1px solid var(--line);co
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hayanfog.com/img/og/birthsky.jpg">
 <link rel="canonical" href="https://hayanfog.com/birthsky/">
+<style id="sx-style">.sxhero{float:right;width:112px;height:112px;object-fit:cover;object-position:50% 50%;border-radius:14px;margin:2px 0 8px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.sxhero ~ .grid,main.sheet{clear:both}@media(max-width:600px){.sxhero{width:88px;height:88px}}</style>
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
 <div class="wrap">
+  <img class="sxhero" src="sx/hero.jpg" alt="분홍빛 파스텔 하늘 구름 위에 앉아 달을 올려다보는 시침이" width="1200" height="800">
   <h1>태어난 날의 <span>하늘</span></h1>
   <p class="lead">그날 날씨는 어땠을까, 달은 어떤 모양이었을까. 생년월일을 넣으면 카드 한 장으로 보여 드려요.</p>
 
@@ -312,6 +314,7 @@ function stormLayer(x, W, seed){
 function fogLayer(x, W){
   for (let i = 0; i < 4; i++) { const y = 380 + i * 170, g = x.createLinearGradient(0, y - 130, 0, y + 130); g.addColorStop(0, 'rgba(190,200,220,0)'); g.addColorStop(.5, 'rgba(190,200,220,.2)'); g.addColorStop(1, 'rgba(190,200,220,0)'); x.fillStyle = g; x.fillRect(0, y - 130, W, 260); }
 }
+const SXC = new Image(); SXC.src = "sx/corner.png";
 function drawCard(info, canvas, particles){
   const c = canvas || $('cv'), x = c.getContext('2d'), W = 1080, H = 1350; c.width = W; c.height = H;
   const sc = info.scene || {cloud: 0}, sky = info.sky || {mode: 'night'}, mode = sky.mode, cov = clamp((sc.cloud || 0) / 100, 0, 1);
@@ -339,6 +342,7 @@ function drawCard(info, canvas, particles){
   const dy = y0 + (n - 1) * 46 + 30; x.strokeStyle = 'rgba(255,217,138,.45)'; x.lineWidth = 2; x.beginPath(); x.moveTo(W / 2 - 60, dy); x.lineTo(W / 2 + 60, dy); x.stroke();
   x.fillStyle = '#ffd98a'; x.font = '700 34px ' + SANS; x.fillText('태어난 지 ' + fmtN(info.days) + '일', W / 2, dy + 52);
   x.fillStyle = 'rgba(240,244,252,.9)'; x.font = '400 28px ' + SANS; x.fillText('그동안 보름달이 ' + fmtN(info.fulls) + '번 떴어요', W / 2, dy + 96);
+  if (SXC.complete && SXC.naturalWidth) x.drawImage(SXC, W - 210, H - 215, 170, 170);   // 시안: 아래 오른쪽 구석
 }
 // 화면에서만 비·눈이 내리는 움직임 (움직임 줄이기 설정이면 끄고 정지 그림에 넣는다)
 let fxRaf = 0;

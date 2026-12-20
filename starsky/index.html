@@ -53,10 +53,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://hayanfog.com/img/og/starsky.jpg">
 <link rel="canonical" href="https://hayanfog.com/starsky/">
+<style id="sx-style">body{background-image:url(sx/bg.png);background-repeat:repeat;background-size:256px}.sxhero{float:right;width:112px;height:112px;object-fit:cover;object-position:50% 50%;border-radius:14px;margin:2px 0 8px 14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}.sxhero ~ .grid,main.sheet{clear:both}@media(max-width:600px){.sxhero{width:88px;height:88px}}</style>
 </head>
 <body>
 <div id="hf-back" style="margin:0;padding:9px 14px 7px;font:400 13px/1.4 inherit;font-family:inherit;color:inherit;opacity:.78;position:relative;z-index:1"><a href="/" style="color:inherit;text-decoration:none">&larr; 하얀안개</a></div>
 <div class="wrap">
+  <img class="sxhero" src="sx/hero.jpg" alt="금실로 수놓은 별자리 밤하늘 달 위에 앉은 시침이" width="1200" height="800">
   <h1>태어난 날의 <span>별자리</span></h1>
   <p class="lead">내가 태어난 날 밤, 그 지역에서 올려다본 하늘을 별자리 지도로 보여 드려요.</p>
   <div class="grid">
@@ -325,6 +327,7 @@ function compute(birth){
   const planets = ['수성', '금성', '화성', '목성', '토성'].map(n => { const rd = planetRaDec(n, fr.T), h = fr.fromJ2000(rd[0], rd[1]); return {n, alt: h.alt, az: h.az}; });
   return {approx, birth, y, m, d, hh, mm, timeKnown, city, jd, fr, moon: moonPhase(jd), mh, moonRD: mp, sunRD, planets, note, sunAlt: sh.alt};
 }
+  const SXC = new Image(); SXC.src = "sx/corner.png";
 function drawMap(info, canvas, opt){
   const W = 1080, H = 1350, c = canvas || $('cv'), x = c.getContext('2d'); c.width = W; c.height = H;
   const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#060a18'); g.addColorStop(.6, '#0f1838'); g.addColorStop(1, '#1b2250'); x.fillStyle = g; x.fillRect(0, 0, W, H);
@@ -361,6 +364,7 @@ function drawMap(info, canvas, opt){
   x.fillText(info.mh.alt > 0 ? '달은 ' + dir8(info.mh.az) + '쪽 하늘 ' + Math.round(info.mh.alt) + '° 높이에 있었어요' : '달은 지평선 아래에 있었어요', W / 2, 1214);
   x.fillText(vis.length ? '보이는 행성: ' + vis.join(', ') : '맨눈으로 보이는 행성이 없었어요', W / 2, 1262);
   x.fillStyle = 'rgba(240,244,252,.6)'; x.font = '400 22px ' + SANS; x.fillText('위가 북쪽, 왼쪽이 동쪽이에요 · 하늘을 올려다본 모습', W / 2, 1312);
+  if (SXC.complete && SXC.naturalWidth) x.drawImage(SXC, W - 210, H - 215, 170, 170);   // 시안: 아래 오른쪽 구석
 }
 
 // ---------- 별자리 그림 (Stellarium 일러스트를 별 위치에 맞춰 하늘에 펼쳐 그림) ----------
