@@ -4,7 +4,7 @@
 <script>try{var d=document.documentElement;if(localStorage.getItem("hf_seen"))d.classList.add("seen");else localStorage.setItem("hf_seen","1")}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>하얀안개 · 시침이네 놀이터 | 무료 성격 테스트와 1분 미니게임</title>
+<title>하얀안개 | 무료 카톡테마·성격 테스트·미니게임·계산기</title>
 <!-- 현관 글씨: 고운바탕(Gowun Batang, SIL OFL 1.1) '하얀안개 시침이네 방' 글자만 남긴 조각 -->
 <!-- 한 장짜리 견본(올리지 않음). 그림은 이 파일 안에 들어 있고, 아래 스크립트는 현관 열고 닫기·PC에서 댄 한 장 가운데로 보내기·폰에서 옆으로 넘기기뿐이에요. 바깥에서 불러오는 것 없음 -->
 <style>
@@ -728,7 +728,8 @@ html.open #menu a:hover,html.open #menu a:focus-visible{text-decoration-color:cu
 @media (max-width:859px){html.open .sheepw{top:64px}}
 /* 예고 쪽지: 아직 눌러도 갈 곳이 없어요 */
 @media (max-width:359px){html.open #menu{gap:0;right:max(8px,env(safe-area-inset-right,0px))}html.open #menu a{padding:0 6px;font-size:13px}.ui.title{left:22px}.ui.title a.back{letter-spacing:.02em;font-size:13px;padding:0 2px}}
-#tags a.fog-soon{pointer-events:none;cursor:default}
+#tags a.fog-soon{pointer-events:auto;cursor:default}
+@media (hover:hover) and (pointer:fine){#tags .fog-note.fog-soon:hover{transform:rotate(var(--tilt));box-shadow:0 6px 15px rgba(49,38,57,.16),0 2px 4px rgba(49,38,57,.09),inset 0 1px 1px rgba(255,255,255,.65)}}
 #tags .fog-soon .fog-fit{font-size:13px;color:#4a3a52}
 </style>
 <style id="fix1219c">
@@ -744,11 +745,11 @@ html.still #gate h1,html.still .door{animation:none!important}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="하얀안개">
-<meta property="og:title" content="하얀안개 · 시침이네 놀이터 | 무료 성격 테스트와 1분 미니게임">
-<meta property="og:description" content="오늘은 어떤 양일까요? 양털을 깎거나 단추를 달아 보세요. 가입 없이 놀고 결과 그림을 저장할 수 있어요.">
-<meta name="twitter:title" content="하얀안개 · 시침이네 놀이터 | 무료 성격 테스트와 1분 미니게임">
-<meta name="twitter:description" content="오늘은 어떤 양일까요? 양털을 깎거나 단추를 달아 보세요. 가입 없이 놀고 결과 그림을 저장할 수 있어요.">
-<meta name="description" content="오늘은 어떤 양일까요? 양털을 깎거나 단추를 달아 보세요. 가입 없이 놀고 결과 그림을 저장할 수 있어요.">
+<meta property="og:title" content="하얀안개 | 무료 카톡테마·성격 테스트·미니게임·계산기">
+<meta property="og:description" content="가입 없이 쓰는 무료 카톡테마, 나는 무슨 양일까 성격 테스트, 1분 미니게임, 생활 계산기 모음이에요.">
+<meta name="twitter:title" content="하얀안개 | 무료 카톡테마·성격 테스트·미니게임·계산기">
+<meta name="twitter:description" content="가입 없이 쓰는 무료 카톡테마, 나는 무슨 양일까 성격 테스트, 1분 미니게임, 생활 계산기 모음이에요.">
+<meta name="description" content="가입 없이 쓰는 무료 카톡테마, 나는 무슨 양일까 성격 테스트, 1분 미니게임, 생활 계산기 모음이에요.">
 <meta property="og:url" content="https://hayanfog.com/">
 <meta property="og:image" content="https://hayanfog.com/img/og/index.jpg">
 <meta property="og:image:width" content="1200">
@@ -793,6 +794,7 @@ html.open::after{animation:fogup .86s linear both}
     background:radial-gradient(ellipse 30% 42% at 34% 52%,rgba(190,203,228,.5),rgba(190,203,228,.2) 48%,rgba(190,203,228,0)),radial-gradient(ellipse 28% 40% at 66% 46%,rgba(190,203,228,.46),rgba(190,203,228,.18) 48%,rgba(190,203,228,0));
     animation:mpass 90s linear -35s infinite}
   .open #gate .mists::before{animation-play-state:paused!important}
+  #gate .mtop .mist.big{display:none!important}
 }
 /* 제목 '숨쉬기'가 1에서 끝난 등장(rise1) 뒤 .86에서 새로 시작해 1.65초쯤 밝기가 뚝 떨어졌어요 → 1에서 시작해 .86까지 내려갔다 올라오는 한 주기로(떨어짐 없이 매끈) */
 @keyframes breatheS{0%,100%{opacity:1}50%{opacity:.86}}
@@ -828,6 +830,7 @@ html:not(.open) #gate.press{opacity:.965;transition:opacity .06s ease-out}
 html.open #gate.scene-on{animation:gdip .3s ease-out}
 </style>
 <link rel="icon" href="data:,">
+<style>#gate.scene-on{cursor:default}#gate.scene-on.hit{cursor:pointer}</style>
 </head>
 <body>
 
@@ -1150,14 +1153,25 @@ html.open #gate.scene-on{animation:gdip .3s ease-out}
   function shutUI(){if(cur)release(cur);closeSheet();h.classList.remove('open');}
   function shut(){if(pushed){pushed=false;history.back();}else{if(location.hash==='#room'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}shutUI();}}
   addEventListener('popstate',function(){if(location.hash==='#room'){if(!h.classList.contains('open'))open(true);}else{pushed=false;if(h.classList.contains('open'))shutUI();}});
-  gate.addEventListener('click',function(e){e.preventDefault();open(false);});
+  /* 12/20 A1 고침: 문(아치 안 전체·제목·'시침이네 방' 글자·식구 그림)만 눌려요. 빈 안개·쪽지·메뉴 사이는 안 감. 키보드 Enter(detail 0)는 그대로 */
+  function hfHit(x,y){var M=12;function inR(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&x>=r.left-M&&x<=r.right+M&&y>=r.top-M&&y<=r.bottom+M;}
+    var ar=gate.querySelector('.arch');if(ar){var r=ar.getBoundingClientRect(),R=r.width/2+M,cx0=r.left+r.width/2,cy0=r.top+r.width/2;
+      if(r.width>0&&x>=r.left-M&&x<=r.right+M&&y<=r.bottom+M&&(y>=cy0||(x-cx0)*(x-cx0)+(y-cy0)*(y-cy0)<=R*R))return true;}
+    if(inR(gate.querySelector('h1'))||inR(gate.querySelector('.door')))return true;
+    var W=innerWidth,H=innerHeight,tall=W/H<=1,pw,pH,sc,ox,oy;
+    if(tall){pw=941;pH=1672;sc=Math.max(W/pw,H/pH);ox=(W-pw*sc)/2;oy=(H-pH*sc)/2;}else if(W/H>=16/9){pw=1672;pH=941;sc=W/pw;ox=0;oy=(H-pH*sc)/2;}else{pw=1672;pH=941;sc=W/pw;ox=0;oy=H-pH*sc;}
+    var f=tall?[.12,.69,.735,.97]:[.038,.586,.31,.89];/* 장면 그림 속 식구(시침이·여투) 자리 */
+    if(x>=ox+f[0]*pw*sc-M&&x<=ox+f[2]*pw*sc+M&&y>=oy+f[1]*pH*sc-M&&y<=oy+f[3]*pH*sc+M)return true;
+    return false;}
+  gate.addEventListener('click',function(e){e.preventDefault();if(e.detail!==0&&!hfHit(e.clientX,e.clientY))return;open(false);});
+  gate.addEventListener('pointermove',function(e){if(e.pointerType==='mouse')gate.classList.toggle('hit',hfHit(e.clientX,e.clientY));},{passive:true});
   /* 누른 순간 반응: 닿자마자 .press(게이트 안에서만 스타일이 바뀜), 손을 떼거나 취소하면 곧 풀어요 */
   var pT=0;
   /* 제목 등장(rise1)이 끝나면 번짐·mask 층을 걷음(.rel). 모션 줄임이면 바로 */
   var h1e=gate.querySelector('h1');
   function relH1(){gate.classList.add('rel');}
   if(h1e){h1e.addEventListener('animationend',function(e){if(e.animationName==='rise1')relH1();});setTimeout(relH1,2600);}
-  gate.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||h.classList.contains('open'))return;gate.classList.add('press');clearTimeout(pT);pT=setTimeout(function(){gate.classList.remove('press');},900);},{passive:true});
+  gate.addEventListener('pointerdown',function(e){if(e.pointerType==='mouse'||h.classList.contains('open')||!hfHit(e.clientX,e.clientY))return;gate.classList.add('press');clearTimeout(pT);pT=setTimeout(function(){gate.classList.remove('press');},900);},{passive:true});
   ['pointerup','pointercancel'].forEach(function(t){gate.addEventListener(t,function(){clearTimeout(pT);pT=setTimeout(function(){gate.classList.remove('press');},300);},{passive:true});});
   /* 열기 전 준비(첫 화면이 자리 잡은 뒤 1.2초쯤, 식구 띠 측정 구간 3초 앞에서 끝냄): 첫 장면 그림 4장 미리 풀기 + 방을 눈에 안 띄게(opacity .012) 한 번 그려 두어 누른 뒤 첫 칸이 멈추지 않게 */
   /* 열기 전 준비(첫 화면이 자리 잡은 뒤 1.2초): 첫 장면 그림 8장 미리 풀기만 함 — 방을 미리 그리는 것은 어느 초에 해도 화면이 한 칸 멈춰서(식구 띠·안개) 뺌 */
