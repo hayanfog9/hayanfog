@@ -162,9 +162,9 @@ function sentences(el,t){                         /* 문장 하나는 한 덩이
   el.textContent="";(t.match(/[.…]*[^.…]+[.…]*\s*/g)||[t]).forEach(function(x){var sp=document.createElement("span");sp.className="sn";sp.textContent=x.trim();el.appendChild(sp);el.appendChild(document.createTextNode(" "))});
 }
 function no2(i){return (i<9?"0":"")+(i+1)}
-/* TD 물건 펠트 그림(512 투명)이 있는 번호만 — 그림이 오면 여기에 번호만 더해요. 목록 밖 번호는 요청 없이 빈 상자 */
-var HAVE_ITEMS=[1,2,3];
-function itemSrc(i){return HAVE_ITEMS.indexOf(+no2(i))>-1?"img/items/"+no2(i)+".png":null}
+/* TD 물건 펠트 그림(512 투명, webp로만 줄임)이 있는 번호만 — 그림이 오면 여기에 번호만 더해요. 목록 밖 번호는 요청 없이 빈 상자 (12/19 밤 04~13 더함) */
+var HAVE_ITEMS=[1,2,3,4,5,6,7,8,9,10,11,12,13];
+function itemSrc(i){return HAVE_ITEMS.indexOf(+no2(i))>-1?"img/items/"+no2(i)+".webp":null}
 function load(src){if(!src)return Promise.resolve(null);if(imgs[src])return imgs[src];imgs[src]=new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.onerror=function(){ok(null)};im.src=src});return imgs[src]}
 load("img/yeotu-joy.webp");
 
