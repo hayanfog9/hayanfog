@@ -796,6 +796,13 @@ html.open::after{animation:fogup .86s linear both}
   .open #gate .mists::before{animation-play-state:paused!important}
   #gate .mtop .mist.big{display:none!important}
 }
+/* 12/20 폰 누름 딜레이 원인 1번: 방 전체 blur(10px)(큰 그림·장식 전체가 흐렸다 또렷해지며 매 칸 다시 그려져요) → 폰만 filter 없이 opacity+scale(.985).
+   '뿌옇다 또렷'은 이미 앞에 깔리는 반투명 안개 한 장(html::after, 위 fogup)이 맡아요. PC는 그대로. */
+@media (max-width:859px){
+  #room,html.open #room{filter:none}
+  #room{opacity:0;transform:scale(.985);transition:opacity .42s ease,transform .5s ease,visibility 0s}
+  html.open #room{opacity:1;transform:none}
+}
 /* 제목 '숨쉬기'가 1에서 끝난 등장(rise1) 뒤 .86에서 새로 시작해 1.65초쯤 밝기가 뚝 떨어졌어요 → 1에서 시작해 .86까지 내려갔다 올라오는 한 주기로(떨어짐 없이 매끈) */
 @keyframes breatheS{0%,100%{opacity:1}50%{opacity:.86}}
 #gate h1{animation:rise1 1s ease-out both,breatheS 18s ease-in-out 1s infinite}
@@ -1154,11 +1161,18 @@ html.open #gate.scene-on{animation:gdip .3s ease-out}
   function shut(){if(pushed){pushed=false;history.back();}else{if(location.hash==='#room'){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}shutUI();}}
   addEventListener('popstate',function(){if(location.hash==='#room'){if(!h.classList.contains('open'))open(true);}else{pushed=false;if(h.classList.contains('open'))shutUI();}});
   /* 12/20 A1 고침: 문(아치 안 전체·제목·'시침이네 방' 글자·식구 그림)만 눌려요. 빈 안개·쪽지·메뉴 사이는 안 감. 키보드 Enter(detail 0)는 그대로 */
-  function hfHit(x,y){var M=12;function inR(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&x>=r.left-M&&x<=r.right+M&&y>=r.top-M&&y<=r.bottom+M;}
-    var ar=gate.querySelector('.arch');if(ar){var r=ar.getBoundingClientRect(),R=r.width/2+M,cx0=r.left+r.width/2,cy0=r.top+r.width/2;
+  /* 12/20 B1 다듬기: 누른 뒤 방 시작을 앞당기려고, 눌림 판정에 쓰는 네 칸 위치를 미리(화면이 자리 잡을 때) 재어 두고 누를 때는 재지 않아요(누를 때 getBoundingClientRect가 화면 배치를 강제로 끝내느라 느렸음) */
+  var hfC=null;
+  function hfMeasure(){function rc(el){if(!el)return null;var r=el.getBoundingClientRect();return {left:r.left,top:r.top,right:r.right,bottom:r.bottom,width:r.width};}
+    hfC={ar:rc(gate.querySelector('.arch')),h1:rc(gate.querySelector('h1')),dr:rc(gate.querySelector('.door')),W:innerWidth,H:innerHeight};}
+  function hfLater(){if(window.requestIdleCallback)requestIdleCallback(hfMeasure,{timeout:1500});else setTimeout(hfMeasure,300);}
+  hfMeasure();addEventListener('load',function(){hfMeasure();setTimeout(hfMeasure,3200);});addEventListener('resize',function(){hfC=null;hfLater();});addEventListener('orientationchange',function(){hfC=null;hfLater();});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hfMeasure);
+  function hfHit(x,y){var M=12;if(!hfC||hfC.W!==innerWidth||hfC.H!==innerHeight)hfMeasure();var C=hfC;function inR(r){if(!r)return false;return r.width>0&&x>=r.left-M&&x<=r.right+M&&y>=r.top-M&&y<=r.bottom+M;}
+    var r=C.ar;if(r){var R=r.width/2+M,cx0=r.left+r.width/2,cy0=r.top+r.width/2;
       if(r.width>0&&x>=r.left-M&&x<=r.right+M&&y<=r.bottom+M&&(y>=cy0||(x-cx0)*(x-cx0)+(y-cy0)*(y-cy0)<=R*R))return true;}
-    if(inR(gate.querySelector('h1'))||inR(gate.querySelector('.door')))return true;
-    var W=innerWidth,H=innerHeight,tall=W/H<=1,pw,pH,sc,ox,oy;
+    if(inR(C.h1)||inR(C.dr))return true;
+    var W=C.W,H=C.H,tall=W/H<=1,pw,pH,sc,ox,oy;
     if(tall){pw=941;pH=1672;sc=Math.max(W/pw,H/pH);ox=(W-pw*sc)/2;oy=(H-pH*sc)/2;}else if(W/H>=16/9){pw=1672;pH=941;sc=W/pw;ox=0;oy=(H-pH*sc)/2;}else{pw=1672;pH=941;sc=W/pw;ox=0;oy=H-pH*sc;}
     var f=tall?[.12,.69,.735,.97]:[.038,.586,.31,.89];/* 장면 그림 속 식구(시침이·여투) 자리 */
     if(x>=ox+f[0]*pw*sc-M&&x<=ox+f[2]*pw*sc+M&&y>=oy+f[1]*pH*sc-M&&y<=oy+f[3]*pH*sc+M)return true;
