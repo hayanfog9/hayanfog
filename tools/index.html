@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>하얀안개 도구방 — 생활 계산기와 작은 도구들</title>
+<meta name="description" content="포장지 재단표, 모임 정산 계산기처럼 숫자만 넣으면 바로 쓰는 생활 도구를 모아 둔 방이에요. 가입 없이 쓸 수 있어요.">
+<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR"><meta property="og:site_name" content="하얀안개">
+<meta property="og:title" content="하얀안개 도구방 — 생활 계산기와 작은 도구들">
+<meta property="og:description" content="숫자만 넣으면 바로 쓰는 생활 도구 모음이에요. 가입 없이 쓸 수 있어요.">
+<meta property="og:url" content="https://hayanfog.com/tools/">
+<link rel="canonical" href="https://hayanfog.com/tools/">
+<meta name="theme-color" content="#2a2018">
+<script>try{var a=sessionStorage.getItem('hf_arr');if(a){sessionStorage.removeItem('hf_arr');document.documentElement.setAttribute('data-arr',a);}}catch(e){}</script>
+<style>
+/* 방 공통(놀이터·도구방·지도): 왼쪽 위 ← 현관(빨간 실 끝)·가운데 방 이름·오른쪽 위 방 지도 */
+@font-face{font-family:"GaeguS";src:url("../fonts/Gaegu700.woff") format("woff");font-weight:700;font-display:swap}
+:root{--sans:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;--serif:"Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);color:#eef2f6;-webkit-font-smoothing:antialiased;word-break:keep-all;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+:focus-visible{outline:3px solid #f3e7c8;outline-offset:3px}
+.hand-on{font-family:"GaeguS","Malgun Gothic",sans-serif!important;font-weight:700!important}
+h2.hand-on,h1.hand-on,h3.hand-on{line-height:1.24!important}
+.rhead{position:fixed;left:0;right:0;top:0;z-index:60;height:56px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:max(4px,env(safe-area-inset-top,0px)) max(6px,env(safe-area-inset-right,0px)) 0 max(6px,env(safe-area-inset-left,0px));pointer-events:none}
+.rhead a,.rhead .rn{pointer-events:auto}
+.rhead a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-weight:700;font-size:14px;letter-spacing:.04em;text-decoration:none;color:rgba(244,248,252,.95);text-shadow:0 1px 8px rgba(12,18,34,.75)}
+.rhead a:hover,.rhead a:focus-visible{text-decoration:underline;text-underline-offset:5px}
+.rhead .rb{justify-self:start}
+.rhead .rb::after{content:"";display:inline-block;width:26px;height:9px;margin-left:6px;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9'><path d='M1 6 Q8 0 14 5 T25 3' fill='none' stroke='%23e5483c' stroke-width='1.8' stroke-linecap='round'/></svg>") no-repeat center/contain}
+.rhead .rn{justify-self:center;font-size:22px;line-height:1;color:rgba(248,250,252,.98);text-shadow:0 1px 10px rgba(12,18,34,.8);white-space:nowrap;margin:0;font-weight:400}
+.rhead .rm{justify-self:end}
+/* 문 빛이 걷히며 도착: 현관에서 고른 문 빛깔이 먼저 덮여 있다가 걷혀요 */
+html[data-arr]::before{content:"";position:fixed;inset:0;z-index:400;pointer-events:none;background:var(--wc,#fff);animation:arrout .5s ease-out .04s both}
+@keyframes arrout{from{opacity:1}to{opacity:0}}
+html[data-arr="sichim"]{--wc:radial-gradient(circle at 50% 46%,#fff0f3,#f3cdd8 70%)}
+html[data-arr="play"]{--wc:radial-gradient(circle at 50% 46%,#ffe7cd,#b9779f 70%)}
+html[data-arr="tools"]{--wc:radial-gradient(circle at 50% 46%,#ffe6a8,#6b5230 72%)}
+@media(prefers-reduced-motion:reduce){html[data-arr]::before{display:none}}
+.gcnote{position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:12px;bottom:max(5px,env(safe-area-inset-bottom,0px));z-index:5;margin:0;font:400 10px/1.3 var(--sans);color:rgba(236,243,249,.55);pointer-events:none}
+
+/* 도구방: 안개 낀 시계공의 작업실(호두나무·황동) — 3걸음에 더 키워요 */
+html{background:#241b14}
+body{min-height:100vh;background:radial-gradient(90% 50% at 50% -6%,rgba(238,214,160,.22),rgba(238,214,160,0) 70%),linear-gradient(180deg,#3a2c20 0%,#2e231a 60%,#241b14 100%) fixed;overflow-x:hidden}
+.peg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle,rgba(0,0,0,.34) 2.2px,transparent 3.2px) 0 0/30px 30px;opacity:.45}
+.wfog{position:fixed;z-index:1;left:-30%;width:160%;height:34vh;border-radius:50%;pointer-events:none;background:radial-gradient(closest-side,rgba(226,222,210,.24),rgba(226,222,210,.08) 62%,rgba(226,222,210,0));will-change:transform;animation:wdrift 90s ease-in-out infinite alternate;top:10vh}
+@keyframes wdrift{from{transform:translate3d(-6vw,0,0)}to{transform:translate3d(9vw,-1vh,0)}}
+.shop{position:relative;z-index:2;max-width:1060px;margin:0 auto;padding:78px 18px 100px}
+.shop h1{margin:6px 0 0;font-size:clamp(44px,9vw,72px);font-weight:400;color:#f6ecd2;text-shadow:0 2px 4px rgba(0,0,0,.5)}
+.shop .lede{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:rgba(236,226,206,.86)}
+.rail{margin:12px 0 0;height:22px;border-radius:3px;background:#e9d7a2 repeating-linear-gradient(90deg,rgba(60,44,20,.55) 0 1px,transparent 1px 8px);background-size:auto;box-shadow:0 2px 6px rgba(0,0,0,.4);position:relative}
+.rail::after{content:"";position:absolute;left:0;right:0;top:0;height:11px;background:repeating-linear-gradient(90deg,rgba(60,44,20,.8) 0 1px,transparent 1px 40px)}
+.tags{list-style:none;margin:34px 0 0;padding:0;display:grid;grid-template-columns:1fr;gap:34px}
+.tag{position:relative;transform:rotate(var(--r,0deg));transform-origin:50% 0}
+.tag::before{content:"";position:absolute;left:50%;top:-22px;width:1.5px;height:26px;background:rgba(214,186,120,.7)}
+.tag a,.tag .tg{display:block;position:relative;padding:12px 12px 14px;border-radius:12px;background:linear-gradient(160deg,#f6ead0,#ecdcb6);color:#3a2c1c;text-decoration:none;box-shadow:0 10px 22px rgba(0,0,0,.45)}
+.tag.soon .tg{background:linear-gradient(160deg,#d9dde3,#c3c9d2);color:#46505e;box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.tag::after{content:"";position:absolute;left:50%;top:-5px;width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fbe9a8,#b58b3a 70%);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.tag .tp{display:block;aspect-ratio:5/2;border-radius:8px;overflow:hidden;background:#d9cdb0}
+.tag.soon .tp{background:repeating-linear-gradient(135deg,#cfd5dd 0 12px,#dde2e9 12px 24px)}
+.tag .tp img{display:block;width:100%;height:100%;object-fit:cover}
+.tag b{display:block;margin-top:10px;font-size:22px;font-weight:400;line-height:1.24}
+.tag i{display:block;margin-top:3px;font-style:normal;font:500 13px/1.45 var(--sans);color:rgba(58,44,28,.82)}
+.tag.soon i{color:rgba(70,80,94,.82)}
+.tag .use{display:inline-block;margin-top:9px;padding:9px 14px;border-radius:16px;background:#3d5a7a;color:#fff;font:700 13px/1 var(--sans);letter-spacing:.04em}
+.tag.soon .use{background:transparent;border:1.5px solid rgba(70,80,94,.55);color:rgba(70,80,94,.9)}
+.tag .stamp{position:absolute;right:10px;top:10px;padding:3px 8px;border:2px solid #c4473d;border-radius:5px;color:#c4473d;font:800 12px/1.2 var(--sans);transform:rotate(7deg);background:rgba(255,248,238,.65)}
+@media(hover:hover) and (pointer:fine){.tag a{transition:transform .25s ease}.tag a:hover{transform:translateY(-4px)}}
+@media(min-width:600px){.tags{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.tags{grid-template-columns:repeat(3,1fr);gap:44px 30px}}
+.bench{position:fixed;left:0;right:0;bottom:0;height:34px;z-index:3;pointer-events:none;background:linear-gradient(#a37c52,#6a4c2f);box-shadow:0 -6px 18px rgba(0,0,0,.4)}
+@media(prefers-reduced-motion:reduce){.wfog{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="peg" aria-hidden="true"></div><div class="wfog" aria-hidden="true"></div><div class="bench" aria-hidden="true"></div>
+<header class="rhead"><a class="rb" href="../" data-nav="home">← 현관</a><span class="rn hand-on" data-hand>도구방</span><a class="rm" href="../map/" data-nav="map">방 지도</a></header>
+<main class="shop">
+  <h1 class="hand-on" data-hand>도구방</h1>
+  <p class="lede">숫자만 넣으면 바로 쓰는 생활 도구들이에요. 가입 없이 쓰고, 다 쓰면 제자리에 걸어 두세요.</p>
+  <div class="rail" aria-hidden="true"></div>
+  <ul class="tags" id="tags"></ul>
+</main>
+<p class="gcnote">방문 수만 개인을 알 수 없게 세요(GoatCounter, 쿠키 없음)</p>
+<script>window.HF_GLYPHS="";</script>
+<script src="../hf-data.js"></script>
+<script>(function(){
+  "use strict";
+  var GL=window.HF_GLYPHS||'';
+  function hand(el){var t=(el.textContent||'').replace(/\s+/g,'');var ok=true;for(var i=0;i<t.length;i++){if(GL.indexOf(t[i])<0&&!/[0-9A-Za-z·]/.test(t[i])){ok=false;break;}}el.classList.add('hand-on');}
+  window.hfHand=function(root){[].forEach.call((root||document).querySelectorAll('[data-hand]'),hand);};
+  window.hfHand();
+  function gc(ev,code,title){var name=ev+':'+code;function go(){try{window.goatcounter.count({path:name,title:title||code,event:true});}catch(e){}}
+    if(window.goatcounter&&window.goatcounter.count){go();return;}var n=0,t=setInterval(function(){if(window.goatcounter&&window.goatcounter.count){clearInterval(t);go();}else if(++n>20)clearInterval(t);},250);}
+  window.hfGc=gc;
+  /* 기기에만 남는 기록(최근 열어 본 곳): 주소 꼬리만, 값·개인 정보 없음 */
+  window.hfLast=function(k,t){try{localStorage.setItem('hf_last',JSON.stringify({k:k,t:t,d:Date.now()}));}catch(e){}};
+  /* 도착한 문 빛 걷힘 표시를 한 번만 */
+  setTimeout(function(){document.documentElement.removeAttribute('data-arr');},900);
+})();
+</script>
+<script>
+(function(){
+  var T=(window.HF_DATA||{}).tools||[],ul=document.getElementById('tags'),out='';
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  T.forEach(function(t,i){
+    var r=[-1.6,1.2,-.9,1.8,-1.3][i%5],pic=t.i?'<span class="tp"><img alt="" loading="'+(i<3?'eager':'lazy')+'" decoding="async" src="../'+esc(t.i)+'"></span>':'<span class="tp"></span>';
+    var inner=pic+'<b class="hand-on" data-hand>'+esc(t.t)+'</b><i>'+esc(t.l)+'</i>'+(t.soon?'<span class="use">곧 열려요</span><span class="stamp">곧</span>':'<span class="use">열어서 쓰기</span>');
+    out+='<li class="tag'+(t.soon?' soon':'')+'" style="--r:'+r+'deg">'+(t.soon?'<div class="tg">'+inner+'</div>':'<a href="../'+esc(t.k)+'/" data-k="'+esc(t.k)+'">'+inner+'</a>')+'</li>';
+  });
+  ul.innerHTML=out;window.hfHand(ul);
+  ul.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)window.hfLast(a.getAttribute('data-k'),'tool');});
+  document.querySelector('.rhead').addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)window.hfGc('nav','tool_room>'+a.getAttribute('data-nav'));});
+})();
+</script>
+<script>window.goatcounter={path:function(){return location.pathname+(location.search==="?from=friend"?"?from=friend":"")},referrer:function(r){try{var u=new URL(r);return u.origin+u.pathname}catch(e){return ""}}};</script>
+<script data-goatcounter="https://hayanfog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
