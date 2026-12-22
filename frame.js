@@ -48,7 +48,8 @@
     ['daily', '오늘의 시침 뽑기', '매일 바뀌는 시침이 한 장', 'sichim-today.jpg'],
     ['giftwrap', '선물 포장지 재단표', '상자 크기를 넣으면 포장지 낱장 치수가 나와요', 'giftwrap.jpg'],
     ['settle', '모임 정산 계산기', '늦게 온 사람·개인 주문까지 나눠 계산해요', 'settle.jpg'],
-    ['yeotu-box', '여투의 택배 상자', '여투가 보낸 상자를 열어 보세요', 'yeotu-box.jpg']
+    ['yeotu-box', '여투의 택배 상자', '여투가 보낸 상자를 열어 보세요', 'yeotu-box.jpg'],
+    ['hanip', '시침이의 한입만 계약서', '친구가 말한 한입의 크기를 정해요', 'hanip.jpg']
   ];
 
   var V = {

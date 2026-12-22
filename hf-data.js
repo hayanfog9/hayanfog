@@ -94,6 +94,14 @@ window.HF_DATA={
    "l": "여투가 보낸 상자를 열어 보세요",
    "i": "img/new-yeotu-box.jpg",
    "ride": "crate"
+  },
+  {
+   "k": "hanip",
+   "t": "시침이의 한입만 계약서",
+   "n": "한입만 계약서",
+   "l": "친구가 말한 한입의 크기를 정해요",
+   "i": "img/new-hanip.jpg",
+   "ride": "contract"
   }
  ],
  "tools": [
