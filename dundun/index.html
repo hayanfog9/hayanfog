@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>든든 생활 계산기 15가지 | 알아두면 든든 30초 × 하얀안개</title>
+<meta name="description" content="월급 실수령액부터 퇴직금, 주휴수당, 예적금 이자까지. 알아두면 든든 30초에서 내 생활에 맞는 무료 도구를 찾아보세요.">
+<link rel="canonical" href="https://hayanfog.com/dundun/">
+<meta name="theme-color" content="#fffaf1">
+<meta property="og:title" content="든든 생활 계산기 · 알아두면 든든 30초">
+<meta property="og:description" content="월급, 퇴직금, 예적금 이자 등 무료 생활 도구 15가지를 한곳에 모았어요.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://hayanfog.com/dundun/">
+<meta property="og:image" content="https://hayanfog.com/dundun/cafe.webp">
+<link rel="icon" href="bird.webp">
+<style>
+@font-face{font-family:Noto;src:url(../fonts/NotoSansKR-VF.woff) format('woff');font-weight:100 900;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#122a49;--blue:#153987;--paper:#fffcf6;--line:#e6e3da;--mute:#52627a}
+body{margin:0;background:var(--paper);font:16px/1.5 Noto,'Malgun Gothic',sans-serif;letter-spacing:-.035em;color:var(--ink);word-break:keep-all}
+a,button{color:inherit;text-decoration:none;touch-action:manipulation}a:focus-visible,button:focus-visible{outline:3px solid #006ce0;outline-offset:3px}
+header,main,footer{width:min(1110px,92%);margin:auto}
+header,header a,.tools,.see,footer,footer nav{display:flex;align-items:center;justify-content:space-between}
+header{padding:20px 0}header a{gap:10px;font-size:20px;font-weight:850;letter-spacing:-.055em}
+header img{width:44px;height:44px;border-radius:50%}.yt{font-size:15px;font-weight:700;letter-spacing:-.025em;border-radius:30px;background:white;border:1px solid var(--line);padding:10px 18px;gap:7px}
+.hero{display:grid;grid-template-columns:51% 49%;background:#102e64;color:white;border-radius:30px;overflow:hidden;position:relative;isolation:isolate}
+.copy{padding:clamp(30px,4vw,57px);align-self:center;z-index:1}
+.hero p{margin:0}.flag{display:flex;align-items:center;gap:8px;color:#ffdb78;font-size:16px;font-weight:700}
+.flag:before{content:"";width:22px;height:2px;background:currentColor}
+h1{font-size:clamp(40px,5.4vw,68px);font-weight:900;letter-spacing:-.07em;line-height:1.14;margin:17px 0 22px}h1 span{color:#ffda66}h1 span:after{content:".";color:#ff957b}
+.intro{font-size:clamp(17px,1.65vw,20px);font-weight:450;line-height:1.6;color:#f4f7fe}
+.scene{position:relative;min-height:100%}.scene img{position:absolute;width:100%;height:100%;object-fit:cover;object-position:50% 37%}
+.scene:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#102e64 0%,transparent 16%)}
+.tools{gap:15px;flex-wrap:wrap;margin:38px 0 20px}
+h2{font-size:25px;letter-spacing:-.055em;margin:0;font-weight:800}output{margin-left:8px;font-size:17px;color:#2858a5;font-weight:700}
+.filters{display:flex;flex-wrap:wrap;gap:6px}
+button{border:1px solid #dededc;background:white;cursor:pointer;font:inherit;font-weight:600;border-radius:26px;letter-spacing:-.03em;padding:9px 16px;min-height:44px}
+button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}
+ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+li a{display:flex;align-items:center;gap:14px;padding:22px 18px;background:white;border-radius:19px;border:1px solid var(--line);height:100%;box-shadow:0 3px 0 #38290d06}
+.pic{flex:none;display:grid;place-items:center;border-radius:16px;width:48px;height:48px;background:#e8f1ff;color:#1e55ad}
+[data-group=생활] .pic{background:#fff1c7;color:#925815}
+[data-group=여행] .pic{background:#dbf4e9;color:#096750}
+[data-group=사업] .pic{background:#f0eaff;color:#7141a6}
+.pic svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+li b{font-size:20px;letter-spacing:-.05em;font-weight:760}small{display:block;font-size:15px;color:var(--mute);margin-top:3px}
+.go{margin-left:auto;font:28px/1 Arial;color:#79859a}
+@media(hover:hover){li a:hover,button:hover,.yt:hover{border-color:#6984b6;box-shadow:0 4px 15px #27458410}footer a:hover{text-decoration:underline}}
+.note{font-size:15px;color:var(--mute);margin:23px 0 36px}
+footer{border-top:1px solid var(--line);padding:20px 0 45px;flex-wrap:wrap;gap:12px}footer a{display:inline-flex;min-height:44px;align-items:center;font-weight:650}footer nav{gap:22px}footer small{font-size:13px;flex-basis:100%}
+[hidden]{display:none!important}
+@media(max-width:1020px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}.copy{padding:32px}.tools{margin-top:26px}button{padding:8px 12px}}
+@media(max-width:740px){.copy{padding:23px}.intro{font-size:16px}.scene img{object-position:50% 32%}li a{gap:11px;padding:17px 13px}li b{font-size:18px}.pic{width:42px;height:42px;border-radius:13px}small{font-size:14px}h2{font-size:22px}.tools{gap:11px}}
+@media(max-width:650px){header{padding:14px 0}header a{font-size:17px;gap:7px}header img{width:37px;height:37px}.yt{font-size:14px;padding:10px 12px;min-height:44px}.hero{display:block;border-radius:22px}.scene{position:absolute;inset:0}.scene img{object-position:50% 25%}.copy{position:relative;padding:clamp(21px,6.2vw,39px) 16px}.flag{font-size:14px}.flag:before{width:13px}h1{font-size:clamp(25px,7.4vw,43px);margin:12px 0 0}.intro{display:none}.scene{left:44%}.scene img{object-position:55% 12%}.scene:after{background:linear-gradient(90deg,#102e64,transparent 29%)}.tools{margin:23px 0 13px}.filters{gap:6px;display:grid;grid-template-columns:repeat(5,1fr);width:100%}button{font-size:16px;padding:8px 0}.long{display:none}ul{grid-template-columns:1fr;gap:9px}li a{padding:16px;gap:14px;border-radius:17px}li b{font-size:19px}small{font-size:15px}.pic{width:44px;height:44px}.note{margin:18px 3px 25px}footer nav{gap:15px}footer{font-size:15px}}
+@media(max-width:365px){header a{font-size:15px}header img{width:31px;height:31px}.yt{padding:7px 9px;font-size:13px}.copy{padding:20px 13px}h1{font-size:7.5vw}.flag{font-size:13px}li a{padding:13px 11px;gap:10px}li b{font-size:18px}small{font-size:14px}.pic{width:39px;height:39px}button{font-size:15px}}
+</style>
+</head>
+<body>
+<header><a href="./"><img src="bird.webp" width="44" height="44" alt="">알아두면 든든 30초</a>
+<a class="yt" href="https://www.youtube.com/channel/UCGGyzhbxvWeT0f-KrIwjLQQ"><svg aria-hidden="true" width="20" height="16" viewBox="0 0 20 16"><rect width="20" height="15" y=".5" rx="4" fill="#e62421"/><path d="M8 4.5v7L14 8z" fill="white"/></svg>유튜브<span class="long"> 보기</span></a></header>
+<main>
+<section class="hero"><div class="copy"><p class="flag">하얀안개 × 든든</p><h1>든든<br><span>생활 계산기</span></h1><p class="intro">“여보, 적금 만기 때 얼마 받지?”<br>우리 집 돈 얘기, 직접 계산해 봐요.</p></div>
+<div class="scene"><img src="cafe.webp" width="1402" height="1122" alt="햇살 드는 카페에서 함께 종이를 들여다보는 은빛 머리 부부"></div></section>
+<section aria-labelledby="find">
+<div class="tools"><h2 id="find">무엇을 계산할까요?<output aria-live="polite">15개</output></h2>
+<div class="filters" role="group" aria-label="계산기 분류" hidden>
+<button aria-pressed="true">전체</button><button data-k="급여" aria-pressed="false">급여<span class="long">·퇴직</span></button><button data-k="생활" aria-pressed="false">생활<span class="long">·저축</span></button><button data-k="여행" aria-pressed="false">여행<span class="long">·직구</span></button><button data-k="사업" aria-pressed="false">사업<span class="long">·부업</span></button>
+</div></div>
+<ul>
+<li data-group="급여"><a href="https://hayanfog9.github.io/salary-calc-6w2p/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM3 8V6l14-3v5M21 12h-6v4h6"/></svg></span><span><b>월급 실수령액</b><small>2026년 기준으로 공제 후 받는 금액</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="급여"><a href="https://hayanfog9.github.io/retire-pay-6m3x/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM8 7V4h8v3M3 11q9 4 18 0M12 12v3"/></svg></span><span><b>퇴직금</b><small>입사일과 급여로 예상 금액 확인</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="생활"><a href="https://hayanfog9.github.io/saving-calc-3k8d/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c0-4 12-4 12 0s-12 4-12 0v11q0 3 6 3M3 11q1 3 6 3M15 6v3M21 16a5 5 0 1 1-10 0 5 5 0 1 1 10 0M16 14v4"/></svg></span><span><b>예금·적금 이자</b><small>만기에 받을 원금과 이자</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="급여"><a href="https://hayanfog9.github.io/weekly-pay-6w4n/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v15H3zM7 3v4m10-4v4M3 10h18M8 15l3 2 5-5"/></svg></span><span><b>주휴수당</b><small>일주일 근무 조건으로 수당 확인</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="급여"><a href="https://hayanfog9.github.io/wage-convert-4p6s/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h17l-4-4M21 17H4l4 4M20 7l-4 4M4 17l4-4"/></svg></span><span><b>시급·월급·연봉 환산</b><small>내 시급을 월급과 연봉으로</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="급여"><a href="https://hayanfog9.github.io/work-hours-2c9d/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2"/></svg></span><span><b>근무시간 합계</b><small>휴게시간을 뺀 근무시간 합산</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="급여"><a href="https://hayanfog9.github.io/tax-quit-5m8r/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19h18M6 16a6 6 0 0 1 12 0M12 4v3M4 8l2 2M20 8l-2 2M3 15H1m20 0h2"/></svg></span><span><b>세금 퇴근 시간</b><small>오늘 몇 시부터 내 몫일까?</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="생활"><a href="https://hayanfog9.github.io/meal-split-5g7h/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-2q0-5 6-5t6 5v2M14 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M17 4q5 4 0 7m1 4q4 1 3 6"/></svg></span><span><b>회식·모임비 정산</b><small>함께 쓴 비용을 한 사람씩 나누기</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="생활"><a href="https://hayanfog9.github.io/biz-days-6t2k/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v16H3zM7 3v4m10-4v4M3 10h18M7 14h1m4 0h1m4 0h1M7 17h1m4 0h1"/></svg></span><span><b>영업일 계산</b><small>두 날짜 사이의 근무일 확인</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="여행"><a href="https://hayanfog9.github.io/fx-convert-7q5m/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0M6 12h.1m11.9 0h.1"/></svg></span><span><b>환율 환산</b><small>원화와 외화로 금액 바꾸기</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="여행"><a href="https://hayanfog9.github.io/yen-trip-4n7q/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM9 6V3h6v3M8 9v8m8-8v8M8 20v2m8-2v2"/></svg></span><span><b>엔화 여행 경비</b><small>일본 여행 예산을 원화로 확인</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="여행"><a href="https://hayanfog9.github.io/direct-tax-9k4w/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M8 5l9 4v4"/></svg></span><span><b>해외직구 관부가세</b><small>해외에서 주문할 때 예상 비용</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="사업"><a href="https://hayanfog9.github.io/ad-check-6m2x/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 4v5q0 7-9 11-9-4-9-11V6zM8 12l3 3 5-6"/></svg></span><span><b>부업 광고 점검</b><small>시작하기 전에 살펴볼 위험 신호</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="사업"><a href="https://hayanfog9.github.io/margin-calc-4d9r/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L19 5M10 7a3 3 0 1 1-6 0 3 3 0 1 1 6 0M20 17a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg></span><span><b>마진·원가</b><small>판매가와 원가로 이익 확인</small></span><span class="go" aria-hidden="true">›</span></a></li>
+<li data-group="사업"><a href="https://hayanfog9.github.io/option-quote-3h8w/"><span class="pic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v19l-4-2-3 2-3-2-4 2zM9 8h6M9 12h6M9 16h3"/></svg></span><span><b>할인·옵션 견적</b><small>옵션과 할인을 반영한 최종 금액</small></span><span class="go" aria-hidden="true">›</span></a></li>
+</ul>
+<p class="note">선택하면 기존 계산기 사이트로 이동해요. 결과는 참고용이니 각 계산기의 기준 연도와 적용 조건을 확인해 주세요.</p>
+</section>
+</main>
+<footer><a href="../">← 하얀안개 홈</a><nav aria-label="하얀안개 둘러보기"><a href="../tools/">도구방</a><a href="../map/">방 지도</a></nav>
+<small>이 페이지는 GoatCounter로 방문 수를 집계해요. 계산기에 입력하는 값은 이 페이지에서 수집하지 않아요.</small></footer>
+<script>
+const filters=document.querySelector('.filters'), buttons=filters.querySelectorAll('button'), cards=document.querySelectorAll('li[data-group]');
+function choose(key){
+ let count=0;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.k||'')===key)));
+ cards.forEach(row=>{row.hidden=!!key&&row.dataset.group!==key;if(!row.hidden)count++});
+ document.querySelector('output').textContent=count+'개';
+}
+buttons.forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.k||'';choose(key);history.replaceState({group:key},'')}));
+if(history.state&&Array.from(buttons).some(b=>b.dataset.k===history.state.group))choose(history.state.group);
+filters.hidden=false;
+window.goatcounter={path:()=>location.pathname+(new URLSearchParams(location.search).get('s')==='yt'?'?s=yt':''),referrer:r=>{try{return new URL(r).origin}catch{return ''}}};
+</script>
+<script async data-goatcounter="https://hayanfog.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+</body></html>
