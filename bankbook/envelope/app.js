@@ -64,7 +64,17 @@
   // ── 흐름 제어: 다시 시작하면 앞선 흐름은 멈춘다. 화면을 누르면 바로 끝까지 센다 ──
   let token = 0, skip = false, running = false;
   function Stop() {}
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // 세는 도중 건너뛰면 봉투 사이의 긴 대기도 즉시 끝낸다.
+  let finishWait = null;
+  const sleep = (ms) => new Promise((resolve) => {
+    const finish = () => {
+      clearTimeout(timer);
+      if (finishWait === finish) finishWait = null;
+      resolve();
+    };
+    const timer = setTimeout(finish, ms);
+    finishWait = finish;
+  });
   async function wait(ms, t) { if (t !== token) throw new Stop(); if (!skip && !reduced) await sleep(ms); if (t !== token) throw new Stop(); }
   const guard = (p) => p.catch((e) => { if (!(e instanceof Stop)) throw e; });
   function show(id) { ["vCover", "vCount"].forEach((v) => $(v).classList.toggle("hide", v !== id)); window.scrollTo(0, 0); }
@@ -280,5 +290,12 @@
   // ── 시작 ──
   $("bStart").addEventListener("click", () => { const t = ++token; count("start", "봉투 세기 시작"); guard(run(t)); });
   $("bBack").addEventListener("click", () => { ++token; running = false; show("vCover"); });
-  $("sheet").addEventListener("click", () => { if (running) { skip = true; $("skipNote").classList.add("hide"); } });
+  document.addEventListener("click", (event) => {
+    if (!running || skip || event.defaultPrevented) return;
+    if (!(event.target instanceof Element) ||
+        event.target.closest("button, a, input, select, textarea, label, summary, [contenteditable], [role=button], [role=link], [tabindex]")) return;
+    skip = true;
+    $("skipNote").classList.add("hide");
+    if (finishWait) finishWait();
+  }, true);
 })();
