@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>남은 월급 봉투 — 내 월급은 몇 번 남았을까요</title>
+<meta name="description" content="태어난 해와 퇴직하려는 나이만 고르면, 남은 월급 봉투가 몇 장인지와 월급이 끝난 뒤 국민연금이 시작될 때까지 비는 달 수를 세어 봅니다. 예측이나 상담이 아니에요.">
+<meta name="theme-color" content="#14305a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='7' width='26' height='18' rx='2' fill='%23dcbb82' stroke='%239c7638' stroke-width='1.5'/%3E%3Cpath d='M4 8.5l12 8 12-8' fill='none' stroke='%239c7638' stroke-width='1.5'/%3E%3C/svg%3E">
+<style>
+:root{
+  --cover:#14305a; --cover2:#0d2243; --foil:#c8a24a; --foil2:#e6cf8a;
+  --ink:#2a2c6b; --text:#1b2333; --sub:#4f586e; --seal:#c5352b; --card:#fffdf6; --cardline:#e1d6b8;
+  --kraft:#dcbb82; --kraft2:#cba869; --kraftline:#9c7638; --kraftink:#3b2a10;
+  --sans: system-ui,-apple-system,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  --grain:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .11 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  --e-pay:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'><rect x='.6' y='.6' width='22.8' height='14.8' rx='1.6' fill='%23dcbb82' stroke='%239c7638' stroke-width='1.2'/><path d='M1.2 1.6l10.8 7 10.8-7' fill='none' stroke='%239c7638' stroke-width='1.2'/></svg>");
+  --e-gap:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'><rect x='.8' y='.8' width='22.4' height='14.4' rx='1.6' fill='%23fffdf6' fill-opacity='.55' stroke='%236b7590' stroke-width='1.3' stroke-dasharray='2.4 2'/></svg>");
+  --e-pen:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'><rect x='.6' y='.6' width='22.8' height='14.8' rx='1.6' fill='%2314305a' stroke='%230d2243' stroke-width='1.2'/><path d='M1.2 1.6l10.8 7 10.8-7' fill='none' stroke='%23c8a24a' stroke-width='1.2'/></svg>");
+}
+*{box-sizing:border-box}
+html{color-scheme:light}
+body{margin:0;color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%;background:#d6cab0;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--grain),radial-gradient(120% 80% at 50% 0,#e9e0cc 0,#d6cab0 70%,#c9bca0 100%)}
+button,select{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:var(--cover)}
+.hide{display:none!important}
+.wrap{max-width:430px;margin:0 auto;position:relative;min-height:100vh;min-height:100dvh}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+
+/* ── 첫 화면 ── */
+#vCover{padding:18px 16px 26px}
+.kind{font-size:15px;letter-spacing:.12em;color:var(--sub);font-weight:700}
+h1{margin:4px 0 6px;font-size:42px;line-height:1.12;letter-spacing:-.01em;color:var(--cover);font-weight:800}
+.lead{margin:0;font-size:20px;line-height:1.45;color:var(--text)}
+.pic{display:flex;justify-content:center;margin:14px 0 12px}
+.pic img{width:132px;height:132px;border-radius:16px;border:3px solid #fff;box-shadow:0 8px 20px rgba(60,40,10,.28);transform:rotate(-3deg)}
+.arrived{background:var(--card);border-left:5px solid var(--seal);border-radius:6px;padding:11px 14px;font-size:18px;line-height:1.45;margin:0 0 12px}
+.arrived b{font-size:22px;color:var(--seal)}
+.form{background:var(--grain),var(--card);border:1px solid var(--cardline);border-radius:14px;padding:14px 14px 12px;box-shadow:0 6px 18px rgba(60,40,10,.14)}
+.field+.field{margin-top:14px;padding-top:14px;border-top:1px dashed var(--cardline)}
+.field label{display:block;font-size:19px;font-weight:800;margin-bottom:8px}
+.step{display:grid;grid-template-columns:60px 1fr 60px;gap:8px;align-items:stretch}
+.step button{height:60px;border-radius:12px;border:2px solid var(--cover);background:#fff;color:var(--cover);font-size:32px;font-weight:800;line-height:1;padding:0}
+.step button:active{background:#e8eef8}
+.step button:disabled{opacity:.35}
+.step select{height:60px;width:100%;border-radius:12px;border:2px solid var(--cover);background:#fff;color:var(--cover);font-size:26px;font-weight:800;text-align:center;text-align-last:center;padding:0 6px;-webkit-appearance:none;appearance:none}
+.hint{margin:10px 0 0;font-size:17px;color:var(--sub);min-height:26px}
+.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 14px;border-radius:14px;border:2px solid var(--cover);background:var(--cover);color:#fff;font-weight:800;font-size:21px;line-height:1.3;text-align:center;text-decoration:none}
+.btn small{display:block;font-weight:500;font-size:15.5px;opacity:.9;margin-top:2px}
+.btn.line{background:#fff;color:var(--cover)}
+.btn.go{margin-top:16px;min-height:72px;font-size:25px;background:linear-gradient(180deg,#1c4380,#14305a);box-shadow:0 6px 0 #0a1830,0 14px 22px rgba(20,48,90,.3)}
+.btn.go:active{transform:translateY(3px);box-shadow:0 3px 0 #0a1830}
+.fine{margin:16px 2px 0;font-size:16px;line-height:1.55;color:var(--sub)}
+
+/* ── 세는 화면 ── */
+.hero{position:sticky;top:0;z-index:5;background:var(--grain),linear-gradient(180deg,var(--cover),var(--cover2));color:#fff;padding:10px 14px 14px;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.who{font-size:16px;color:#d5def0;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.who button{background:none;border:0;color:#d5def0;font-size:15px;text-decoration:underline;padding:4px 0 4px 8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pan{border-radius:8px;padding:8px 10px 9px;min-height:96px;position:relative}
+.pan .k{font-size:16px;font-weight:800}
+.pan .n{font-size:44px;font-weight:800;line-height:1.08;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.pan .n small{font-size:21px;margin-left:3px;letter-spacing:0}
+.pan.pay{background:var(--grain),linear-gradient(180deg,#e6c990,#d2af72);color:var(--kraftink);border:1px solid var(--kraftline);box-shadow:0 2px 0 #b38d51,0 4px 0 #e2c48a,0 6px 0 #b38d51}
+.pan.pay:after{content:"";position:absolute;right:8px;top:8px;width:34px;height:23px;background:var(--e-pay) no-repeat center/contain;opacity:.9}
+.pan.gap{border:2px dashed #93a5c8;color:#e7edf8;transition:background .4s,border-color .4s}
+.pan.gap.wait .n{opacity:.45}
+.pan.gap.live{background:rgba(255,255,255,.08);border-color:#dfe7f5}
+.sheet{padding:6px 14px 8px}
+.sec{font-size:17px;font-weight:800;color:var(--text);margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.sec i{flex:none;width:27px;height:18px;background:no-repeat center/contain}
+.sec.pay i{background-image:var(--e-pay)} .sec.gap i{background-image:var(--e-gap)} .sec.pen i{background-image:var(--e-pen)}
+.sec small{font-weight:500;font-size:15px;color:var(--sub)}
+.r{display:grid;grid-template-columns:46px repeat(12,1fr);gap:3px;align-items:center;margin-bottom:5px}
+.r .a{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.e{display:block;aspect-ratio:24/16;background:no-repeat center/100% 100%;opacity:0;transform:translateY(-7px) scale(.6);transition:opacity .16s,transform .22s cubic-bezier(.2,1.5,.4,1)}
+.e.on{opacity:1;transform:none}
+.e.pay{background-image:var(--e-pay)} .e.gap{background-image:var(--e-gap)} .e.pen{background-image:var(--e-pen)}
+.e.pen.fade{opacity:.45}
+.skipnote{font-size:15px;color:var(--sub);text-align:center;margin:6px 0 0}
+.more{font-size:16px;color:var(--sub);margin:2px 0 0 49px}
+
+/* ── 결과 ── */
+.verdict{margin:14px 14px 0;background:var(--grain),var(--card);border:1px solid var(--cardline);border-radius:14px;padding:16px 16px 18px;box-shadow:0 8px 22px rgba(60,40,10,.16);opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}
+.verdict.on{opacity:1;transform:none}
+.vl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0;padding:9px 0;border-bottom:1px dashed var(--cardline);font-size:18px}
+.vl b{font-size:20px;white-space:nowrap}
+.vl small{color:var(--sub);font-size:15px}
+.vgap{text-align:center;padding:16px 0 6px}
+.vgap .k{font-size:19px;font-weight:700}
+.vgap .n{font-size:68px;font-weight:800;line-height:1.1;color:var(--cover);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.vgap .n small{font-size:30px;margin-left:4px}
+.vgap .y{font-size:17px;color:var(--sub)}
+.last{margin:14px 0 0;padding-top:16px;border-top:2px solid var(--cover);font-size:22px;line-height:1.5;font-weight:800;color:var(--cover);text-align:center}
+.disc{margin:12px 0 0;font-size:16px;color:var(--sub);text-align:center;line-height:1.5}
+.friendline{margin:12px 0 0;text-align:center;font-size:17px;background:#f3ead4;border-radius:8px;padding:8px}
+.ends{padding:16px 14px 34px;display:grid;gap:12px;opacity:0;transition:opacity .5s}
+.ends.on{opacity:1}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.note{margin:-4px 2px 0;font-size:15.5px;color:var(--sub);line-height:1.5}
+.toast{margin:0;font-size:17px;font-weight:700;color:var(--cover);min-height:0}
+.sharebox{display:block;width:100%;margin-top:8px;font-size:16px;padding:10px;border:2px solid var(--cover);border-radius:8px;background:#fff}
+.cardbox{background:var(--card);border:1px solid var(--cardline);border-radius:14px;padding:12px;text-align:center}
+.cardbox img{width:100%;height:auto;border-radius:8px;display:block}
+.cardbox p{margin:10px 0;font-size:17px}
+.cardbox p.cardnote{font-size:15px;line-height:1.5;color:var(--sub)}
+details.how{background:rgba(255,253,246,.8);border:1px solid var(--cardline);border-radius:12px;padding:4px 14px}
+details.how summary{font-weight:800;font-size:18px;padding:12px 0;cursor:pointer}
+details.how ul{margin:0 0 12px;padding-left:20px;font-size:16.5px;line-height:1.6}
+details.how li{margin-bottom:8px}
+.tiny{margin:4px 2px 0;font-size:15px;color:var(--sub);line-height:1.6}
+@media (prefers-reduced-motion:reduce){.e,.verdict,.ends{transition:none}}
+@media (min-width:700px){.wrap{box-shadow:0 0 0 1px rgba(60,40,10,.08),0 20px 60px rgba(60,40,10,.18);background:rgba(255,253,246,.25)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 첫 화면: 고르는 것은 둘 -->
+<main id="vCover">
+  <div class="kind">통장 일대기 · 작은 셈</div>
+  <h1>남은 월급 봉투</h1>
+  <p class="lead">내 월급 봉투는 몇 장 남았을까요?<br>그리고 그다음 봉투는 언제 올까요?</p>
+  <div class="pic"><img src="img/sur_bonus.jpg" width="132" height="132" alt="책상 위에 놓인, 파란 리본을 맨 봉투 그림"></div>
+  <p class="arrived hide" id="arrived"></p>
+  <div class="form">
+    <div class="field">
+      <label for="sBirth">태어난 해</label>
+      <div class="step">
+        <button type="button" data-for="sBirth" data-d="-1" aria-label="태어난 해 한 해 앞으로">−</button>
+        <select id="sBirth" aria-describedby="hint"></select>
+        <button type="button" data-for="sBirth" data-d="1" aria-label="태어난 해 한 해 뒤로">+</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="sRet">퇴직하려는 나이 <span style="font-weight:500;font-size:16px;color:var(--sub)">(만 나이)</span></label>
+      <div class="step">
+        <button type="button" data-for="sRet" data-d="-1" aria-label="퇴직 나이 한 살 줄이기">−</button>
+        <select id="sRet" aria-describedby="hint"></select>
+        <button type="button" data-for="sRet" data-d="1" aria-label="퇴직 나이 한 살 늘리기">+</button>
+      </div>
+    </div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </div>
+  <button class="btn go" id="bStart" type="button">봉투 세어 보기</button>
+  <p class="fine">고른 숫자는 이 화면 안에서만 셈해요. 어디에도 보내지 않고 저장하지도 않아요.<br>가정으로 세는 숫자이고, 예측이나 상담이 아니에요.</p>
+</main>
+
+<!-- 세는 화면 -->
+<main id="vCount" class="hide">
+  <div class="hero">
+    <div class="who"><span id="who"></span><button type="button" id="bBack">다시 고르기</button></div>
+    <div class="two">
+      <div class="pan pay"><div class="k">남은 월급</div><div class="n"><span id="nPay">0</span><small>번</small></div></div>
+      <div class="pan gap wait" id="panGap"><div class="k" id="kGap">그다음은</div><div class="n"><span id="nGap">?</span><small id="uGap"></small></div></div>
+    </div>
+  </div>
+  <div class="sheet" id="sheet"></div>
+  <p class="skipnote hide" id="skipNote">화면을 누르면 바로 끝까지 세요</p>
+  <section class="verdict" id="verdict" aria-live="polite"></section>
+  <div class="ends" id="ends"></div>
+</main>
+
+</div>
+<script src="config.js?v=4"></script>
+<script src="facts.js?v=4"></script>
+<script src="calc.js?v=4"></script>
+<script src="app.js?v=4"></script>
+</body>
+</html>
