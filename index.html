@@ -839,8 +839,8 @@ html.open #gate.scene-on{animation:gdip .3s ease-out}
 <link rel="icon" href="data:,">
 <style>#gate.scene-on{cursor:default}#gate.scene-on.hit{cursor:pointer}</style>
 <link rel="preload" as="font" type="font/woff" href="fonts/Gaegu700.woff" crossorigin>
-<link rel="preload" as="image" href="img/gate/bg_phone.webp" media="(max-width:859px)">
-<link rel="preload" as="image" href="img/gate/bg_pc.webp" media="(min-width:860px)">
+<link rel="preload" as="image" href="img/winter26/porch.webp">
+
 <style id="g3css">@font-face{font-family:"GaeguS";src:url("fonts/Gaegu700.woff") format("woff");font-weight:700;font-display:swap}
 /* ───── 12/22 판 현관: 문 셋 + 식구(합본 자리표 375×667) ───── */
 #gate.g3{--s:1;cursor:default}
@@ -943,6 +943,162 @@ html[data-tod=dawn] #rtnTod{background:linear-gradient(180deg,rgba(255,176,128,.
 #g3 #gS{top:calc(104px + max(0px, var(--tdy) - 6px))}
 }
 </style>
+<style id="winter26">
+/* 겨울 현관 · 운영 현관과 시침이네 방은 기존 경로를 유지 */
+#gate.g3{--cream:#fff1d8;--gold:#f6cd93;--blue:#101e43;background:radial-gradient(ellipse at 74% 40%,#243b68,transparent 56%),#101c3b;overflow:auto;overscroll-behavior:contain;touch-action:pan-y pinch-zoom;color:var(--cream);scrollbar-width:thin;scrollbar-color:#526382 #142347}
+#gate.g3 .scene,#gate.g3 .center,#g3 #thread,#g3 .dr>*,#g3 .fm.hanger{display:none}
+#gate.g3 #g3{position:relative;inset:auto;transform:none!important;margin:0 auto;width:100%;height:auto;min-height:100%;display:grid;grid-template-columns:min(52vw,77.14svh) 1fr;align-items:center;max-width:1600px;isolation:isolate}
+#gate.g3 #gT{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);animation:none!important}
+#gate .wf-art{position:relative;aspect-ratio:941/1220;width:100%;align-self:center;overflow:hidden}
+.wf-art>img{display:block;width:100%;position:absolute;inset:0 0 auto;pointer-events:none}
+#gate .wf-art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#101e43 0%,transparent 3%)}
+#gate .wf-art .dr{display:block;position:absolute;z-index:2;border-radius:45% 45% 16% 16%;transform:none;outline-offset:-4px}
+#gate .wf-art .sichim{left:22%;top:22%;width:56%;height:41%}
+#gate .wf-art .play{left:3%;top:62%;width:39%;height:32%}
+#gate .wf-art .tools{left:52%;top:63%;width:44%;height:35%}
+#gate .wf-art .dr:focus-visible{outline:3px dashed #fff2ba}
+@media(hover:hover){#gate .wf-art .dr:hover{box-shadow:inset 0 0 30px #fff1ba4d;background:#ffe3990a}}
+#gate .wf-jump{position:absolute;top:0;right:0;border-radius:0 0 0 28px;background:#12254e;width:14%;height:10%;min-height:44px;min-width:44px;color:var(--cream);display:grid;place-items:center;z-index:3;text-decoration:none;font:700 clamp(14px,2vw,19px) 'GaeguS',var(--sans);border:1px dashed #ffdc9c99;border-top:none;border-right:none}
+.wf-shop{position:relative;text-align:center;width:min(92%,650px);margin:auto;display:flex;align-items:center;flex-direction:column;padding:72px 0 18px;font-family:var(--sans)}
+.wf-theme{display:flex;flex-direction:column;align-items:center;width:100%;text-decoration:none;color:var(--cream)}
+.wf-tag{display:flex;align-items:center;gap:14px;color:var(--gold);font:700 clamp(18px,2.5vh,26px)/1.35 'GaeguS',var(--sans);margin:0}
+.wf-tag:before,.wf-tag:after{content:"";width:42px;border-top:1px dashed #e8c289aa}
+.wf-theme h2{font:700 clamp(36px,6.6vh,66px)/1.15 'GaeguS',var(--sans);letter-spacing:-.03em;margin:7px 0 0;color:var(--cream);text-shadow:0 4px 12px #0c133399}
+.wf-phones{display:flex;align-items:center;justify-content:center;position:relative;width:100%;margin:clamp(16px,3.6vh,40px) 0;isolation:isolate}
+.wf-phones img{width:min(17vh,29%);height:auto;border-radius:12% / 6%;box-shadow:0 0 0 3px #f3daba,0 0 0 5px #b18d69,0 12px 30px #070e2a99;display:block}
+.wf-phones img:first-child{transform:translate(7%,3%) rotate(-10deg) scale(.91)}
+.wf-phones img:last-child{transform:translate(-7%,3%) rotate(10deg) scale(.91)}
+.wf-phones img:nth-child(2){z-index:1}
+.wf-get{display:flex;align-items:center;justify-content:center;position:relative;gap:18px;min-height:58px;font:700 23px/1.2 'GaeguS',var(--sans);border-radius:30px;background:linear-gradient(#fff6e5,#f9debb);color:#693419;box-shadow:0 3px 0 #b67b58,0 7px 28px #0d163277;padding:0 36px}
+.wf-get:after{content:"";position:absolute;inset:5px;border:1.5px dashed #b97343;border-radius:inherit}
+.wf-get b{font:700 21px/1 var(--sans)}
+.wf-theme:hover .wf-get{background:#fff6e2}
+.wf-kind{color:#dce3f5;font:500 14px/1.4 var(--sans);margin:14px 0 0}
+.wf-links{display:flex;align-items:center;justify-content:center;gap:clamp(14px,3vw,32px);margin-top:8px}
+.wf-links a,.wf-menu a{font:600 15px/1.4 var(--sans);color:var(--cream);padding:12px 0;text-decoration:none}
+.wf-links a:first-child{color:#ffdaa2}
+.wf-links a:hover,.wf-menu a:hover{text-decoration:underline;text-underline-offset:4px}
+.wf-menu{display:none}
+#gate #gNew{position:static;width:min(100%,410px);height:44px;margin:10px auto 0}
+#gate #gNew a{color:#eff4ff;background:transparent;box-shadow:none;border-radius:0;border-top:1px dashed #ffdda555;font:500 14px var(--sans);padding:0 4px}
+#gate #gNew em,#gate #gNew b{color:var(--gold)}
+#gate #gNew span{text-align:left}
+#gate #rtnSeason,#gate #gS{position:static;width:auto;height:auto;min-height:0;padding:0;font-size:12px;text-align:center;margin:4px 0 0;color:#e1e7f4}
+#gate #gS{display:none}
+html.hf-say #gate #gS{display:block}
+#gate #rtn{position:static;width:100%;height:auto}
+#gate #rtnLast{position:static;margin:6px auto;transform:none;pointer-events:auto}
+.wf-friends{display:flex;align-items:center;justify-content:center;gap:10px;min-height:48px;position:relative;width:min(100%,360px)}
+#gate .wf-friends .fm{position:relative;left:auto;top:auto;transform:none;width:46px;height:46px;flex:none}
+#gate .wf-friends .fm img{object-fit:contain}
+#gate .wf-friends #bub{left:50%!important;top:auto!important;bottom:100%;width:max-content;max-width:min(90%,320px);transform:translateX(-50%)}
+@media(min-width:860px){
+#gate.g3:before{content:"";position:fixed;inset:0;background:url("img/winter26/porch.webp") 50% 39%/cover;opacity:.18;filter:blur(46px);pointer-events:none}
+#gate .wf-art{border-radius:0 0 30px 0;box-shadow:10px 0 80px #0d1b3c77}
+#gate .wf-art:after{background:linear-gradient(to right,transparent 96%,#12204455),linear-gradient(to top,#12204488,transparent 2%)}
+html:not(.open) #menu{background:none;padding:14px 24px 23px;top:0;right:0}
+}
+@media(max-width:859px){
+html:not(.open) #menu{display:none}
+#gate.g3 #g3{display:flex;flex-direction:column;width:min(100%,550px);justify-content:flex-start;background:#101e43}
+#gate .wf-art{flex:none}
+.wf-shop{padding:0 0 18px;width:100%;background:linear-gradient(#101e43,#152957 40%,#101e43)}
+.wf-theme{width:calc(100% - 28px);margin:10px auto 0;display:grid;grid-template-columns:36% 64%;grid-template-rows:auto auto auto auto;align-content:center;min-height:146px;position:relative;border:1px solid #dfba82;border-radius:22px;background:linear-gradient(115deg,#243e74,#182b58);padding:16px 7px 15px;box-shadow:0 5px 16px #09132d77}
+.wf-theme:before{content:"";position:absolute;inset:5px;border:1px dashed #f3ca884d;pointer-events:none;border-radius:17px}
+.wf-phones{grid-column:1;grid-row:1/5;margin:0;align-self:center}
+.wf-phones img{width:42%;box-shadow:0 0 0 1.5px #f3daba,0 3px 9px #060d28aa}
+.wf-phones img:first-child{display:none}
+.wf-phones img:nth-child(2){transform:rotate(-9deg) translateX(3%)}
+.wf-phones img:last-child{transform:rotate(9deg) translateX(-10%)}
+.wf-tag{font-size:15px;justify-self:center;gap:0}
+.wf-tag:before,.wf-tag:after{display:none}
+.wf-theme h2{margin:2px 0 7px;font-size:clamp(24px,7.4vw,34px);text-align:center}
+.wf-get{min-height:43px;width:min(92%,210px);padding:0 8px;gap:10px;font-size:18px;justify-self:center}
+.wf-get b{font-size:16px}
+.wf-kind{font-size:12px;margin-top:9px}
+.wf-links,.wf-menu{display:flex;justify-content:space-around;gap:10px;width:calc(100% - 36px);margin-top:4px}
+.wf-links a,.wf-menu a{font-size:14px}
+#gate #gNew{width:calc(100% - 40px);margin-top:0}
+#gate #gNew a{font-size:13px}
+.wf-menu{border-top:1px dashed #ffdda544;margin:0}
+.wf-menu a{color:#dbe4fd}
+}
+@media(max-height:740px) and (min-width:860px){.wf-shop{padding:52px 0 8px}.wf-phones img{width:min(14vh,27%)}.wf-phones{margin:18px 0}.wf-get{min-height:47px}.wf-kind{margin-top:8px}.wf-links{margin:0}#gate #gNew{margin-top:0}}
+
+#gate .wf-jump{top:1.2%;right:1.7%;border-radius:32px;width:16%;height:7.5%;min-height:39px;min-width:52px;background:#132757;color:#ffebbf;border:1px dashed #dfb775;font:600 clamp(12px,1.4vw,15px)/1 var(--sans);box-shadow:0 0 0 3px #12204b}
+#gate .wf-jump:hover,#gate .wf-jump:focus-visible{background:#283e6a}
+html:not(.open) #menu [data-k=map]{display:none}
+#gate .wf-links a:last-child{font-weight:500}
+#gate .wf-shop .wf-get{font-family:var(--sans);font-size:18px;letter-spacing:-.03em}
+#gate .wf-shop .wf-tag{font-family:var(--sans);font-weight:600;font-size:15px}
+#room .ui.title .wf-library{display:inline-block;position:relative;z-index:3;color:#ffdea4;letter-spacing:0;font:600 14px/1.5 var(--sans);padding:8px 4px 10px 0;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:859px){
+#gate .wf-shop .wf-tag{font-size:12px}
+#gate .wf-shop .wf-get{font-size:15px}
+#gate .wf-menu{gap:24px;justify-content:center;border:0;margin:0}
+#gate .wf-links,#gate .wf-menu{display:contents}
+#gate .wf-shop{display:grid;grid-template-columns:auto auto auto auto;text-align:center;align-content:start;padding:0 14px 16px;justify-content:space-between}
+#gate .wf-shop>*:not(.wf-links):not(.wf-menu){grid-column:1/-1}
+#gate .wf-shop .wf-theme{width:100%}
+#gate .wf-shop .wf-links a,#gate .wf-menu a{display:flex;align-items:center;justify-content:center;font-size:clamp(11.5px,3.35vw,14px);min-height:48px;letter-spacing:-.04em;white-space:nowrap}
+#gate #gNew{width:100%}
+#gate .wf-friends{margin:0 auto}
+#gate .wf-jump{width:16%;min-height:36px;min-width:50px}
+}
+@media (min-width:860px) and (max-aspect-ratio: 6/5){#gate .wf-art{border-radius:0 20px 20px 0}}
+@media(max-width:360px){.wf-get{gap:5px}}
+
+@media(max-width:859px) and (max-height:740px){#room .ui.title h2{font-size:24px;margin:0;line-height:1.05}#room .ui.title p{margin:0}#room .ui.title .wf-library{padding:5px 0 9px;font-size:13px}}
+
+@media(max-width:859px) and (min-height:540px){#room #allBtn{bottom:64px}}
+
+/* ── 12/26 Claude 검수 다듬기(1차안 위에 덧붙임) ── */
+/* 무료로 받기 → 그 자리에서 기종별 받기 */
+#gate .wf-theme{cursor:pointer}
+#gate .wf-phones,#gate .wf-get{text-decoration:none;-webkit-tap-highlight-color:transparent}
+#gate .wf-get{cursor:pointer}
+#gate .wf-pick{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;width:min(100%,380px)}
+#gate .wf-pick[hidden]{display:none}
+#gate .wf-pick a{display:flex;align-items:center;justify-content:center;position:relative;min-height:58px;border-radius:30px;background:linear-gradient(#fff6e5,#f9debb);color:#693419;box-shadow:0 3px 0 #b67b58,0 7px 28px #0d163277;font:700 18px/1.2 var(--sans);letter-spacing:-.03em;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+#gate .wf-pick a:after{content:"";position:absolute;inset:5px;border:1.5px dashed #b97343;border-radius:inherit}
+#gate .wf-pick a:hover{background:#fff6e2}
+#gate .wf-pick i{grid-column:1/-1;font:500 14px/1.4 var(--sans);font-style:normal;color:#dce3f5;margin:14px 0 0}
+#gate .wf-theme.pick-on .wf-get,#gate .wf-theme.pick-on .wf-kind{display:none}
+#gate .wf-get:active,#gate .wf-pick a:active{transform:translateY(2px);box-shadow:0 1px 0 #b67b58,0 4px 14px #0d163277}
+#gate .wf-get:focus-visible,#gate .wf-pick a:focus-visible{outline:3px solid #fff2ba;outline-offset:3px}
+@keyframes wfpick{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+#gate .wf-theme.pick-on .wf-pick a{animation:wfpick .2s ease-out both}
+#gate .wf-theme.pick-on .wf-pick a+a{animation-delay:.05s}
+@media(prefers-reduced-motion:reduce){#gate .wf-theme.pick-on .wf-pick a{animation:none}}
+/* 문: 손가락으로 눌렀을 때도 불이 켜지게(1차안은 마우스 올릴 때만) */
+#gate .wf-art .dr{-webkit-tap-highlight-color:transparent}
+#gate .wf-art .dr.dip,#gate .wf-art .dr.chosen{box-shadow:inset 0 0 30px #fff1ba66;background:#ffe39914}
+/* 방 지도 단추: 보이는 크기는 그대로, 누르는 자리만 넓힘 */
+#gate .wf-jump:after{content:"";position:absolute;inset:-7px}
+@media(max-width:859px){
+#gate .wf-shop .wf-tag{grid-column:2;grid-row:1}
+#gate .wf-shop .wf-theme h2{grid-column:2;grid-row:2}
+#gate .wf-shop .wf-get{grid-column:2;grid-row:3}
+#gate .wf-shop .wf-kind{grid-column:2;grid-row:4}
+#gate .wf-shop .wf-pick{grid-column:2;grid-row:3/5;justify-self:center;width:min(94%,236px);gap:0 7px}
+#gate .wf-shop .wf-pick a{min-height:44px;font-size:15px}
+#gate .wf-shop .wf-pick a:after{inset:4px}
+#gate .wf-shop .wf-pick i{font-size:clamp(10.5px,3.3vw,12px);letter-spacing:-.04em;white-space:nowrap;margin-top:8px}
+/* 390×844에서 끝까지 한 화면에 들어오게 아래 여백만 줄임 */
+#gate .wf-shop{padding-bottom:8px}
+#gate .wf-shop .wf-theme{margin-top:8px}
+}
+/* 낮은 폰(320×568 등): 작품 카드가 첫 화면에서 잘리지 않게 안쪽 여백만 줄임 */
+@media(max-width:859px) and (max-height:600px){
+#gate .wf-shop .wf-theme{min-height:0;margin-top:6px;padding:10px 7px 9px}
+#gate .wf-shop .wf-theme h2{margin:0 0 5px}
+#gate .wf-shop .wf-kind,#gate .wf-shop .wf-pick i{margin-top:6px}
+}
+/* 구형 사파리 대비(최신 브라우저에서는 적용되지 않음): aspect-ratio·svh가 없을 때 그림 자리가 사라지지 않게 */
+@supports not (aspect-ratio:1/1){#gate .wf-art{height:0;padding-top:129.65%}}
+@supports not (height:1svh){@media(min-width:860px){#gate.g3 #g3{grid-template-columns:min(52vw,77.14vh) 1fr}}}
+#room:has(#sheet.open)~#menu{visibility:hidden} /* 추가 후보 A(선택): 폰에서 방의 '전부 보기'가 열려 있는 동안 위 메뉴를 숨겨 '닫기'가 눌리게 함 */
+</style>
 <style id="jan27-style">
 html:not(.open) body{overflow:visible;height:auto}
 html.open{overflow:hidden}
@@ -1012,25 +1168,42 @@ document.getElementById('jan27-room').addEventListener('click',function(e){
   <div class="center" aria-hidden="true"></div>
   <div id="rtnTod" aria-hidden="true"></div>
   <div id="g3">
-    <h1 id="gT"><span class="hf-sr">하얀안개</span><img class="ttl-img" alt="" aria-hidden="true" decoding="async" onerror="document.documentElement.classList.add('ttl-h')" srcset="img/gate/title@2x.webp 2x,img/gate/title@3x.webp 3x" src="img/gate/title@2x.webp"><span class="ttl-txt" aria-hidden="true">하얀안개</span></h1>
-    <p id="gS"><span id="gtLine">테마를 받고, 1분 놀고, 생활 도구를 써요.</span></p>
-    <svg id="thread" viewBox="0 0 375 667" aria-hidden="true"><path class="u" d="M187 401C168 430 136 440 101 440M187 401C214 416 246 392 274 385"/><path d="M187 401C168 430 136 440 101 440M187 401C214 416 246 392 274 385"/></svg>
-    <a class="dr sichim" href="#room" data-k="sichim" aria-label="시침이네 방으로 — 테마 받기"><span class="dbody"><span class="dscale"><img class="din" alt="" decoding="async" srcset="img/gate/sichim_in@2x.webp 2x,img/gate/sichim_in@3x.webp 3x" src="img/gate/sichim_in@2x.webp"><img class="dfr" alt="" decoding="async" srcset="img/gate/sichim_fr@2x.webp 2x,img/gate/sichim_fr@3x.webp 3x" src="img/gate/sichim_fr@2x.webp"></span><i class="dglow"></i></span><span class="plate"><b class="nm"><img class="nmi" alt="" decoding="async" srcset="img/gate/nm_sichim@2x.webp 2x,img/gate/nm_sichim@3x.webp 3x" src="img/gate/nm_sichim@2x.webp"><span class="nmt">시침이네</span></b></span><i class="sub">테마 받기</i></a>
-    <a class="dr play" href="play/" data-k="play" aria-label="놀이터로 — 1분 놀기"><span class="dbody"><span class="dscale"><img class="din" alt="" decoding="async" srcset="img/gate/play_in@2x.webp 2x,img/gate/play_in@3x.webp 3x" src="img/gate/play_in@2x.webp"><img class="dfr" alt="" decoding="async" srcset="img/gate/play_fr@2x.webp 2x,img/gate/play_fr@3x.webp 3x" src="img/gate/play_fr@2x.webp"></span><i class="dglow"></i></span><span class="plate"><b class="nm"><img class="nmi" alt="" decoding="async" srcset="img/gate/nm_play@2x.webp 2x,img/gate/nm_play@3x.webp 3x" src="img/gate/nm_play@2x.webp"><span class="nmt">놀이터</span></b></span><i class="sub">1분 놀기</i></a>
-    <a class="dr tools" href="tools/" data-k="tools" aria-label="도구방으로 — 재단·정산"><span class="dbody"><span class="dscale"><img class="din" alt="" decoding="async" srcset="img/gate/tools_in@2x.webp 2x,img/gate/tools_in@3x.webp 3x" src="img/gate/tools_in@2x.webp"><img class="dfr" alt="" decoding="async" srcset="img/gate/tools_fr@2x.webp 2x,img/gate/tools_fr@3x.webp 3x" src="img/gate/tools_fr@2x.webp"></span><i class="dglow"></i></span><span class="plate"><b class="nm"><img class="nmi" alt="" decoding="async" srcset="img/gate/nm_tools@2x.webp 2x,img/gate/nm_tools@3x.webp 3x" src="img/gate/nm_tools@2x.webp"><span class="nmt">도구방</span></b></span><i class="sub">재단·정산</i></a>
-    <button type="button" class="fm sichim" data-who="sichim" aria-label="시침이 한마디"><img alt="" decoding="async" srcset="img/gate/sichim@2x.webp 2x,img/gate/sichim@3x.webp 3x" src="img/gate/sichim@2x.webp"></button><button type="button" class="fm gitbal" data-who="gitbal" aria-label="깃발 한마디"><img alt="" decoding="async" srcset="img/gate/gitbal@2x.webp 2x,img/gate/gitbal@3x.webp 3x" src="img/gate/gitbal@2x.webp"></button><button type="button" class="fm yeotu" data-who="yeotu" aria-label="여투 한마디"><img alt="" decoding="async" srcset="img/gate/yeotu@2x.webp 2x,img/gate/yeotu@3x.webp 3x" src="img/gate/yeotu@2x.webp"></button><button type="button" class="fm mulle" data-who="mulle" aria-label="물레 한마디"><img alt="" decoding="async" srcset="img/gate/mulle@2x.webp 2x,img/gate/mulle@3x.webp 3x" src="img/gate/mulle@2x.webp"></button><span class="fm hanger" role="img" aria-label="옷걸이"><img alt="" decoding="async" srcset="img/gate/hanger@2x.webp 2x,img/gate/hanger@3x.webp 3x" src="img/gate/hanger@2x.webp"></span>
-    <div id="bub" role="status" aria-live="polite"></div>
-    <p id="gNew" hidden><a href="새로놓은것.html"><b>✦</b><em>새로 놓은 것</em><span></span><b>→</b></a></p>
-    <p id="rtnSeason"></p>
+    <div class="wf-art">
+    <h1 id="gT">하얀안개</h1>
+    <img width="941" alt="" src="img/winter26/porch.webp" fetchpriority="high">
+    <a class="wf-jump" href="map/" aria-label="방 지도 열기" data-k="map">방 지도</a>
+    <a class="dr sichim" href="#room" data-k="sichim" aria-label="시침이네 방으로 — 테마 받기"></a>
+    <a class="dr play" href="play/" data-k="play" aria-label="놀이터로 — 1분 놀기"></a>
+    <a class="dr tools" href="tools/" data-k="tools" aria-label="도구방으로 — 생활 계산기"></a>
+    </div>
+    <section class="wf-shop" aria-label="시침이네 겨울 테마">
+      <div class="wf-theme" data-theme="snowtrainstation">
+        <span class="wf-tag">시침이네 겨울 카톡 테마</span>
+        <h2>눈 오는 기차역</h2>
+        <a class="wf-phones" href="https://hayanfog9.github.io/talk-theme-8v2q/snowtrainstation/" tabindex="-1" aria-hidden="true">
+          <img src="img/winter26/snow-1.jpg" alt="" width="540" height="1080"><img src="img/winter26/snow-2.jpg" alt="" width="540" height="1080"><img src="img/winter26/snow-3.jpg" alt="" width="540" height="1080">
+        </a>
+        <a class="wf-get" href="https://hayanfog9.github.io/talk-theme-8v2q/snowtrainstation/" aria-controls="wfPick" aria-label="눈 오는 기차역 무료로 받기 — 아이폰·갤럭시 고르기">무료로 받기 <b aria-hidden="true">→</b></a>
+        <span class="wf-kind">아이폰 · 갤럭시</span>
+        <span class="wf-pick" id="wfPick" role="group" aria-label="눈 오는 기차역 기종별 받기" hidden><a href="https://hayanfog9.github.io/talk-theme-8v2q/snowtrainstation/#s-ios" data-dev="ios" aria-label="아이폰용 받는 곳 열기">아이폰</a><a href="https://hayanfog9.github.io/talk-theme-8v2q/snowtrainstation/#s-gal" data-dev="gal" aria-label="갤럭시용 받는 곳 열기">갤럭시</a><i>기종을 고르면 받는 곳이 열려요</i></span>
+      </div>
+      <div class="wf-links"><a href="https://hayanfog9.github.io/talk-theme-8v2q/">테마 도서관 ↗</a><a href="dundun/">든든 생활 계산기 ↗</a></div>
+      <nav class="wf-menu" aria-label="현관 바로가기"><a href="새로놓은것.html">새 소식</a><a href="받는곳.html">받는 곳</a></nav>
+          <p id="gNew" hidden><a href="새로놓은것.html"><b>✦</b><em>새로 놓은 것</em><span></span><b>→</b></a></p>
+      <div class="wf-friends">
+          <button type="button" class="fm sichim" data-who="sichim" aria-label="시침이 한마디"><img alt="" decoding="async" srcset="img/gate/sichim@2x.webp 2x,img/gate/sichim@3x.webp 3x" src="img/gate/sichim@2x.webp"></button><button type="button" class="fm gitbal" data-who="gitbal" aria-label="깃발 한마디"><img alt="" decoding="async" srcset="img/gate/gitbal@2x.webp 2x,img/gate/gitbal@3x.webp 3x" src="img/gate/gitbal@2x.webp"></button><button type="button" class="fm yeotu" data-who="yeotu" aria-label="여투 한마디"><img alt="" decoding="async" srcset="img/gate/yeotu@2x.webp 2x,img/gate/yeotu@3x.webp 3x" src="img/gate/yeotu@2x.webp"></button><button type="button" class="fm mulle" data-who="mulle" aria-label="물레 한마디"><img alt="" decoding="async" srcset="img/gate/mulle@2x.webp 2x,img/gate/mulle@3x.webp 3x" src="img/gate/mulle@2x.webp"></button>    <div id="bub" role="status" aria-live="polite"></div>
+      </div>
+          <p id="gS"><span id="gtLine">테마를 받고, 1분 놀고, 생활 도구를 써요.</span></p>    <p id="rtnSeason"></p>
+      <div id="rtn" aria-hidden="false"></div>
+    </section>
   </div>
-  <div id="rtn" aria-hidden="false"></div>
 </div>
 <script>window.HF_GLYPHS="";window.HF_NEWS={"갱신": "12/18 (TJ가 발행대장 보고 손으로 바꿈)", "이번주": {"이름": "시침이네 크리스마스 배경화면 어드벤트", "주소": "https://hayanfog9.github.io/talk-theme-8v2q/advent-2026/", "메모": "도서관 맨 앞 칸 기준 — 실제 이번 주 새 것인지 TJ가 확인해 바꿀 것"}, "다음": {"날짜": "12/21", "이름": "1월 달력 배경화면", "링크": ""}, "매달1일": {"자리": "매달 1일 새 달력 배경화면", "첫칸": "12/21 1월 달력 글"}, "새로놓은것": [{"날짜": "12/19", "그림": "img/new-giftwrap.jpg", "제목": "선물 포장지 재단표", "한줄": "선물 상자의 가로·세로·높이와 겹침 여유를 넣으면 한 바퀴 감는 포장지 낱장 치수와 총면적이 나와요.", "링크": "giftwrap/"}, {"날짜": "12/19", "그림": "img/new-settle.jpg", "제목": "모임 정산 계산기", "한줄": "늦게 온 사람·먼저 간 사람·개인 주문까지 차수별로 나눠 사람별 부담액과 주고받을 차액이 나와요.", "링크": "settle/"}, {"날짜": "12/19", "그림": "img/new-yeotu-box.jpg", "제목": "여투의 택배 상자", "한줄": "여투가 보낸 택배 상자를 열면 물건 하나와 여투의 한마디가 들어 있어요.", "링크": "yeotu-box/"}, {"날짜": "12/18", "그림": "img/new-bankbook.jpg", "제목": "통장 일대기", "한줄": "첫 월급날부터 은퇴 뒤까지, 한 사람의 돈을 통장 한 권으로 살아 보는 시뮬레이터예요.", "링크": "bankbook/"}, {"날짜": "12/18", "그림": "img/new-taxquit.jpg", "제목": "세금 퇴근 시간", "한줄": "세전 월급과 가구원 수, 사는 곳을 넣으면 하루 8시간 중 몇 시까지 세금과 4대보험, 집세, 식비를…", "링크": "taxquit/"}, {"날짜": "12/18", "그림": "img/new-adcheck.jpg", "제목": "부업 광고 점검기", "한줄": "부업·창업 강의 광고에서 조심할 신호 12가지를 눌러 보면 위험 점수와 이유가 나오고, 광고비 계산기로…", "링크": "adcheck/"}, {"날짜": "12/18", "그림": "img/new-that.jpg", "제목": "그날의 나", "한줄": "날짜를 넣으면 그날의 실제 날씨가, 몇 줄을 쓰면 그날의 한 장이 돌아와요.", "링크": "thatday/"}, {"날짜": "12/18", "그림": "img/new-starsky.jpg", "제목": "태어난 날의 별자리", "한줄": "생년월일과 지역을 넣으면 내가 태어난 날 밤하늘의 별자리, 달, 행성을 지도로 보여 주는 무료 웹페이지예요.", "링크": "starsky/"}, {"날짜": "12/18", "그림": "img/new-birthsky.jpg", "제목": "태어난 날의 하늘", "한줄": "생년월일과 지역을 넣으면 내가 태어난 날의 날씨와 달 모양, 태어난 지 며칠, 그동안 뜬 보름달 횟수를…", "링크": "birthsky/"}, {"날짜": "12/18", "그림": "img/new-busan.jpg", "제목": "부산 동선 350곳", "한줄": "부산 맛집과 명소 350여 곳을 담고 순서를 끌어서 바꾸면 지도와 이동 시간이 함께 바뀌는 무료 여행 동선 플래너.", "링크": "busan/"}, {"날짜": "12/18", "그림": "img/new-lotto.jpg", "제목": "로또", "한줄": "생일과 행운의 숫자를 넣으면 숫자마다 이유가 붙은 로또 6/45 번호 5게임을 만들어 줘요.", "링크": "lotto/"}, {"날짜": "12/18", "그림": "img/new-ogq-sewing.jpg", "제목": "양 시침이의 바느질 인사 스티커", "한줄": "OGQ마켓 판매 중 · 1,500원 · 24장", "링크": "https://creators.ogq.me/share/sticker/66173513836b1"}, {"날짜": "12/18", "그림": "img/new-library.jpg", "제목": "무료 카톡 테마 도서관", "한줄": "무료예요. 마음에 드는 테마를 골라 받아요.", "링크": "https://hayanfog9.github.io/talk-theme-8v2q/"}, {"날짜": "12/18", "그림": "img/new-advent.jpg", "제목": "크리스마스 배경화면 어드벤트", "한줄": "시침이네 크리스마스 배경화면 모음이에요.", "링크": "https://hayanfog9.github.io/talk-theme-8v2q/advent-2026/"}, {"날짜": "12/18", "그림": "img/new-planner.jpg", "제목": "2027 시침 먼슬리 플래너 + 스티커 12종 묶음", "한줄": "굿노트용 플래너와 스티커 묶음 · 마플샵 2,500원", "링크": "https://marpple.shop/kr/sichim_theme/products/26169325"}, {"날짜": "12/18", "그림": "img/new-goodnotes.jpg", "제목": "시침 굿노트 스티커 12종", "한줄": "투명 PNG 스티커와 스티커북 · 마플샵 1,000원", "링크": "https://marpple.shop/kr/sichim_theme/products/26169306"}, {"날짜": "12/18", "그림": "img/new-ogq-sticker.jpg", "제목": "시침이 OGQ 스티커", "한줄": "OGQ마켓에서 판매 중인 시침이 스티커", "링크": "https://creators.ogq.me/share/sticker/662070bcb050a"}]};</script>
 
 <main id="room" tabindex="-1">
   <div id="stage">
     <div id="deco" aria-hidden="true"></div>
-    <header class="ui title"><a class="back" href="#gate">← 현관</a><h2>시침이네 방</h2><p>카톡 테마와 굿노트 모음</p></header>
+    <header class="ui title"><a class="back" href="#gate">← 현관</a><h2>시침이네 방</h2><p><a class="wf-library" href="https://hayanfog9.github.io/talk-theme-8v2q/">무료 카톡 테마 도서관 ↗</a></p></header>
     <div id="rail">
       <div class="fl" style="--x:55.6;--y:17.8;--s:0.34;--rot:-1.5deg;--ax:14px;--ay:12px;--ar:0.8deg;--dur:19s;--dl:-11s;" data-zmax="2.1" data-name="크리스마스 별 지도">
         <div class="pop"><div class="drift"><article class="tile fr star" style="--bg:#fdf0e0;--ink:#1c2030;">
@@ -1619,8 +1792,28 @@ window.goatcounter={path:function(){return location.pathname+(location.search===
   function jget(u){var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort();},4000);return fetch(u,{mode:'same-origin',credentials:'omit',cache:'no-store',signal:ctl.signal}).then(function(r){clearTimeout(tm);if(!r.ok)throw 0;return r.json();});}
   Promise.all([jget('소식.json').catch(function(){return window.HF_NEWS;}),jget('rtn.json').then(function(j){return j.pages;}).catch(function(){return null;})]).then(function(a){showNew(a[0],a[1]);});
   if(gNew)gNew.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)gc('card_open',a.getAttribute('data-code')||'new');});
+  /* 무료로 받기: 한 번 누르면 그 자리에서 기종별 받기가 열려요(스크립트가 꺼져 있으면 작품 쪽으로 바로 가요) */
+  (function(){
+    var card=gate.querySelector('.wf-theme'),btn=card&&card.querySelector('.wf-get'),pick=card&&card.querySelector('.wf-pick');if(!btn||!pick)return;
+    var code=card.getAttribute('data-theme')||'theme';
+    btn.setAttribute('role','button');btn.setAttribute('aria-expanded','false');
+    function set(on,kb){
+      if(card.classList.contains('pick-on')===on)return;
+      card.classList.toggle('pick-on',on);btn.setAttribute('aria-expanded',on?'true':'false');pick.hidden=!on;
+      if(on){gc('theme_get',code);if(kb){var f=pick.querySelector('a');if(f)try{f.focus({preventScroll:true});}catch(e){}}}
+    }
+    card.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a');
+      if(a&&a.hasAttribute('data-dev')){gc('theme_get',code+'>'+a.getAttribute('data-dev'));return;}
+      if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button>0)return;
+      e.preventDefault();set(true,e.detail===0);
+    });
+    document.addEventListener('keydown',function(e){if((e.key==='Escape'||e.key==='Esc')&&card.classList.contains('pick-on')){var back=card.contains(document.activeElement);set(false);if(back)btn.focus();}});
+    document.addEventListener('click',function(e){if(!(e.target.closest&&e.target.closest('.wf-theme')))set(false);});
+    addEventListener('pageshow',function(e){if(e.persisted)set(false);});
+  })();
   var menu=document.getElementById('menu');
-  if(menu)menu.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)gc('nav','home>'+(a.getAttribute('data-k')||'x'));});
+  [menu,gate.querySelector('.wf-menu'),gate.querySelector('.wf-jump')].forEach(function(node){if(node)node.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(a)gc('nav','home>'+(a.getAttribute('data-k')||'x'));});});
 })();
 </script>
 <script src="rtn.js" defer></script>
