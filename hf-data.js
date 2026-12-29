@@ -102,6 +102,14 @@ window.HF_DATA={
    "l": "친구가 말한 한입의 크기를 정해요",
    "i": "img/new-hanip.jpg",
    "ride": "contract"
+  },
+  {
+   "k": "your-seat",
+   "t": "물레의 빈자리 초대장",
+   "n": "빈자리 초대장",
+   "l": "작은 풍경에 친구 자리 하나를 비워요.",
+   "i": "img/new-your-seat.jpg",
+   "ride": "paper"
   }
  ],
  "tools": [
